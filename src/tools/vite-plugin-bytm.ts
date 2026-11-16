@@ -12,6 +12,7 @@ import resourcesJson from "../../assets/resources.json" with { type: "json" };
 import ghEmojisJson from "../../assets/images/external/gh_emojis.json" with { type: "json" };
 import type en_US from "../../assets/translations/en-US.json";
 import pkg from "../../package.json" with { type: "json" };
+import type { GHEmojiKey } from "@/types.ts";
 
 //#region consts
 
@@ -474,8 +475,9 @@ async function getResourceDirectives(ref: string, options: BtymPluginOptions): P
  * - `<$GH_EMOJI_URL:key>` with value of `https://api.github.com/emojis`
  */
 function replaceMarkers(code: string) {
-  for(const [key, url] of Object.entries(ghEmojisJson))
-    code = code.replace(new RegExp(`<\\$GH_EMOJI_URL:${key}>`, "gm"), url);
+  // GH_EMOJI_URL:
+  code = code.replace(/<\$GH_EMOJI_URL:([\w-_]+)>/gm, (match, key) => ghEmojisJson?.[key as GHEmojiKey] ?? match);
+
   return code;
 }
 
