@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@9541c3ce/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@10f5f926/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Thu, 12 Nov 2026 20:56:13 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Sun, 29 Nov 2026 00:45:07 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 9541c3ce                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ 10f5f926                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ V3Y8qL78CegE                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ LNHmWq556jmK                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3182,9 +3182,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "9541c3ce";
+	var buildNumber$1 = "10f5f926";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1794516973229;
+	var buildTimestamp = 1795913107400;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -3977,6 +3977,11 @@ Has: ${checksum}`);
 		globalAlertMode: {
 			type: "select",
 			default: "all",
+			since: "4.0.0"
+		},
+		useGMaddElement: {
+			type: "toggle",
+			default: false,
 			since: "4.0.0"
 		},
 		openWelcomeMenu: {
@@ -4938,6 +4943,7 @@ Has: ${checksum}`);
 				"lyricsSearchPromptHotkey",
 				"defaultObserverDebounce",
 				"globalAlertMode",
+				"useGMaddElement",
 				"openWelcomeMenu",
 				"verboseObservers",
 				"songListTrackNumbersDomains",
@@ -9143,25 +9149,33 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 	//#endregion
 	//#region src/utils/element.ts
 	/**
-	* Creates an element using [`GM_addElement()`](https://www.tampermonkey.net/documentation.php?q=GM_addElement#api:GM_addElement) to bypass [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP). If not available, falls back to `document.createElement()`.  
+	* Creates an element using [`GM_addElement()`](https://www.tampermonkey.net/documentation.php?q=GM_addElement#api:GM_addElement) to bypass [CSP.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)  
+	* If `useGMaddElement` is disabled or the grant is not available, falls back to [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement).  
+	* ⚠️ This function is **quite slow.** Try to parallelize calls or use features like [Shadow DOM.](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM)
 	* @param tagName Lowercase tag name.
-	* @param attributes Optional object mapping any number of the element's attribute keys to their values.
-	* @param modifyElement Optional function called to modify the element in a way simple object assignment can't.
-	* @returns Returns the created element with the given attributes (or none).
+	* @param attributesOrModifyElementFn Optional object mapping any number of the element's attribute keys to their values, or function called to modify the element.
+	* @param force If set to false, the value of the `useGMaddElement` feature is ignored, and the function always uses `GM_addElement()`.
+	* @returns Returns the created element with the given attributes or applied modifications (or none).
 	*/
-	function createElement(tagName, attributes, modifyElement) {
+	function createElement(tagName, attributesOrModifyElementFn, force = false) {
+		const attributes = typeof attributesOrModifyElementFn !== "function" ? attributesOrModifyElementFn : void 0;
+		const modifyElement = typeof attributesOrModifyElementFn === "function" ? attributesOrModifyElementFn : void 0;
+		const createElementFallback = () => {
+			const elem = document.createElement(tagName);
+			for (const [key, val] of Object.entries(attributes ?? {})) elem[key] = val;
+			modifyElement?.(elem);
+			return elem;
+		};
 		try {
+			if (!getFeature("useGMaddElement") && !force) return createElementFallback();
 			const elem = GM_addElement(tagName, attributes ?? {});
 			if (!(elem instanceof HTMLElement)) throw new DatedError(`Value returned by GM_addElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
 			modifyElement?.(elem);
 			if (!(elem instanceof HTMLElement)) throw new DatedError(`Value returned by modifyElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
 			return elem;
 		} catch (err) {
-			loggers.misc.warn("Couldn't create element using GM.createElement() API, defaulting to document.createElement() at the cost of potential CSP-related issues...", { cause: err });
-			const elem = document.createElement(tagName);
-			for (const [key, val] of Object.entries(attributes ?? {})) elem[key] = val;
-			modifyElement?.(elem);
-			return elem;
+			loggers.misc.warn("Couldn't create element using GM_addElement(), defaulting to document.createElement() at the cost of potential CSP-related issues...", { cause: err });
+			return createElementFallback();
 		}
 	}
 	//#endregion
@@ -14164,6 +14178,13 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			options: options.alertMode,
 			advanced: true
 		},
+		useGMaddElement: {
+			...featDefaults.useGMaddElement,
+			category: "general",
+			group: "bytmInternal",
+			supportedSites: ["ytm", "yt"],
+			advanced: true
+		},
 		openWelcomeMenu: {
 			...featDefaults.openWelcomeMenu,
 			category: "general",
@@ -18764,7 +18785,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "9541c3ce",
+				buildNumber: "10f5f926",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
