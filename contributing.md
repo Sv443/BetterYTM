@@ -1775,6 +1775,7 @@ The usage and example blocks on each are written in TypeScript but can be used i
 > >(
 >   tagName: TTagName,
 >   attributes?: ElementAttributeMap,
+>   force = false,
 > ): TElement;
 > // using a function to modify the element before returning it:
 > function createElement<
@@ -1783,17 +1784,19 @@ The usage and example blocks on each are written in TypeScript but can be used i
 > >(
 >   tagName: TTagName,
 >   modifyElement?: (element: TElement) => TElement,
+>   force = false,
 > ): TElement;
 > ```
 >   
 > Creates an element using [`GM_addElement()`](https://www.tampermonkey.net/documentation.php?q=GM_addElement#api:GM_addElement) to bypass the site's [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) restrictions like `img-src` and `script-src`.  
-> If the grant was disabled by the user, it falls back to the regular [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement), at the cost of not bypassing the CSP anymore.  
+> If the `useGMaddElement` feature or the userscript grant was disabled by the user, it falls back to the regular [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement), at the cost of not bypassing the CSP anymore.  
 >   
 > ⚠️ **Make sure you know what you are doing**, as bypassing the CSP is an easy way to let in [XSS attacks.](https://developer.mozilla.org/en-US/docs/Glossary/Cross-site_scripting)  
 > Also refer to [`sanitizeHtml()`](#sanitizehtml)
 >   
 > The first argument is the same lowercase tag name as in `document.createElement()`.  
 > The second argument can be an optional mapping of attribute names to attribute values to assign to the element, or a function that will be called to modify the element.  
+> If the third argument is set to `true`, the value of the `useGMaddElement` feature is ignored and `GM_addElement()` is always used.
 >   
 > <details><summary><b>Example <i>(click to expand)</i></b></summary>
 > 

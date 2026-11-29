@@ -10,6 +10,7 @@
   - Hotkey to quickly search for the lyrics of a song, anywhere on YT or YTM (<kbd>Alt</kbd><kbd>Q</kbd> by default).
   - Configuration option for the global alerts system (whether to show all alerts, only important ones or none).
   - 🎵 Change the styling of the currently playing queue's header and buttons, for more compatibility with third-party extensions like BetterLyrics.
+  - Advanced feature to turn on creating elements via `GM_addElement()` to bypass any CSP-related restrictions.
 - **Improvements and Changes:**
   - Turned features that had a combined toggle and mode selection into two separate features, to allow for more flexible configuration and easier toggling:
     - `thumbnailOverlayBehavior: "never"` - replaced with `thumbnailOverlayEnabled`.
@@ -63,7 +64,7 @@
     - `getSelector()`: Returns a remotely fetched CSS selector for the given category and name. Refer to `assets/data.json` in BYTM's source code for a list of all values.
     - `sanitizeUnicode()`: Function that replaces all sorts of wacky Unicode characters with their ASCII counterparts whenever possible. This function is also used by `sanitizeArtists()` and `sanitizeSong()`.
     - `preventEvents()`: Prevents the given events' listeners from being called and bubbling, for the given container element, when a predicate function matches.
-    - `createElement()`: Similar to `document.createElement()` but bypasses [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) directives like `img-src` and `script-src`, which is especially useful on YT as its CSP is quite strict.
+    - `createElement()`: Similar to `document.createElement()` but bypasses [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) directives like `img-src` and `script-src`, which is especially useful on YT as its CSP is quite strict. It will only work if the user has the `useGMaddElement` feature turned on, or the `force` parameter is set to `true`.
   - Added new properties to the object returned by `BYTM.getInternals()`:
     - `globservers` - Object of all `SelectorObserver` instances used by BYTM.
     - `getSerializerStores()` - Returns all `DataStore` instances that contain user-configured data.

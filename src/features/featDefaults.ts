@@ -45,6 +45,11 @@ export const featDefaults = {
     default: "all",
     since: "4.0.0",
   },
+  useGMaddElement: {
+    type: "toggle",
+    default: false,
+    since: "4.0.0",
+  },
   openWelcomeMenu: {
     type: "button",
     default: undefined,

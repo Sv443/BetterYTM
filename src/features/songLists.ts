@@ -227,6 +227,7 @@ async function addQueueButtons(
       const isVideo = thumbSrc ? thumbSrc.includes("ytimg.com/vi/") : true;
 
       // TODO: if isVideo, use just the song title, not the artist name
+      // TODO:FIXME: for playlists on YTM, the item subtitle is wrongly used, which is the amount of plays, not the artist's name - example: https://music.youtube.com/playlist?list=OLAK5uy_lcB9vAbh-A1pbJbgGAaZNA7y44qC3wvmc
 
       let song: string | null | undefined,
         artist: string | null | undefined;

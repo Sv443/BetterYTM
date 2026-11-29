@@ -600,6 +600,8 @@
   "feature_helptext.verboseObservers": "Diese Einstellung sollte nur eingeschaltet werden, um die Performance eines BetterYTM-Features zu debuggen, da dies die Konsole mit Informationen überflutet.",
   "feature_desc.globalAlertMode": "Wann globale Alert-Dialoge für wichtige Benachrichtigungen angezeigt werden sollen",
   "feature_helptext.globalAlertMode": "Globale Alert-Dialoge sind modale Dialoge, die in der Mitte des Bildschirms erscheinen und die Interaktion mit dem Rest der Seite blockieren, bis sie geschlossen werden. Sie werden für wichtige Benachrichtigungen verwendet, die sofortige Aufmerksamkeit erfordern, wie kritische Sicherheitslücken oder wichtige Updates.\nMit dieser Option kannst du wählen, wann diese globalen Alert-Dialoge angezeigt werden.",
+  "feature_desc.useGMaddElement": "Benutze GM_addElement zum Erstellen von Elementen",
+  "feature_helptext.useGMaddElement": "Wenn aktiviert, wird das Erstellen von Elementen langsamer sein, aber umgeht auch Einschränkungen der CSP (Content Security Policy) auf der Seite.",
   "feature_desc.openWelcomeMenu": "Begrüßungsmenü öffnen",
   "feature_btn.openWelcomeMenu": "Menü öffnen",
   "feature_btn.openWelcomeMenu_running": "Wird geöffnet...",

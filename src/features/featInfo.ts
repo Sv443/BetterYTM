@@ -222,6 +222,13 @@ export const featInfo = {
     options: options.alertMode,
     advanced: true,
   },
+  useGMaddElement: {
+    ...featDefaults.useGMaddElement,
+    category: "general",
+    group: "bytmInternal",
+    supportedSites: ["ytm", "yt"],
+    advanced: true,
+  },
   openWelcomeMenu: {
     ...featDefaults.openWelcomeMenu,
     category: "general",

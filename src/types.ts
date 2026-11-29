@@ -1094,6 +1094,8 @@ export interface FeatureConfig {
   verboseObservers: boolean;
   /** Whether to show global alert messages and which ones to show */
   globalAlertMode: "never" | "all" | "importantOnly";
+  /** Whether to use `GM_addElement()` instead of `document.createElement()` - slower, but bypasses CSP */
+  useGMaddElement: boolean;
   /** Button that shows the welcome menu again. */
   openWelcomeMenu: undefined;
   /** Button that resets the config to the default state */

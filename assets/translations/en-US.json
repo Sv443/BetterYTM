@@ -600,6 +600,8 @@
   "feature_helptext.verboseObservers": "This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.",
   "feature_desc.globalAlertMode": "When to show global alert dialogs for important notifications",
   "feature_helptext.globalAlertMode": "Global alert dialogs are modal dialogs that appear in the center of the screen and block interaction with the rest of the page until dismissed. They are used for important notifications that require immediate attention, such as critical security vulnerabilities or important updates.\nWith this option you can choose when to show these global alert dialogs.",
+  "feature_desc.useGMaddElement": "Use GM_addElement to create elements",
+  "feature_helptext.useGMaddElement": "When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).",
   "feature_desc.openWelcomeMenu": "Open the welcome menu",
   "feature_btn.openWelcomeMenu": "Open",
   "feature_btn.openWelcomeMenu_running": "Opening...",

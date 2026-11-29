@@ -283,7 +283,7 @@ export const cfgMigrations: DataMigrationsDict = {
     ]);
   },
 
-  // 11 -> 12 (v3.2)
+  // 11 -> 12 (v4.0)
   12: (oldData: FeatureConfig) => {
     // add extra thumbnailOverlayEnabled feature instead of combining it with thumbnailOverlayBehavior:
     oldData.thumbnailOverlayEnabled = oldData.thumbnailOverlayBehavior !== "never";
@@ -297,6 +297,7 @@ export const cfgMigrations: DataMigrationsDict = {
       "lyricsSearchPromptHotkey",
       "defaultObserverDebounce",
       "globalAlertMode",
+      "useGMaddElement",
       "openWelcomeMenu",
       "verboseObservers",
       "songListTrackNumbersDomains",
