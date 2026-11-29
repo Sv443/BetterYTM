@@ -29,7 +29,6 @@
       "src/utils/logging.ts"
     ],
     [
-      "src/utils/element.ts",
       "src/configSchema.ts",
       "src/core/interfaceEvents.ts",
       "src/utils/resourceUrl.ts",
@@ -37,16 +36,17 @@
       "src/utils/unloadGuard.ts"
     ],
     [
-      "src/components/ripple.ts",
       "src/config.ts"
     ],
     [
+      "src/utils/element.ts",
       "src/features/lyricsCache.ts",
       "src/observers.ts",
       "src/utils/translations.ts",
       "src/utils/xhr.ts"
     ],
     [
+      "src/components/ripple.ts",
       "src/components/toggleInput.ts",
       "src/siteEvents.ts"
     ],
