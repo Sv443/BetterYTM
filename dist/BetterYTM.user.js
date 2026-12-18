@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name              BetterYTM
 // @namespace         https://github.com/Sv443/BetterYTM
-// @version           4.0.0-beta.1
+// @version           4.0.0-beta.2
 // @homepageURL       https://github.com/Sv443/BetterYTM#readme
 // @supportURL        https://github.com/Sv443/BetterYTM/issues
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@49953e01/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@ed16feed/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 18 Dec 2026 23:46:44 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 18 Dec 2026 23:47:36 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 49953e01                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ ed16feed                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ J27EVJglkj23                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ 70jQn0CkT52N                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "49953e01";
+	var buildNumber$1 = "ed16feed";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1797637604057;
+	var buildTimestamp = 1797637656709;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -2550,7 +2550,7 @@
 	var package_default = {
 		name: "@sv443/betterytm",
 		userscriptName: "BetterYTM",
-		version: "4.0.0-beta.1",
+		version: "4.0.0-beta.2",
 		description: "Lots of configurable layout and user experience improvements for YouTube Music™ and YouTube™",
 		license: "AGPL-3.0-or-later",
 		licenseUrl: "https://github.com/Sv443/BetterYTM/blob/main/LICENSE.txt",
@@ -12603,7 +12603,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "49953e01",
+				buildNumber: "ed16feed",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
