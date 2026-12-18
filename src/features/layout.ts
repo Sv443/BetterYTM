@@ -9,7 +9,7 @@ import { formatNumber, getBestThumbnailUrl, resourceAsString, scrollToCurrentSon
 import { getResourceUrl } from "@util/resourceUrl.ts";
 import { getWatchId, openInTab, overflowVal } from "@util/pure.ts";
 import { getDomain } from "@util/domain.ts";
-import { addStyleFromResource, preventEvents, getCurrentMediaType, getLikeDislikeBtns, getVideoTime, setInnerHtml, waitVideoElementReady } from "@util/dom.ts";
+import { addStyleFromResource, setGlobalCssVar, preventEvents, getCurrentMediaType, getLikeDislikeBtns, getVideoTime, setInnerHtml, waitVideoElementReady } from "@util/dom.ts";
 import { loggers } from "@util/logging.ts";
 import { t, tp } from "@util/translations.ts";
 import { onInteraction } from "@util/input.ts";
@@ -1360,19 +1360,23 @@ export async function initWatchPageFullSize() {
   }
 
   globservers.mainPanel.once("enabled", () => {
-    const mainPanel = document.querySelector<HTMLElement>(globservers.mainPanel.baseElement as string);
-    loggers.layout.log("Initialized watch page full size", mainPanel);
-
-    if(mainPanel) {
-      window.addEventListener("resize", debounce(() => {
-        const headerHeight = document.querySelector<HTMLElement>(getSelector("generic", "appHeader"))?.offsetHeight ?? 0;
-        mainPanel.style.maxHeight = `calc(100vh - ${headerHeight}px - 50px)`;
-        loggers.misc.dbg("Set main panel max height to", mainPanel.style.maxHeight);
-      }, 200), { passive: true });
-
-      // trigger initial resize to set the correct height
-      window.dispatchEvent(new Event("resize"));
+    const contentEl = document.querySelector<HTMLElement>("ytmusic-player-page > .content");
+    if(!contentEl) {
+      loggers.layout.error("Couldn't find the content element of the watch page, so the full size feature can't scale the player");
+      return;
     }
+
+    // the content element's height is the full page content minus title and player bar
+    const updateContentHeight = () => {
+      const { height } = contentEl.getBoundingClientRect();
+      if(height > 0)
+        setGlobalCssVar("wpfs-content-height", `${height}px`);
+    };
+
+    new ResizeObserver(updateContentHeight).observe(contentEl);
+    updateContentHeight();
+
+    loggers.layout.log("Initialized watch page full size", contentEl);
   });
 }
 

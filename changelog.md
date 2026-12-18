@@ -39,6 +39,7 @@
     - `volumeSliderSize`: 500 -> Infinity
     - `rememberSongTimeDuration`: 604,800 -> Infinity
 - **Fixes:**
+  - Massively improved the styling of the full size /watch page feature to make the video player scale properly.
   - Fixed multiple CSS selectors that were broken by upstream page updates over time.
   - Added an "enhanced compatibility" build of the script that is meant to fix import issues on Chromium-based browsers, by including all dependencies directly in the script (at the cost of installation size).
   - Made error toasts show up again after being broken when toast queueing was overhauled.
