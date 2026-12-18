@@ -8,6 +8,6 @@
 
 > `const` **broadcastTxID**: `string`
 
-Defined in: [src/utils/broadcast.ts:88](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L88)
+Defined in: [src/utils/broadcast.ts:104](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L104)
 
 Random ID used to identify the sender of packets emitted via broadcast, and to determine which packets should be received based on the `to` field of the transmitted packets.

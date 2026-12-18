@@ -8,7 +8,7 @@
 
 > **AutoLikeData** = `object`
 
-Defined in: [src/types.ts:84](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L84)
+Defined in: [src/types.ts:91](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L91)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [src/types.ts:84](https://github.com/Sv443/BetterYTM/blob/3cbe26faf2
 
 > **channels**: `object`[]
 
-Defined in: [src/types.ts:85](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L85)
+Defined in: [src/types.ts:92](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L92)
 
 #### enabled
 

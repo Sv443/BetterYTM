@@ -8,7 +8,7 @@
 
 > **addSelectorListener**\<`TElem`, `TDomain`\>(`observerName`, `selector`, `options`): `void`
 
-Defined in: [src/observers.ts:65](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/observers.ts#L65)
+Defined in: [src/observers.ts:71](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/observers.ts#L71)
 
 Interface function for adding listeners to the [`globservers`](../variables/globservers.md)  
 If the observers haven't been initialized yet, the function will queue calls until the `bytm:observersReady` event is emitted

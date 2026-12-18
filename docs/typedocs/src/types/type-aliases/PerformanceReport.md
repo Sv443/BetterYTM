@@ -8,7 +8,7 @@
 
 > **PerformanceReport** = `object`
 
-Defined in: [src/types.ts:184](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L184)
+Defined in: [src/types.ts:191](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L191)
 
 Object for storing various timings related to the initialization process, for performance monitoring and debugging purposes.
 
@@ -18,33 +18,13 @@ Object for storing various timings related to the initialization process, for pe
 
 ## Properties
 
-### allReady?
-
-> `optional` **allReady**: `number`
-
-Defined in: [src/types.ts:220](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L220)
-
-Time in milliseconds since `start` when all features have finished their async initialization functions and BYTM is fully ready. For plugins, this only factors in their deferred initialization.
-
-***
-
-### domLoaded?
-
-> `optional` **domLoaded**: `number`
-
-Defined in: [src/types.ts:216](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L216)
-
-Time in milliseconds since `start`, recorded when the `DOMContentLoaded` event fires.
-
-***
-
 ### durations?
 
 > `optional` **durations**: `Record`\<`LooseUnion`\<keyof `PerformanceReport` & [`FeatureKey`](FeatureKey.md)\>, `number`\>
 
-Defined in: [src/types.ts:210](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L210)
+Defined in: [src/types.ts:221](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L221)
 
-Contains generic durations for specific initialization phases (or just noteworthy function calls), starting from whenever that phase starts, and recorded when that phase ends. The keys are not strictly typed, but should be descriptive of the phase they measure.
+Contains generic durations for specific initialization phases (or just noteworthy function calls), starting from whenever that phase starts, and recorded as soon as that phase ends. The keys are not strictly typed, but should be descriptive of the phase they measure.
 
 ***
 
@@ -52,9 +32,19 @@ Contains generic durations for specific initialization phases (or just noteworth
 
 > `optional` **featureDurations**: `Record`\<`LooseUnion`\<[`FeatureKey`](FeatureKey.md)\>, `number`\>
 
-Defined in: [src/types.ts:212](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L212)
+Defined in: [src/types.ts:225](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L225)
 
-For each feature identifier (not strictly typed), the time in milliseconds **since feature initialization started**, recorded when that feature's async initialization function finishes executing.
+For each feature identifier, the time in milliseconds **since feature initialization started** (see the `featureStart` timestamp). Recorded as soon as that feature's async initialization function finishes executing. The keys are not strictly typed, but in general they will be a member of the [`FeatureKey`](FeatureKey.md) union.
+
+***
+
+### featureStart
+
+> **featureStart**: `number`
+
+Defined in: [src/types.ts:223](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L223)
+
+Timestamp when feature initialization started. Every entry in `featureDurations` uses this as the starting point.
 
 ***
 
@@ -62,9 +52,21 @@ For each feature identifier (not strictly typed), the time in milliseconds **sin
 
 > **meta**: `object`
 
-Defined in: [src/types.ts:187](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L187)
+Defined in: [src/types.ts:194](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L194)
 
 Meta information about the environment at the time of generating the report.
+
+#### buildNumber
+
+> **buildNumber**: *typeof* [`buildNumber`](../../constants/variables/buildNumber.md)
+
+BYTM's build number.
+
+#### buildTime
+
+> **buildTime**: `string`
+
+ISO timestamp of when BYTM was built.
 
 #### domain
 
@@ -72,27 +74,33 @@ Meta information about the environment at the time of generating the report.
 
 The domain the script ran on.
 
-#### injectInto?
+#### injectInto
 
-> `optional` **injectInto**: `string`
+> **injectInto**: `string` \| `null`
 
 How the script was injected into the page (Violentmonkey-only prop).
 
-#### isFirstPartyIsolation?
+#### isFirstPartyIsolation
 
-> `optional` **isFirstPartyIsolation**: `boolean`
+> **isFirstPartyIsolation**: `boolean` \| `null`
 
 Whether first-party isolation is enabled in the browser (Tampermonkey-only prop).
 
-#### isIncognito?
+#### isIncognito
 
-> `optional` **isIncognito**: `boolean`
+> **isIncognito**: `boolean` \| `null`
 
 Whether the page was loaded in incognito mode, which means other extensions are probably disabled.
 
-#### sandboxMode?
+#### mode
 
-> `optional` **sandboxMode**: `string`
+> **mode**: *typeof* [`mode`](../../constants/variables/mode.md)
+
+The mode BYTM was built in. Can be "development" or "production"
+
+#### sandboxMode
+
+> **sandboxMode**: `string` \| `null`
 
 Which kind of sandboxing the userscript manager extension uses (Tampermonkey-only prop).
 
@@ -122,33 +130,83 @@ BYTM's version.
 
 ***
 
-### postInitEnd?
+### observers
+
+> **observers**: `{ [TKey in keyof typeof globservers]?: { checked?: number[]; found?: [millis: number, numElements: number][] } }`
+
+Defined in: [src/types.ts:247](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L247)
+
+Maps [`globservers`](../../observers/variables/globservers.md) to an object of millis()-timestamps for performance analysis.
+
+***
+
+### plugins
+
+> **plugins**: `object`
+
+Defined in: [src/types.ts:256](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L256)
+
+Each plugin can overwrite the object keyed by its plugin key to include data in the performance report.
+
+#### Index Signature
+
+\[`pluginKey`: `string`\]: `Record`\<`string`, `unknown`\> \| `undefined`
+
+***
+
+### resources
+
+> **resources**: `object`
+
+Defined in: [src/types.ts:242](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L242)
+
+Performance-related info regarding resources.
+
+#### fetchAttempts?
+
+> `optional` **fetchAttempts**: `Record`\<[`ResourceKey`](ResourceKey.md) \| `"_"`, `number`\>
+
+Amount of resources fetched from the remote CDN.
+
+***
+
+### sinceStart
+
+> **sinceStart**: `object`
+
+Defined in: [src/types.ts:229](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L229)
+
+Various general timings starting at the `start` timestamp.
+
+#### allReady?
+
+> `optional` **allReady**: `number`
+
+Time in milliseconds since `start` when all features have finished their async initialization functions and BYTM is fully ready. For plugins, this only factors in their deferred initialization.
+
+#### domLoaded?
+
+> `optional` **domLoaded**: `number`
+
+Time in milliseconds since `start`, recorded when the `DOMContentLoaded` event fires.
+
+#### postInitEnd?
 
 > `optional` **postInitEnd**: `number`
 
-Defined in: [src/types.ts:222](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L222)
-
 Time in milliseconds since `start` when the entire initialization process finishes, including any synchronous, post-ready, developer-only code. Runs very slightly after `ready`.
 
-***
-
-### preInitEnd?
+#### preInitEnd?
 
 > `optional` **preInitEnd**: `number`
 
-Defined in: [src/types.ts:214](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L214)
-
 Time in milliseconds since `start`, recorded at the end of preInit().
 
-***
-
-### ready?
+#### ready?
 
 > `optional` **ready**: `number`
 
-Defined in: [src/types.ts:218](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L218)
-
-Time in milliseconds since `start` when the `bytm:ready` event is emitted, which signals that the bulk of BYTM is ready and all features have *started* initialization.
+Time in milliseconds since `start` when the `bytm:ready` event is emitted, which signals that the bulk of BYTM is ready and all features have at least *started* initialization.
 
 ***
 
@@ -156,6 +214,6 @@ Time in milliseconds since `start` when the `bytm:ready` event is emitted, which
 
 > **start**: `number`
 
-Defined in: [src/types.ts:208](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L208)
+Defined in: [src/types.ts:227](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L227)
 
 Timestamp when the script starts synchronously executing, before the call to preInit().

@@ -8,7 +8,7 @@
 
 > **VersionNotifDialogRenderProps** = `object`
 
-Defined in: [src/dialogs/versionNotif.ts:11](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/versionNotif.ts#L11)
+Defined in: [src/dialogs/versionNotif.ts:16](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/versionNotif.ts#L16)
 
 ## Properties
 
@@ -16,4 +16,4 @@ Defined in: [src/dialogs/versionNotif.ts:11](https://github.com/Sv443/BetterYTM/
 
 > **latestTag**: `string`
 
-Defined in: [src/dialogs/versionNotif.ts:12](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/versionNotif.ts#L12)
+Defined in: [src/dialogs/versionNotif.ts:17](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/versionNotif.ts#L17)

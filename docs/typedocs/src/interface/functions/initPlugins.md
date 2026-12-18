@@ -6,12 +6,12 @@
 
 # Function: initPlugins()
 
-> **initPlugins**(): `void`
+> **initPlugins**(): `Promise`\<`void`\>
 
-Defined in: [src/interface.ts:305](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/interface.ts#L305)
+Defined in: [src/interface.ts:193](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/interface.ts#L193)
 
 Initializes plugins that have been registered already. Needs to be run after `bytm:ready`!
 
 ## Returns
 
-`void`
+`Promise`\<`void`\>

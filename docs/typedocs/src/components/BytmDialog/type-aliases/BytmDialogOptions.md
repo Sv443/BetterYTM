@@ -8,7 +8,7 @@
 
 > **BytmDialogOptions** = `object`
 
-Defined in: [src/components/BytmDialog.ts:12](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L12)
+Defined in: [src/components/BytmDialog.ts:16](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L16)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [src/components/BytmDialog.ts:12](https://github.com/Sv443/BetterYTM
 
 > `optional` **closeBtnEnabled**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:24](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L24)
+Defined in: [src/components/BytmDialog.ts:28](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L28)
 
 Whether the close button should be enabled - defaults to true
 
@@ -26,7 +26,7 @@ Whether the close button should be enabled - defaults to true
 
 > `optional` **closeOnBgClick**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:20](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L20)
+Defined in: [src/components/BytmDialog.ts:24](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L24)
 
 Whether the dialog should close when the background is clicked - defaults to true
 
@@ -36,7 +36,7 @@ Whether the dialog should close when the background is clicked - defaults to tru
 
 > `optional` **closeOnEscPress**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:22](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L22)
+Defined in: [src/components/BytmDialog.ts:26](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L26)
 
 Whether the dialog should close when the escape key is pressed - defaults to true
 
@@ -46,7 +46,7 @@ Whether the dialog should close when the escape key is pressed - defaults to tru
 
 > `optional` **destroyOnClose**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:26](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L26)
+Defined in: [src/components/BytmDialog.ts:30](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L30)
 
 Whether the dialog should be destroyed when it's closed - defaults to false
 
@@ -56,7 +56,7 @@ Whether the dialog should be destroyed when it's closed - defaults to false
 
 > **height**: `number`
 
-Defined in: [src/components/BytmDialog.ts:18](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L18)
+Defined in: [src/components/BytmDialog.ts:22](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L22)
 
 Target and max height of the dialog in pixels
 
@@ -66,7 +66,7 @@ Target and max height of the dialog in pixels
 
 > **id**: `string`
 
-Defined in: [src/components/BytmDialog.ts:14](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L14)
+Defined in: [src/components/BytmDialog.ts:18](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L18)
 
 ID that gets added to child element IDs - has to be unique and conform to HTML ID naming rules!
 
@@ -76,7 +76,7 @@ ID that gets added to child element IDs - has to be unique and conform to HTML I
 
 > `optional` **removeListenersOnDestroy**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:30](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L30)
+Defined in: [src/components/BytmDialog.ts:34](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L34)
 
 Whether all listeners should be removed when the dialog is destroyed - defaults to true
 
@@ -84,11 +84,17 @@ Whether all listeners should be removed when the dialog is destroyed - defaults 
 
 ### renderBody()
 
-> **renderBody**: () => `HTMLElement` \| `Promise`\<`HTMLElement`\>
+> **renderBody**: (`dialog`) => `HTMLElement` \| `Promise`\<`HTMLElement`\>
 
-Defined in: [src/components/BytmDialog.ts:36](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L36)
+Defined in: [src/components/BytmDialog.ts:40](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L40)
 
 Called to render the body of the dialog
+
+#### Parameters
+
+##### dialog
+
+[`BytmDialog`](../classes/BytmDialog.md)
 
 #### Returns
 
@@ -98,11 +104,17 @@ Called to render the body of the dialog
 
 ### renderFooter()?
 
-> `optional` **renderFooter**: () => `HTMLElement` \| `Promise`\<`HTMLElement`\>
+> `optional` **renderFooter**: (`dialog`) => `HTMLElement` \| `Promise`\<`HTMLElement`\>
 
-Defined in: [src/components/BytmDialog.ts:40](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L40)
+Defined in: [src/components/BytmDialog.ts:44](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L44)
 
 Called to render the footer of the dialog - leave undefined for no footer
+
+#### Parameters
+
+##### dialog
+
+[`BytmDialog`](../classes/BytmDialog.md)
 
 #### Returns
 
@@ -112,11 +124,17 @@ Called to render the footer of the dialog - leave undefined for no footer
 
 ### renderHeader()?
 
-> `optional` **renderHeader**: () => `HTMLElement` \| `Promise`\<`HTMLElement`\>
+> `optional` **renderHeader**: (`dialog`) => `HTMLElement` \| `Promise`\<`HTMLElement`\>
 
-Defined in: [src/components/BytmDialog.ts:38](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L38)
+Defined in: [src/components/BytmDialog.ts:42](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L42)
 
 Called to render the header of the dialog - leave undefined for a blank header
+
+#### Parameters
+
+##### dialog
+
+[`BytmDialog`](../classes/BytmDialog.md)
 
 #### Returns
 
@@ -128,7 +146,7 @@ Called to render the header of the dialog - leave undefined for a blank header
 
 > `optional` **small**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:32](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L32)
+Defined in: [src/components/BytmDialog.ts:36](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L36)
 
 Whether the dialog should have a smaller overall appearance - defaults to false
 
@@ -138,7 +156,7 @@ Whether the dialog should have a smaller overall appearance - defaults to false
 
 > `optional` **unmountOnClose**: `boolean`
 
-Defined in: [src/components/BytmDialog.ts:28](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L28)
+Defined in: [src/components/BytmDialog.ts:32](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L32)
 
 Whether the dialog should be unmounted when it's closed - defaults to true - superseded by destroyOnClose
 
@@ -148,7 +166,7 @@ Whether the dialog should be unmounted when it's closed - defaults to true - sup
 
 > `optional` **verticalAlign**: `"top"` \| `"center"` \| `"bottom"`
 
-Defined in: [src/components/BytmDialog.ts:34](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L34)
+Defined in: [src/components/BytmDialog.ts:38](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L38)
 
 Where to align or anchor the dialog vertically - defaults to "center"
 
@@ -158,6 +176,6 @@ Where to align or anchor the dialog vertically - defaults to "center"
 
 > **width**: `number`
 
-Defined in: [src/components/BytmDialog.ts:16](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L16)
+Defined in: [src/components/BytmDialog.ts:20](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L20)
 
 Target and max width of the dialog in pixels
