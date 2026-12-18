@@ -46,3 +46,19 @@ ytmusic-player-page > .content #side-panel {
     max-width: unset !important;
   }
 } */
+
+
+
+
+/*
+
+@media (min-width: 1578px) {
+  ytmusic-player-page {
+    --ytmusic-player-page-vertical-padding: 60px;
+    --ytmusic-player-page-horizontal-padding: 72px;
+    --ytmusic-player-page-content-gap: -1px;
+    --ytmusic-player-page-side-panel-width: 36%;
+  }
+}
+
+*/
