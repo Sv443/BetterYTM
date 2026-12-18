@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@10f5f926/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@49953e01/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Sun, 29 Nov 2026 00:45:07 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 18 Dec 2026 23:46:44 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 10f5f926                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ 49953e01                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ LNHmWq556jmK                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ EVMzz4PlK0hO                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3182,9 +3182,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "10f5f926";
+	var buildNumber$1 = "49953e01";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1795913107400;
+	var buildTimestamp = 1797637604742;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -17235,16 +17235,18 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			return;
 		}
 		globservers.mainPanel.once("enabled", () => {
-			const mainPanel = document.querySelector(globservers.mainPanel.baseElement);
-			loggers.layout.log("Initialized watch page full size", mainPanel);
-			if (mainPanel) {
-				window.addEventListener("resize", debounce(() => {
-					const headerHeight = document.querySelector(getSelector("generic", "appHeader"))?.offsetHeight ?? 0;
-					mainPanel.style.maxHeight = `calc(100vh - ${headerHeight}px - 50px)`;
-					loggers.misc.dbg("Set main panel max height to", mainPanel.style.maxHeight);
-				}, 200), { passive: true });
-				window.dispatchEvent(new Event("resize"));
+			const contentEl = document.querySelector("ytmusic-player-page > .content");
+			if (!contentEl) {
+				loggers.layout.error("Couldn't find the content element of the watch page, so the full size feature can't scale the player");
+				return;
 			}
+			const updateContentHeight = () => {
+				const { height } = contentEl.getBoundingClientRect();
+				if (height > 0) setGlobalCssVar("wpfs-content-height", `${height}px`);
+			};
+			new ResizeObserver(updateContentHeight).observe(contentEl);
+			updateContentHeight();
+			loggers.layout.log("Initialized watch page full size", contentEl);
 		});
 	}
 	/** Truncates long subtitles in the player bar with an ellipsis */
@@ -18785,7 +18787,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "10f5f926",
+				buildNumber: "49953e01",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
