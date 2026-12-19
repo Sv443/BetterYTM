@@ -8,6 +8,6 @@
 
 > **Domain** = `"yt"` \| `"ytm"`
 
-Defined in: [src/types.ts:44](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L44)
+Defined in: [src/types.ts:45](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L45)
 
-Which domain this script is currently running on.
+Identifier of supported domains for this script.

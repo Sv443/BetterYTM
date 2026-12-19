@@ -8,7 +8,7 @@
 
 > **BroadcastPacketDataMap** = `object`
 
-Defined in: [src/utils/broadcast.ts:16](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L16)
+Defined in: [src/utils/broadcast.ts:17](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L17)
 
 Maps a [`BroadcastPacketType`](BroadcastPacketType.md) to the type of data it should contain.
 
@@ -16,11 +16,13 @@ Maps a [`BroadcastPacketType`](BroadcastPacketType.md) to the type of data it sh
 
 ### custom
 
-> **custom**: `Record`\<`string`, `SerializableVal`\>
+> **custom**: `SerializableVal` \| `Record`\<`PropertyKey`, `SerializableVal`\>
 
-Defined in: [src/utils/broadcast.ts:47](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L47)
+Defined in: [src/utils/broadcast.ts:58](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L58)
 
-Reserved for custom, non-standard BYTM packets.
+Reserved for custom, non-standard BYTM packets, sent by plugins or really any arbitrary script, library or API.  
+May contain any data serializable as JSON.  
+Identifying, validating and parsing the data is fully up to the receiver.
 
 ***
 
@@ -28,7 +30,7 @@ Reserved for custom, non-standard BYTM packets.
 
 > **dataStoreUpdate**: `object`
 
-Defined in: [src/utils/broadcast.ts:19](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L19)
+Defined in: [src/utils/broadcast.ts:20](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L20)
 
 Whenever any DataStore's data is changed, to trigger updates in other sessions.
 
@@ -44,7 +46,7 @@ The ID of the DataStore that was updated.
 
 > **discoverSessions**: `void`
 
-Defined in: [src/utils/broadcast.ts:28](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L28)
+Defined in: [src/utils/broadcast.ts:31](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L31)
 
 Called to make other sessions reply with a `discoverSessionsReply`, in order to collect a list of all open sessions.
 
@@ -54,9 +56,15 @@ Called to make other sessions reply with a `discoverSessionsReply`, in order to 
 
 > **discoverSessionsReply**: `object`
 
-Defined in: [src/utils/broadcast.ts:30](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L30)
+Defined in: [src/utils/broadcast.ts:33](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L33)
 
 Reply to a "discoverSessions" packet.
+
+#### buildNumber
+
+> **buildNumber**: `string`
+
+The build number of the BetterYTM build running in the session.
 
 #### domain
 
@@ -84,12 +92,28 @@ For actual unique identification, use the TxID in the `from` field of the transm
 
 Document title of the sender's tab for easier identification.
 
+#### version
+
+> **version**: `string`
+
+The version of the BetterYTM build running in the session.
+
+***
+
+### pluginsUpdated
+
+> **pluginsUpdated**: `void`
+
+Defined in: [src/utils/broadcast.ts:27](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L27)
+
+Whenever a plugin was registered, unregistered, had permissions modified, or anything similar.
+
 ***
 
 ### reloadTabs
 
 > **reloadTabs**: `void`
 
-Defined in: [src/utils/broadcast.ts:24](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L24)
+Defined in: [src/utils/broadcast.ts:25](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L25)
 
-Reloads all open tabs.
+Reloads all open tabs running BetterYTM except the sender's.

@@ -6,7 +6,7 @@
 
 # Interface: BytmDialogEvents
 
-Defined in: [src/components/BytmDialog.ts:43](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L43)
+Defined in: [src/components/BytmDialog.ts:47](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L47)
 
 ## Extends
 
@@ -22,7 +22,7 @@ Defined in: [src/components/BytmDialog.ts:43](https://github.com/Sv443/BetterYTM
 
 > **clear**: () => `void`
 
-Defined in: [src/components/BytmDialog.ts:51](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L51)
+Defined in: [src/components/BytmDialog.ts:55](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L55)
 
 Emitted just **after** the dialog contents are cleared
 
@@ -36,7 +36,7 @@ Emitted just **after** the dialog contents are cleared
 
 > **close**: () => `void`
 
-Defined in: [src/components/BytmDialog.ts:45](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L45)
+Defined in: [src/components/BytmDialog.ts:49](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L49)
 
 Emitted just **after** the dialog is closed
 
@@ -50,7 +50,7 @@ Emitted just **after** the dialog is closed
 
 > **destroy**: () => `void`
 
-Defined in: [src/components/BytmDialog.ts:53](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L53)
+Defined in: [src/components/BytmDialog.ts:57](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L57)
 
 Emitted just **after** the dialog is destroyed and **before** all listeners are removed
 
@@ -64,7 +64,7 @@ Emitted just **after** the dialog is destroyed and **before** all listeners are 
 
 > **open**: () => `void`
 
-Defined in: [src/components/BytmDialog.ts:47](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L47)
+Defined in: [src/components/BytmDialog.ts:51](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L51)
 
 Emitted just **after** the dialog is opened
 
@@ -78,7 +78,7 @@ Emitted just **after** the dialog is opened
 
 > **render**: () => `void`
 
-Defined in: [src/components/BytmDialog.ts:49](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L49)
+Defined in: [src/components/BytmDialog.ts:53](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L53)
 
 Emitted just **after** the dialog contents are rendered
 

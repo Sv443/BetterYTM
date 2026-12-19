@@ -8,7 +8,7 @@
 
 > **resolveToken**(`token`): `string` \| `undefined`
 
-Defined in: [src/interface.ts:596](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/interface.ts#L596)
+Defined in: [src/interface.ts:565](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/interface.ts#L565)
 
 Checks whether the passed token is a valid auth token for any registered plugin and returns the plugin ID, else returns undefined
 

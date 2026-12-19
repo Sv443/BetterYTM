@@ -8,7 +8,7 @@
 
 > **ToastProps** = `object` & \{ `message`: `string`; `subtitle?`: `string`; \} \| \{ `element`: `HTMLElement`; `title`: `string`; \}
 
-Defined in: [src/components/toast.ts:13](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/toast.ts#L13)
+Defined in: [src/components/toast.ts:16](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/toast.ts#L16)
 
 Properties for a toast
 
