@@ -21,7 +21,7 @@ import { getStaticData } from "@util/data.ts";
 import { createElement } from "@util/element.ts";
 import { addSelectorListener, globservers } from "@/observers.ts";
 import { getSerializerStores, getSerializerStoresFull } from "@/serializers.ts";
-import { getFeatures, getFeaturesNoHidden, setFeatures } from "@/config.ts";
+import { configGetFeatsWithTags, configSetFeatsWithTags, getFeatures, getFeaturesNoHidden, setFeatures } from "@/config.ts";
 import { cfgDefaultData } from "@/configSchema.ts";
 import { autoLikeStore } from "@feat/autoLike.ts";
 import { fetchLyricsUrlTop, fuzzyFetchLyricsInfo } from "@feat/lyrics.ts";
@@ -697,5 +697,7 @@ export function getInternals(token: string | undefined) {
     broadcastTxID,
     emitBroadcast,
     getStaticData,
+    configSetFeatsWithTags,
+    configGetFeatsWithTags,
   };
 }

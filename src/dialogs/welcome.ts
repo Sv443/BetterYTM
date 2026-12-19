@@ -5,7 +5,7 @@ import { loggers } from "@util/logging.ts";
 import { createElement } from "@util/element.ts";
 import { tryUse } from "@/core/hooks.ts";
 import { BytmDialog } from "@comp/BytmDialog.ts";
-import { configSetFeatsWithTags, getFeature, getFeatures, getFeaturesWithTags, setFeatures } from "@/config.ts";
+import { configSetFeatsWithTags, getFeature, getFeatures, configGetFeatsWithTags, setFeatures } from "@/config.ts";
 import { mode, scriptInfo } from "@/constants.ts";
 import { featDefaults } from "@feat/featDefaults.ts";
 import { forceEmitSiteEvent } from "@/siteEvents.ts";
@@ -157,7 +157,7 @@ async function renderBody() {
 
     for(const [, ftInfo] of Object.entries(featDefaults)) {
       if("tags" in ftInfo && ftInfo.tags.includes("privacy") && typeof ftInfo.default === "boolean")
-        privacySelectDefaultVal = Object.values(getFeaturesWithTags(["privacy"])).filter(v => typeof v === "boolean").every(v => !v) ? "enhanced" : "default";
+        privacySelectDefaultVal = Object.values(configGetFeatsWithTags(["privacy"])).filter(v => typeof v === "boolean").every(v => !v) ? "enhanced" : "default";
     }
 
     privacySelectElem.value = privacySelectDefaultVal;

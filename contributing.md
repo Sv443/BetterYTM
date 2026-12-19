@@ -519,6 +519,12 @@ The usage and example blocks on each are written in TypeScript but can be used i
 > | `setGlobalProp` | `Function` | Sets a global property on the `unsafeWindow.BYTM` object |
 > | `enableDiscardBeforeUnload` | `Function` | Enables discarding of the "beforeunload" window event (disables "you have unsaved data" popup) |
 > | `disableDiscardBeforeUnload` | `Function` | Disables discarding of the "beforeunload" window event (re-enables "you have unsaved data" popup) |
+> | `globservers` | `Object` | Object of all [UserUtils `SelectorObserver`](https://github.com/Sv443-Network/UserUtils/blob/main/docs.md#class-selectorobserver) instances used by BYTM. |
+> | `getSerializerStores` | `Function` | Returns all [CoreUtils/UserUtils `DataStore`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastore) instances whose data is cached in memory, mainly configuration data. |
+> | `getSerializerStoresFull` | `Function` | Returns all [CoreUtils/UserUtils `DataStore`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastore) instances used by BYTM, including those containing only volatile cache data. |
+> | `getStaticData` | `Object` | Returns the whole fetched and parsed object in `assets/data.json` from the remote host. |
+> | `configGetFeatsWithTags` | `Function` | Returns a subset of the feature config where each property's feature has all the given feature tags. |
+> | `configSetFeatsWithTags` | `Function` | Sets all features in the config that match all the provided feature tags with the corresponding type's value. |
 
 <br>
 

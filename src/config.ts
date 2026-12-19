@@ -121,7 +121,7 @@ export async function configSetFeatsWithTags(tags: FeatureTag[], setFeatureValue
 }
 
 /** Returns a subset of the feature config where each property's feature has *all* the given `tags`. */
-export function getFeaturesWithTags(tags: FeatureTag[]): Partial<FeatureConfig> {
+export function configGetFeatsWithTags(tags: FeatureTag[]): Partial<FeatureConfig> {
   const feats: Partial<FeatureConfig> = {};
 
   for(const [ftKey, ftInfo] of Object.entries(featDefaults)) {
