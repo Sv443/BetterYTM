@@ -10,7 +10,7 @@
   - Hotkey to quickly search for the lyrics of a song, anywhere on YT or YTM (<kbd>Alt</kbd><kbd>Q</kbd> by default).
   - Configuration option for the global alerts system (whether to show all alerts, only important ones or none).
   - 🎵 Change the styling of the currently playing queue's header and buttons, for more compatibility with third-party extensions like BetterLyrics.
-  - Advanced feature to turn on creating elements via `GM_addElement()` to bypass any CSP-related restrictions.
+  - Advanced feature to turn on creating elements via `GM_addElement()` to bypass any CSP-related restrictions. Off by default as it isn't quite performant enough yet.
 - **Improvements and Changes:**
   - Turned features that had a combined toggle and mode selection into two separate features, to allow for more flexible configuration and easier toggling:
     - `thumbnailOverlayBehavior: "never"` - replaced with `thumbnailOverlayEnabled`.
@@ -71,6 +71,8 @@
     - `getSerializerStores()` - Returns all `DataStore` instances that contain user-configured data.
     - `getSerializerStoresFull()` - Returns all `DataStore` instances, including those that are only used for caching.
     - `async getStaticData()` - Returns the contents of the `assets/data.json` asset file currently in use by BYTM.
+    - `configGetFeatsWithTags()` - Returns a subset of the feature config where each property's feature has all the given feature tags.
+    - `async configSetFeatsWithTags()` - Sets the configured dynamically typed value on all features with the given feature tags.
   - Added new events to the plugin interface:
     - `bytm:dataStoreSerializerLoaded` - Emitted after all memory-cached DataStore instances' data was lazy-loaded.
 - **Internal Changes:**
@@ -84,11 +86,11 @@
   - Made the "reload tab" feature adornment icon also show up when advanced mode is turned off.
   - Added feature info flag `reloadMenuPrompt` as a standardized way of prompting for a config menu re-render as a reaction to feature value changes.
   - More feature adornment icons are now data-generated (all `reload`, `ytmOnly`, `advanced` and `newFeature` icons).
-  - All DataStore instances that have in-memory cached data will now be lazy-loaded after feature initialization is done. Note: lazy-loading starts after `bytm:allReady`, so it's more aimed at lowering initial data access times.
-  - Features can now have tags associated with them, which is another way of filtering them, like when using the new internal functions `configSetFeatsWithTags()` and `getFeaturesWithTags()`.
+  - All `DataStore` instances that have in-memory cached data will now be lazy-loaded after feature initialization is done. Note: lazy-loading starts after `bytm:allReady`, so it might still make more sense to listen to feature initialization events, or the events on each `DataStore` instance directly (via `BYTM.getInternals().getSerializerStores()`).
+  - Features can now have tags associated with them, which is another way of filtering them. Currently this is being used in the new internal functions `configGetFeatsWithTags()` and `configSetFeatsWithTags()`, which are in turn used by the welcome menu's feature selection / privacy mode input.
   - Added an advanced-mode feature that allows SelectorObserver checks and found elements to be logged to the console for performance debugging.
-  - Updated the dependencies CoreUtils to v3.8.0 and UserUtils to v11.0.0
-  - The `BytmDialog` and `MarkdownDialog` render functions now receive the dialog instance as the sole parameter.
+  - Updated the re-exported dependencies UserUtils to v11.2.0, Marked to 17.0.4 and DOMPurify to 3.3.3.
+  - The `BytmDialog` and `MarkdownDialog` render functions now receive the dialog instance as their sole parameter.
   - Changed the ID of the `BytmDialog` returned by `showPrompt()` from `prompt-dialog` to just `prompt`.
   - Added type `YTInitialPlayerResponse` exported by `src/types.ts`, for the global YT variable `ytInitialPlayerResponse`.
   - Made `getVideoElement()` work with the YT Shorts player too.
