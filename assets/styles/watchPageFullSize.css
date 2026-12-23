@@ -10,7 +10,7 @@
   --bytm-wpfs-video-aspect-ratio: 16 / 9;
   /** Height available to the main panel, derived from the content element's height */
   --bytm-wpfs-available-height: calc(
-    var(--bytm-global-wpfs-content-height, 100%) - 2 * var(--bytm-wpfs-padding-vertical)
+    var(--bytm-global-wpfs-content-height, 100%) - 1 * var(--bytm-wpfs-padding-vertical)
   );
 }
 
@@ -27,7 +27,7 @@ ytmusic-player-page > .content #side-panel {
 @media (min-width: 936px) {
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]) #main-panel.ytmusic-player-page {
     padding: 0 !important;
-    margin: 0 !important;
+    margin: var(--bytm-wpfs-padding-vertical) 0 0 0 !important;
     box-sizing: border-box;
     flex: 1 1 0;
     min-width: 0;
