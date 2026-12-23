@@ -63,7 +63,7 @@ By installing BetterYTM, you agree to the [license terms](./LICENSE.txt), [discl
 > 
 > - Should the regular version not work in your browser, please try [installing the extended compatibility edition.](https://github.com/Sv443/BetterYTM/raw/refs/heads/main/dist/BetterYTM_compat.user.js)
 > - If you want to install the latest (potentially unstable) development build, [look for the latest pull request](https://github.com/Sv443/BetterYTM/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen) and click the install button there. Please make sure to manually remove and reinstall the userscript once the next release is out to avoid any issues.
-> - Although most of this project is human-made, small parts of it were made assisted by GenAI. Find out more in the [disclaimers section.](#disclaimers)
+> - Although most of this script is human-made, small parts of it were made assisted by GenAI. Find out more in the [disclaimers section.](#disclaimers)
 
 
 <br><br>
@@ -128,10 +128,10 @@ These are the privacy policies of the external services BetterYTM uses, and what
 <br><br>
 
 ### Development
-This project is based on my extensive template for making a userscript with TypeScript and many modern language and convenience features.  
+This script is based on my extensive template for making a userscript with TypeScript and many modern language and convenience features.  
 [Check it out here](https://github.com/Sv443/Userscript.ts) if you want to make your own userscripts!  
   
-**For information on how to set this project up locally, contribute to it, or create plugins for BetterYTM, see [the contributing guide](./contributing.md)**  
+**For information on how to set the script up locally, contribute to it, or create plugins for BetterYTM, see [the contributing guide](./contributing.md)**  
   
 > [!NOTE]  
 > Each folder contains a `README.md` file with further information about the contents. If you want to know more about a specific part of the project, please refer to these files.
@@ -139,7 +139,7 @@ This project is based on my extensive template for making a userscript with Type
 <br>
 
 ### Special Thanks
-A big thank you to these people for their contributions to this project:
+A big thank you to these people for their contributions to this script:
 - [indierodo](https://github.com/indierodo): Track numbers feature
 - [cryeprecision](https://github.com/cryeprecision): Exponential volume slider feature
 - [kcangny](https://github.com/kcangny): Turkish translations
@@ -167,9 +167,9 @@ For development dependencies, please refer to `devDependencies` in [`package.jso
 <br><br>
 
 ### Disclaimers
-- **The project is not affiliated with or endorsed by YouTube, Google, Alphabet, Genius, or any other legal entity.**
-- **Generative AI was sparingly used in this project** for mindless bulk tasks and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
-- **This project doesn't own and has not modified any third party icons**, they are just re-hosted as they are [here](https://github.com/Sv443/BetterYTM/tree/main/assets/images/external/) for ensured availability and compatibility.
+- **The script is not affiliated with or endorsed by YouTube, Google, Alphabet, Genius, or any other legal entity.**
+- **Generative AI was sparingly used in this script** for mindless bulk tasks and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
+- **This script doesn't own and has not modified any third party icons**, they are just re-hosted as they are [here](https://github.com/Sv443/BetterYTM/tree/main/assets/images/external/) for ensured availability and compatibility.
 - **No extra personal data will be collected and transferred.** Everything the script itself collects is necessary for it to function and will be stored entirely on your local device.  
   Note that **requests to external services may still collect some data about you**, to the extent that those RESTful services do (which usually boils down your IP address and the videos you're watching). After first installing the script, you are able to turn all of those features off before they have a chance to transmit any data. Refer to the [privacy section](#privacy) for more information.
 - **This script comes as-is** (also see [`LICENSE.txt`](./LICENSE.txt)). I can't guarantee this software is without flaws or doesn't have a chance to potentially break something.  
