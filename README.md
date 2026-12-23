@@ -63,6 +63,7 @@ By installing BetterYTM, you agree to the [license terms](./LICENSE.txt), [discl
 > 
 > - Should the regular version not work in your browser, please try [installing the extended compatibility edition.](https://github.com/Sv443/BetterYTM/raw/refs/heads/main/dist/BetterYTM_compat.user.js)
 > - If you want to install the latest (potentially unstable) development build, [look for the latest pull request](https://github.com/Sv443/BetterYTM/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen) and click the install button there. Please make sure to manually remove and reinstall the userscript once the next release is out to avoid any issues.
+> - Although most of this project is human-made, small parts of it were made assisted by GenAI. Find out more in the [disclaimers section.](#disclaimers)
 
 
 <br><br>
@@ -166,11 +167,11 @@ For development dependencies, please refer to `devDependencies` in [`package.jso
 <br><br>
 
 ### Disclaimers
-- **I am not affiliated with or endorsed by YouTube, Google, Alphabet, Genius, or anyone else but myself.**
-- **I use Generative AI lightly in this project** for mindless bulk tasks and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
-- **I don't own and have not modified any third party icons**, I just re-host them as they are [here](https://github.com/Sv443/BetterYTM/tree/main/assets/images/external/) for ensured availability and compatibility.
-- **I do not intend to ever remotely collect any data about you.** Everything in this script is done and stored locally on your device or on the site the script runs on.  
-  Do note that **requests to external services may still collect some data about you**, to the extent that those RESTful services do (which usually boils down your IP address and the videos you're watching). Refer to the [privacy section](#privacy) for more information.
+- **The project is not affiliated with or endorsed by YouTube, Google, Alphabet, Genius, or any other legal entity.**
+- **Generative AI was sparingly used in this project** for mindless bulk tasks and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
+- **This project doesn't own and has not modified any third party icons**, they are just re-hosted as they are [here](https://github.com/Sv443/BetterYTM/tree/main/assets/images/external/) for ensured availability and compatibility.
+- **No extra personal data will be collected and transferred.** Everything the script itself collects is necessary for it to function and will be stored entirely on your local device.  
+  Note that **requests to external services may still collect some data about you**, to the extent that those RESTful services do (which usually boils down your IP address and the videos you're watching). After first installing the script, you are able to turn all of those features off before they have a chance to transmit any data. Refer to the [privacy section](#privacy) for more information.
 - **This script comes as-is** (also see [`LICENSE.txt`](./LICENSE.txt)). I can't guarantee this software is without flaws or doesn't have a chance to potentially break something.  
 I will however gladly accept your [bug reports and feature requests](https://github.com/Sv443/BetterYTM/issues/new/choose) or [contributions to the codebase or translations.](https://github.com/Sv443/BetterYTM/blob/main/contributing.md)
 

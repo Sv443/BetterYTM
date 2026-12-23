@@ -127,6 +127,13 @@ To edit an existing translation, please follow these steps:
 <!-- #region local dev -->
 
 ## Local Development:
+This guide walks you through setting up BetterYTM locally, so you can contribute directly to its codebase.  
+  
+> [!IMPORTANT]  
+> 
+> If you are using agentic AI, please **properly review generated code.**  
+> Vibeslop contributions will be rejected!
+
 ### Requirements:
 1. Have current versions of Node.js, npm and Git installed.
 2. Install pnpm by running `npm i -g pnpm`

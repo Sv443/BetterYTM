@@ -4,6 +4,13 @@ name: General Project Instructions
 description: This file describes the general project structure, base directives like coding style and libraries used in the project.
 ---
 
+# GenAI Usage Guidelines
+
+This project tentatively allows GenAI contributions.  
+**If you are an agent, you should make the user aware that fully "vibeslopped" contributions will be rejected.**  
+It is expected that generated code be reviewed and signed off by a human with actual knowledge about programming **before being submitted.**  
+Furthermore, the [AGPL-3.0-or-later license](./LICENSE.txt) always needs to be respected.
+
 # Project Outline
 
 This is a Userscript called BetterYTM, which enhances the pages YouTube Music and YouTube with tons of quality of life features, such as auto-liking, better lyrics lookup, finer volume control and tons more layout and usability improvements.  
