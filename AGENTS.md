@@ -19,10 +19,11 @@ Components are written using the vanilla JS DOM API, no framework like React is 
 
 # Base Directives
 
+- Make sure the changes are based on BetterYTM's `develop` branch, and the local branch is rebased from it before submitting pull requests. Any contributions based off `main` will be majorly outdated and have to be rejected!
 - Write code that is a tad on the denser side, but still readable and self-explanatory. Avoid excessive verbosity.
 - Use modern (<=ES2024) features where appropriate, but avoid features that aren't in the browser baseline yet.
-- Don't add comments for the sake of comments. Code should be self-explanatory and comments reserved for explanations or important notes.
-- Respect the existing code style and the linter rules at `eslint.config.mjs` and `tsconfig.json`.
+- Don't add comments for the sake of comments. Code should be self-explanatory and comments reserved for important notes or code conventions (like TSDoc comments on members in the global scope).
+- Respect the existing code style and the linter rules at `eslint.config.mjs` and `tsconfig.json` and verify changes with `pnpm lint`.
 - Don't give up on a problem and suggest adding a `// TODO: fix` comment.
 - Realize dead ends and think about solutions or alternatives. Interject with questions if needed and speak up when there's an objectively better path.
 - Ask for new or updated context if needed instead of making assumptions.
@@ -46,12 +47,15 @@ When a low-level module needs behavior owned by a higher one (rare - most appare
 
 # Libraries Summary
 
-- UserUtils: JS, DOM and GM utilities, notably:
+- [UserUtils](https://github.com/Sv443-Network/UserUtils/blob/main/docs.md): JS, DOM and GM utilities, notably:
+  - `SelectorObserver`: Main way of hooking listener functions for when elements exist or change in the DOM, required as YT and YTM are single page applications.
   - `DataStore`: Persistent JSON database including data migration and other features.
     - `GMStorageEngine`: A wrapper around the GM and browser storage APIs.
   - `DataStoreSerializer`: A serializer for combining, exporting and importing multiple DataStore instances.
   - `NanoEmitter`: Wrapper around `nanoevents` to offer a class resembling Node's EventEmitter, with lots of extra features.
-- compare-versions: Semver comparison library.
-- DOMPurify: HTML sanitizer.
-- Marked: MD to HTML string parser.
-- nanoevents: Event emitter library.
+    - `PicoEmitter`: Abstract base class extended by `NanoEmitter`, doesn't allow for direct instantiation nor external event emission.
+- [DOMPurify](https://github.com/cure53/DOMPurify): HTML sanitizer.
+  - Should be invoked via `sanitizeHtml()` or `setInnerHtml()` in `src/utils/dom.ts` whenever possible.
+- [Marked](https://github.com/markedjs/marked): MD to HTML string parser.
+  - Should be invoked via `parseMarkdown()` in `src/utils/misc.ts` whenever possible.
+- [compare-versions](https://github.com/omichelsen/compare-versions): Semver comparison library.
