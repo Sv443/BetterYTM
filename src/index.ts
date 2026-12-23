@@ -499,7 +499,7 @@ async function preloadResources() {
     .map(k => getResourceUrl(k as ResourceKey));
   const urls = await Promise.all(urlPromises);
   if(urls.length > 0)
-    loggers.init.info("Preloading", urls.length, "resources:", urls);
+    loggers.init.log("Preloading", urls.length, "of", Object.keys(resourcesJson.resources).length, "resources");
   else
     loggers.init.info("No resources to preload");
   await preloadImages(urls);

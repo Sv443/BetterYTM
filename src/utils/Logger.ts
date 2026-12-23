@@ -74,6 +74,12 @@ export const loggerCategoryMapping = {
   xhr:           "XHR",
 } as const satisfies Record<string, LogCategory>;
 
+/** Whether the given value is a `BytmDialog`, checked without importing the component */
+function isBytmDialog(val: unknown): val is { id: string, isOpen: () => boolean } {
+  return typeof val === "object" && val !== null
+    && (val as { [Symbol.toStringTag]?: string })[Symbol.toStringTag] === "BytmDialog";
+}
+
 /**
  * Class used for all kinds of ephemeral logging. Log data does *not* persist across sessions.  
  * Each log has a category, severity, timestamp, and arguments, so that they can be filtered, serialized and displayed neatly.  
@@ -81,12 +87,6 @@ export const loggerCategoryMapping = {
  * All instances share a single static log store accessible via {@linkcode Logger.logs}.  
  * Custom logging infrastructure should push new log lines using the static method {@linkcode Logger.pushLog()}, so that a BYTM log download will include the custom logs as well.
  */
-/** Whether the given value is a `BytmDialog`, checked without importing the component */
-function isBytmDialog(val: unknown): val is { id: string, isOpen: () => boolean } {
-  return typeof val === "object" && val !== null
-    && (val as { [Symbol.toStringTag]?: string })[Symbol.toStringTag] === "BytmDialog";
-}
-
 export class Logger {
   public readonly category: LogCategory;
 
