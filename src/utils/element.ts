@@ -3,6 +3,9 @@ import { loggers } from "@util/logging.ts";
 import { getFeature } from "@/config.ts";
 import type { ElementAttributeMap } from "@/types.ts";
 
+/** Keys that are passed to `GM_addElement()` directly - their property and attribute names have to be identical */
+const gmAddElementKeys = new Set(["src", "srcset", "href", "type", "textContent"]);
+
 /**
  * Creates an element using [`GM_addElement()`](https://www.tampermonkey.net/documentation.php?q=GM_addElement#api:GM_addElement) to bypass [CSP.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)  
  * If `useGMaddElement` is disabled or the grant is not available, falls back to [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement).  
@@ -59,8 +62,7 @@ export function createElement<
 
   const createElementFallback = () => {
     const elem = document.createElement(tagName) as TElement;
-    for(const [key, val] of Object.entries(attributes ?? {}))
-      elem[key as keyof typeof elem] = val;
+    Object.assign(elem, attributes);
     modifyElement?.(elem);
     return elem;
   };
@@ -69,9 +71,16 @@ export function createElement<
     if(!getFeature("useGMaddElement") && !force)
       return createElementFallback();
 
-    const elem = GM_addElement(tagName, attributes ?? {}) as TElement;
+    // GM_addElement() expects attribute names instead of property names, hence ts:
+    const gmAttrs: Record<string, unknown> = {};
+    const props: Record<string, unknown> = {};
+    for(const [key, val] of Object.entries(attributes ?? {}))
+      (gmAddElementKeys.has(key) ? gmAttrs : props)[key] = val;
+
+    const elem = GM_addElement(tagName, gmAttrs) as TElement;
     if(!(elem instanceof HTMLElement))
       throw new DatedError(`Value returned by GM_addElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+    Object.assign(elem, props);
     modifyElement?.(elem);
     if(!(elem instanceof HTMLElement))
       throw new DatedError(`Value returned by modifyElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
