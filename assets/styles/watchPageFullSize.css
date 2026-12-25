@@ -27,7 +27,6 @@ ytmusic-player-page > .content #side-panel {
 @media (min-width: 936px) {
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]) #main-panel.ytmusic-player-page {
     padding: 0 !important;
-    margin: var(--bytm-wpfs-padding-vertical) 0 0 0 !important;
     box-sizing: border-box;
     flex: 1 1 0;
     min-width: 0;
@@ -111,4 +110,9 @@ ytmusic-player-page > .content #side-panel {
     height: 100% !important;
     object-fit: var(--bytm-global-wpfs-video-fit, scale-down);
   }
+}
+
+#side-panel ytmusic-player-queue ytmusic-player-queue-item .left-items {
+  width: 38px;
+  height: 38px;
 }

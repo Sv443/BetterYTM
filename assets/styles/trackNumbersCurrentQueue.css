@@ -5,7 +5,7 @@
 .bytm-dom-ytm ytmusic-player-page ytmusic-player-queue-item::before {
   counter-increment: section;
   content: counter(section, decimal-leading-zero);
-  font-size: 1.5em;
+  font-size: 1.65em;
   font-weight: bold;
   color: var(--ts-secondary-text-color, #ededed);
   margin-right: 12px;
