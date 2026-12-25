@@ -1,5 +1,5 @@
-import { clamp, DatedError, type LooseUnion } from "@sv443-network/userutils";
-import { initDate, initTime, scriptInfo } from "@/constants.ts";
+import { clamp, DatedError, lightenColor, type LooseUnion } from "@sv443-network/userutils";
+import { initDate, initTime, mode, scriptInfo } from "@/constants.ts";
 import { LogLevel } from "@/types.ts";
 
 /** Predefined log categories for better organization and filtering. Also allows any other string value. Prefer using PascalCase. */
@@ -156,8 +156,8 @@ export class Logger {
    */
   constructor(category: LogCategory, options?: LoggerOptions) {
     this.category = category;
-    this.conPrefixStyled = `%c[${scriptInfo.name}]%c·%c[${category}]%c`;
-    this.conPrefixDbgStyled = `%c[${scriptInfo.name}]%c·%c[${category}]%c·%c[#DEBUG#]%c`;
+    this.conPrefixStyled = `%c[${scriptInfo.name}]%c %c[${category}]%c`;
+    this.conPrefixDbgStyled = `%c[${scriptInfo.name}]%c %c[${category}]%c %c[#DEBUG#]%c`;
     this.conPrefix = this.conPrefixStyled.replace(/%c/gm, "");
     this.conPrefixDbg = this.conPrefixDbgStyled.replace(/%c/gm, "");
     this.onError = options?.onError ?? null;
@@ -289,22 +289,27 @@ export class Logger {
   public getPrefix(isDebug = false): [prefix: string, ...styles: string[]] {
     const gradientBg = true;
 
+    const commonStyle = "color: #f2f2f2; padding: 0px 1px; border-radius: 2px;";
+
+    const borderLightenPercent = 65;
     const baseStyles = [
-      "color: #f2f2f2; background: rgb(154, 31, 103); background: linear-gradient(90deg, rgb(154, 31, 103) 0%, rgb(135, 31, 31) 40%, rgb(165, 57, 36) 100%);",
-      "color: #f2f2f2; background: revert;",
-      `color: #f2f2f2; background: ${Logger.getCategoryColor(this.category)};`,
+      mode === "production"
+        ? `${commonStyle}border: 1px solid ${lightenColor("rgb(135, 31, 31)", borderLightenPercent)}; background: rgb(154, 31, 103); background: linear-gradient(90deg, rgb(154, 31, 103) 0%, rgb(135, 31, 31) 40%, rgb(165, 57, 36) 100%);`
+        : `${commonStyle}border: 1px solid rgb(64, 145, 225); background: rgb(38, 160, 172); background: linear-gradient(90deg, rgb(38, 160, 172) 0%, rgb(33, 48, 158) 40%, rgb(72, 66, 178) 100%);`,
+      `${commonStyle}background: revert; font-size: 0.5em;`,
+      `${commonStyle}border: 1px solid ${lightenColor(Logger.getCategoryColor(this.category), borderLightenPercent)}; background: ${Logger.getCategoryColor(this.category)};`,
     ];
 
     const regularStyles = [
       ...baseStyles,
-      "color: #f2f2f2; background: revert;",
+      `${commonStyle}background: revert; font-size: 0.5em;`,
     ];
 
     const dbgStyles = [
       ...baseStyles,
-      "color: #f2f2f2; background: revert;",
-      `color: #f2f2f2; background: ${loggerCategoryColors.Debug};`,
-      "color: #f2f2f2; background: revert;",
+      `${commonStyle}background: revert; font-size: 0.5em;`,
+      `${commonStyle}background: ${loggerCategoryColors.Debug};`,
+      `${commonStyle}background: revert;`,
     ];
 
     return [
