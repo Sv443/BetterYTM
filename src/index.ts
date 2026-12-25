@@ -164,7 +164,7 @@ async function init() {
     setLogLevel(features.logLevel);
 
     const sesId = getSessionId();
-    loggers.init.info("Session started with ID:", sesId === null ? "(Error: sessionStorage not available)" : sesId, LogLevel.Info);
+    loggers.init.info(`Session started with ID '${sesId === null ? "(Error: sessionStorage not available)" : sesId}'`);
 
     // resource cache:
     const endResCacheDur = measureInitDuration("initResourceCache");

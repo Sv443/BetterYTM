@@ -83,7 +83,7 @@ export async function getStaticData(): Promise<StaticData> {
     if(res.ok) {
       const data = await res.json();
       if(isStaticData(data)) {
-        loggers.data.info("Successfully loaded remote static data:", data, LogLevel.Info);
+        loggers.data.info("Fetched remote static data.json:", data, LogLevel.Info);
         return setStaticData(data);
       }
       else

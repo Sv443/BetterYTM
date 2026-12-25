@@ -244,7 +244,7 @@ export async function registerPluginInternal(def: PluginDef, isDev = false): Pro
       array: parseBitSetEnumArray(grantedPermsInt, PluginIntent as unknown as BitSetTSEnum),
     };
 
-    loggers.plugin.info(`Successfully registered plugin '${plKey}'`, LogLevel.Info);
+    loggers.plugin.info(`Registered plugin '${plKey}'`, LogLevel.Info);
 
     setTimeout(() => emitOnPlugins("pluginRegistered", (d) => sameDef(d, def), pluginDefToInfo(def)!), 0);
 

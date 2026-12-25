@@ -7,8 +7,8 @@ import { siteEvents } from "@/siteEvents.ts";
 import { getLikeDislikeBtns, getVideoTime } from "@util/dom.ts";
 import { getDomain } from "@util/domain.ts";
 import { loggers } from "@util/logging.ts";
-import { LogLevel, type Domain, type FeatKeysOfType, type HotkeyObj } from "@/types.ts";
 import { promptLyricsSearch } from "@feat/lyrics.ts";
+import type { Domain, FeatKeysOfType, HotkeyObj } from "@/types.ts";
 import "./hotkeys.css";
 
 //#region init
@@ -37,7 +37,7 @@ export async function initHotkeys() {
       loggers.hotkey.error(`Error while initializing hotkey feature '${inits[i][0]}':`, res.reason);
   });
 
-  loggers.hotkey.info("Initialized all hotkey features", LogLevel.Info);
+  loggers.hotkey.info("Initialized all hotkey features");
 
   return results;
 }

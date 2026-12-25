@@ -161,7 +161,7 @@ export function initSiteEvents() {
         },
       });
 
-      loggers.siteEvent.info("Successfully initialized SiteEvents observers");
+      loggers.siteEvent.info("Initialized SiteEvents observers");
 
       observers = observers.concat([
         queueObs,

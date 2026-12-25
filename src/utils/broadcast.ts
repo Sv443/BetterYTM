@@ -162,7 +162,7 @@ export function initBroadcast() {
   // receive and handle broadcast packets:
   siteEvents.on("broadcast", handleBroadcastPacket);
 
-  loggers.broadcast.info(`Initialized broadcast module with TxID "${broadcastTxID}"`);
+  loggers.broadcast.info(`Initialized broadcast module with TxID '${broadcastTxID}'`);
 }
 
 

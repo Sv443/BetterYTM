@@ -46,7 +46,7 @@ export const serializeLogs = Logger.serializeLogs.bind(Logger);
 export function setLogLevel(level: LogLevel) {
   setGlobalProp("logLevel", level);
   if(Logger.curLogLevel !== level)
-    loggers.misc.log("Set the log level to", LogLevel[level]);
+    loggers.misc.log(`Set the log level to '${LogLevel[level]}' (${level})`);
   Logger.curLogLevel = level;
 }
 
