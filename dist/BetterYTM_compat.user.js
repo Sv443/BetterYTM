@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@fd2f6e61/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@9b860369/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 25 Dec 2026 00:11:06 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 00:14:36 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ fd2f6e61                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ 9b860369                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ 8AC1gJ4T7gzO                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ 03Q2l742RMrC                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3134,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "fd2f6e61";
+	var buildNumber$1 = "9b860369";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798157466136;
+	var buildTimestamp = 1798157676947;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -16442,7 +16442,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		});
 		const cfgOptTextElem = createElement("div", {
 			className: "bytm-yt-cfg-menu-option-text style-scope",
-			textContent: scriptInfo$1.name
+			textContent: t("config_menu_option", scriptInfo$1.name)
 		});
 		cfgOptItemElem.appendChild(cfgOptImgElem);
 		cfgOptItemElem.appendChild(cfgOptTextElem);
@@ -18765,7 +18765,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "fd2f6e61",
+				buildNumber: "9b860369",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
