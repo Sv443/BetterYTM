@@ -211,14 +211,6 @@ export const featInfo = {
     unit: "ms",
     advanced: true,
   },
-  verboseObservers: {
-    ...featDefaults.verboseObservers,
-    category: "general",
-    group: "bytmInternal",
-    supportedSites: ["ytm", "yt"],
-    advanced: true,
-    reloadRequired: true,
-  },
   globalAlertMode: {
     ...featDefaults.globalAlertMode,
     category: "general",
@@ -323,6 +315,14 @@ export const featInfo = {
       { value: LogLevel.Info, label: t("log_level_info") },
     ],
     advanced: true,
+  },
+  verboseObservers: {
+    ...featDefaults.verboseObservers,
+    category: "general",
+    group: "logging",
+    supportedSites: ["ytm", "yt"],
+    advanced: true,
+    reloadRequired: true,
   },
   logEvents: {
     ...featDefaults.logEvents,

@@ -991,14 +991,12 @@ export type FeatureFuncProps = {
   /**
    * Whether changing the feature requires a page reload to take effect.  
    * Prompts the user to reload the page when changing the feature value in the config menu.
-   * - ⚠️ When setting this to true, also make sure to add the `reload` adornment to the `adornments` property.
+   * - When setting this to true, the `reload` adornment will automatically be added to the `adornments` property.
    */
   reloadRequired?: boolean;
   /**
    * Whether the user should be prompted to remount the menu after the feature's value was changed.  
-   * Useful for features that influence something inside the config menu at render time.  
-   *   
-   * This option alone does not require a `reload` adornment, it should only be added when `reloadRequired` is also set to true.
+   * Useful for features that influence something inside the config menu at render time.
    */
   reloadMenuPrompt?: boolean;
   /**
@@ -1045,7 +1043,8 @@ export type FeatureInfoEntry = {
     renderValue?: (value: string) => string | Promise<string>;
     /**
      * Array of functions returning HTML strings that are prepended to the feature's text description in the config menu.  
-     * For a list of available adornments, search for `const adornments` in `src/features/index.ts`.
+     * For a list of available adornments, search for `const adornments` in `src/features/index.ts`.  
+     * Note that some adornments are automatically added based on the other properties. Find these in the `function resolveAdornments` in `src/features/featAdornments.ts`.
      */
     adornments?: FeatAdornments;
 
@@ -1072,36 +1071,38 @@ export interface FeatureConfig {
   localeFallback: boolean;
   /** Whether to show a "focus content" button in the config menu to skip the navigation */
   configMenuFocusContentButtonEnabled: boolean;
-  /** Whether to check for updates to the script */
-  versionCheck: boolean;
-  /** Button to check for updates */
-  checkVersionNow: undefined;
-  /** The console log level - 0 = Debug, 1 = Info */
-  logLevel: LogLevel;
-  /** Whether to log interface and site events to the console */
-  logEvents: boolean;
-  /** Whether to log HTTP requests sent via `GM.xmlHttpRequest` to the console */
-  logHttp: boolean;
-  /** Amount of seconds to show BYTM's toasts for */
-  toastDuration: number;
-  /** Whether to show a toast on generic errors */
-  showToastOnGenericError: boolean;
   /** Amount of seconds until the feature initialization times out */
   initTimeout: number;
   /** Time in milliseconds between SelectorObserver checks - lower number = faster reaction to DOM changes but also more CPU usage */
   defaultObserverDebounce: number;
-  /** Whether to log whenever a SelectorObserver checks for elements and finds a selector */
-  verboseObservers: boolean;
   /** Whether to show global alert messages and which ones to show */
   globalAlertMode: "never" | "all" | "importantOnly";
   /** Whether to use `GM_addElement()` instead of `document.createElement()` - slower, but bypasses CSP */
   useGMaddElement: boolean;
   /** Button that shows the welcome menu again. */
   openWelcomeMenu: undefined;
+  /** Whether to check for updates to the script */
+  versionCheck: boolean;
+  /** Button to check for updates */
+  checkVersionNow: undefined;
+  /** Which format to use for the like/dislike ratio on the currently playing song */
+  numbersFormat: NumberLengthFormat;
+  /** Amount of seconds to show BYTM's toasts for */
+  toastDuration: number;
+  /** Whether to show a toast on generic errors */
+  showToastOnGenericError: boolean;
   /** Button that resets the config to the default state */
   resetConfig: undefined;
   /** Button to reset every DataStore instance to their default values */
   resetEverything: undefined;
+  /** The console log level - 0 = Debug, 1 = Info */
+  logLevel: LogLevel;
+  /** Whether to log whenever a SelectorObserver checks for elements and finds a selector */
+  verboseObservers: boolean;
+  /** Whether to log interface and site events to the console */
+  logEvents: boolean;
+  /** Whether to log HTTP requests sent via `GM.xmlHttpRequest` to the console */
+  logHttp: boolean;
   /** Whether to show advanced settings in the config menu */
   advancedMode: boolean;
 
@@ -1146,8 +1147,6 @@ export interface FeatureConfig {
   showVotes: boolean;
   /** Whether to swap the like and dislike buttons in the media controls */
   swapLikeDislikeButtons: boolean;
-  /** Which format to use for the like/dislike ratio on the currently playing song */
-  numbersFormat: NumberLengthFormat;
   /** Whether to remove all padding around the main content on the /watch page on YTM */
   watchPageFullSize: boolean;
   /** How to fit videos with a different aspect ratio than the player into the full-size player on the /watch page (only applies if `watchPageFullSize` is enabled) */

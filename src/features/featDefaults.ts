@@ -35,11 +35,6 @@ export const featDefaults = {
     max: 10_000,
     since: "3.1.0",
   },
-  verboseObservers: {
-    type: "toggle",
-    default: false,
-    since: "4.0.0",
-  },
   globalAlertMode: {
     type: "select",
     default: "all",
@@ -96,6 +91,11 @@ export const featDefaults = {
     type: "select",
     default: LogLevel.Info,
     since: "1.0.0",
+  },
+  verboseObservers: {
+    type: "toggle",
+    default: false,
+    since: "4.0.0",
   },
   logEvents: {
     type: "toggle",
