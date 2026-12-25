@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@ed16feed/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@fd2f6e61/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -110,7 +110,7 @@
 // @grant             GM.openInTab
 // @grant             GM.registerMenuCommand
 // @grant             unsafeWindow
-// @require           https://cdn.jsdelivr.net/npm/@sv443-network/userutils@11.2.0/dist/UserUtils.umd.js
+// @require           https://cdn.jsdelivr.net/npm/@sv443-network/userutils@11.3.0/dist/UserUtils.umd.js
 // @require           https://cdn.jsdelivr.net/npm/marked@17.0.4/lib/marked.umd.js
 // @require           https://cdn.jsdelivr.net/npm/compare-versions@6.1.1/lib/umd/index.js
 // @require           https://cdn.jsdelivr.net/npm/dompurify@3.3.3
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 18 Dec 2026 23:47:36 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 00:11:05 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ ed16feed                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ fd2f6e61                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ 70jQn0CkT52N                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ ErfvVkPYepUj                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "ed16feed";
+	var buildNumber$1 = "fd2f6e61";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1797637656709;
+	var buildTimestamp = 1798157465479;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -374,6 +374,10 @@
 		volume: "Volume",
 		xhr: "XHR"
 	};
+	/** Whether the given value is a `BytmDialog`, checked without importing the component */
+	function isBytmDialog(val) {
+		return typeof val === "object" && val !== null && val[Symbol.toStringTag] === "BytmDialog";
+	}
 	/**
 	* Class used for all kinds of ephemeral logging. Log data does *not* persist across sessions.  
 	* Each log has a category, severity, timestamp, and arguments, so that they can be filtered, serialized and displayed neatly.  
@@ -381,10 +385,6 @@
 	* All instances share a single static log store accessible via {@linkcode Logger.logs}.  
 	* Custom logging infrastructure should push new log lines using the static method {@linkcode Logger.pushLog()}, so that a BYTM log download will include the custom logs as well.
 	*/
-	/** Whether the given value is a `BytmDialog`, checked without importing the component */
-	function isBytmDialog(val) {
-		return typeof val === "object" && val !== null && val[Symbol.toStringTag] === "BytmDialog";
-	}
 	var Logger = class Logger {
 		category;
 		/** Current log level applied across all Logger instances. */
@@ -2203,7 +2203,7 @@
 		return modified;
 	}
 	/** Returns a subset of the feature config where each property's feature has *all* the given `tags`. */
-	function getFeaturesWithTags(tags) {
+	function configGetFeatsWithTags(tags) {
 		const feats = {};
 		for (const [ftKey, ftInfo] of Object.entries(featDefaults)) {
 			if (!("tags" in ftInfo) || "tags" in ftInfo && !tags.every((tag) => ftInfo.tags.includes(tag))) continue;
@@ -2450,7 +2450,7 @@
 		}],
 		alerts: [],
 		strings: { "ytm_platform_logo_svg_url": "https://music.youtube.com/img/on_platform_logo_dark.svg" },
-		selectors: /* @__PURE__ */ JSON.parse("{\"generic\":{\"app\":{\"yt\":\"ytd-app\",\"ytm\":\"ytmusic-app\"},\"appHeader\":{\"ytm\":\"ytmusic-header-renderer\"},\"navBar\":{\"yt\":\"#masthead-container\",\"ytm\":\"ytmusic-nav-bar\"},\"player\":{\"ytm\":\"ytmusic-player#player\"},\"playerMedia\":{\"ytm\":\"ytmusic-player #song-media-window\"},\"video\":{\"yt\":\"ytd-player #shorts-player video, ytd-player #movie_player video\",\"ytm\":\"ytmusic-player video\"},\"pageHeaderContainer_sub_ytAppHeader\":{\"yt\":\"#channel-header-container, #page-header, #page-header-container\"},\"browseResponseHeader_sub_browseResponse\":{\"ytm\":\"ytmusic-browse-response #header.ytmusic-browse-response\"},\"playlistPopup_sub_popupContainer\":{\"yt\":\"tp-yt-iron-dropdown[prevent-autonav=true]\",\"ytm\":\"tp-yt-paper-dialog\"},\"playlistPopupMainContainer_sub_popupContainer\":{\"yt\":\"yt-contextual-sheet-layout > .ytContextualSheetLayoutContentContainer\",\"ytm\":\"#playlists, #contents\"}},\"layout\":{\"navBarLogoContent\":{\"ytm\":\"ytmusic-logo a\"},\"navBarLogoPath\":{\"ytm\":\"svg > g > path\"},\"navbarSettingsButton\":{\"ytm\":\"ytmusic-nav-bar ytmusic-settings-button button\"},\"sidebarItems_sub_sidebar\":{\"ytm\":\"ytmusic-guide-entry-renderer tp-yt-paper-item\"},\"sidebarItemRenderers_sub_sidebar\":{\"ytm\":\"#contentContainer #guide-content #items ytmusic-guide-entry-renderer\"},\"miniSidebarContainer\":{\"ytm\":\"#mini-guide ytmusic-guide-renderer ytmusic-guide-section-renderer #items ytmusic-guide-entry-renderer\"},\"listItemLeftItems_sub_listItem\":{\"ytm\":\".left-items\"},\"listItemTitle_sub_listItem\":{\"ytm\":\".title-column .title a\"},\"listItem_homePage\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-carousel-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_watchPageRelated\":{\"ytm\":\"ytmusic-tab-renderer[page-type=\\\"MUSIC_PAGE_TYPE_TRACK_RELATED\\\"] ytmusic-responsive-list-item-renderer\"},\"listItem_playlists\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_genericShelves\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"genericSongListItems\":{\"ytm\":\"ytmusic-responsive-list-item-renderer, .card-content-container\"},\"genericSongListItemPlayButton_sub_listItem\":{\"ytm\":\"ytmusic-play-button-renderer\"},\"playerBarSubtitleContainer\":{\"ytm\":\".content-info-wrapper .subtitle yt-formatted-string\"},\"playerBarSubtitleAnchors_sub_playerBarInfo\":{\"ytm\":\".subtitle > yt-formatted-string a, .subtitle > yt-formatted-string span\"},\"popupListItemContainer_sub_popupContainer\":{\"yt\":\"yt-sheet-view-model .ytContextualSheetLayoutContentContainer yt-list-view-model\",\"ytm\":\"ytmusic-add-to-playlist-renderer #playlists\"},\"popupListItemsAll_sub_popupContainer\":{\"yt\":\"yt-list-view-model > toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"queueHeaderButtons_sub_sidePanel\":{\"ytm\":\"ytmusic-tab-renderer ytmusic-queue-header-renderer #buttons\"},\"queueHeaderRenderer_sub_sidePanel\":{\"ytm\":\"ytmusic-queue-header-renderer\"},\"sharePanel\":{\"yt\":\"yt-unified-share-panel-renderer\",\"ytm\":\"tp-yt-paper-dialog ytmusic-unified-share-panel-renderer\"},\"sharePanelInput_sub_sharePanel\":\"input#share-url\"},\"watchPage\":{\"channelName\":{\"yt\":\"/* regular: */ #owner ytd-channel-name yt-formatted-string a, /* collab vids: */ #owner ytd-video-owner-renderer yt-attributed-string a\",\"ytm\":\"ytmusic-player-bar .content-info-wrapper .subtitle a.yt-formatted-string[href]\"},\"votesRenderer\":{\"yt\":\"ytd-watch-metadata segmented-like-dislike-button-view-model\",\"ytm\":\".middle-controls-buttons ytmusic-like-button-renderer\"},\"votesRendererShorts\":{\"yt\":\"reel-action-bar-view-model\"},\"likeBtn\":{\"yt\":\"#actions ytd-menu-renderer like-button-view-model button\",\"ytm\":\"ytmusic-like-button-renderer #button-shape-like\"},\"likeBtnShorts\":{\"yt\":\"like-button-view-model button\"},\"likeBtnRenderer\":{\"ytm\":\"ytmusic-like-button-renderer#like-button-renderer\"},\"likeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-like\"},\"dislikeBtn\":{\"ytm\":\"ytmusic-like-button-renderer #button-shape-dislike\"},\"dislikeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-dislike\"},\"dislikeBtnShorts\":{\"yt\":\".ryd-synthetic-shorts-dislike button, dislike-button-view-model\"},\"likeBtnAlternate\":{\"yt\":\"like-button-view-model button\",\"ytm\":\"#button-shape-like button\"},\"dislikeBtnAlternate\":{\"yt\":\"dislike-button-view-model button\",\"ytm\":\"#button-shape-dislike button\"},\"progressBar\":{\"yt\":\".ytp-chrome-bottom div.ytp-progress-bar[role=\\\"slider\\\"]\",\"ytm\":\"tp-yt-paper-slider#progress-bar tp-yt-paper-progress#sliderBar\"},\"videoPlayer\":{\"yt\":\"#movie_player\"},\"songImg\":{\"ytm\":\"ytmusic-player #song-image\"}},\"songLists\":{\"all\":{\"yt\":\"yt-section-list-renderer #contents\",\"ytm\":\"ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents\"},\"searchPage\":{\"ytm\":\"ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container\"},\"currentQueueContainer\":{\"ytm\":\"ytmusic-player-queue #contents\"},\"currentQueueSongAndArtistNames\":{\"ytm\":\"yt-formatted-string\"},\"autoplayQueueContainer\":{\"ytm\":\"ytmusic-player-queue #automix-contents\"},\"playlistPageArtistName\":{\"ytm\":\"ytmusic-detail-header-renderer .metadata .subtitle-container yt-formatted-string a\"},\"playlistPageArtistNameAlternate\":{\"ytm\":\"ytmusic-responsive-header-renderer .strapline a.yt-formatted-string[href]\"},\"genericListArtistName\":{\"ytm\":\".secondary-flex-columns yt-formatted-string:first-child a, .secondary-flex-columns yt-formatted-string[title]\"},\"genericListSongName\":{\"ytm\":\".title-column yt-formatted-string a\"},\"queueItem\":{\"ytm\":\"ytmusic-player-queue-item\"},\"queueItemThumbnailImg\":{\"ytm\":\"yt-img-shadow img\"},\"queueItemPopoverContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container tp-yt-iron-dropdown\"},\"queueItemPopoverRemoveFromListBtn\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(3)\"},\"queueItemPopoverRemoveFromListBtnOptional\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(4)\"},\"queueItemDotsBtn\":{\"ytm\":\"ytmusic-menu-renderer yt-button-shape[id=\\\"button-shape\\\"] button\"},\"queueMultiSelect\":{\"ytm\":\"ytmusic-dialog[dialog-type=\\\"multiSelectMenuBar\\\"]\"},\"allCurrentQueueItems_global\":{\"ytm\":\"#contents.ytmusic-player-queue > ytmusic-player-queue-item\"},\"allCurrentQueueItemsSongInfo_global\":{\"ytm\":\".song-info, .flex-columns.ytmusic-responsive-list-item-renderer\"},\"allGenericListItems_sub_listContainer\":{\"yt\":\"div\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"}},\"volume\":{\"volSlider_sub_playerBarRightControls\":{\"ytm\":\"tp-yt-paper-slider#volume-slider\"},\"volSliderExpanded_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu tp-yt-paper-slider#expand-volume-slider\"},\"volSliderContainer_sub_playerBarRightControls\":{\"ytm\":\".bytm-vol-slider-cont\"},\"volSliderExpandedContainer_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu .bytm-vol-slider-cont\"}},\"integration\":{\"themeSongPlayerBarControls\":{\"ytm\":\"#ts-panel-container\"}},\"autoLike\":{\"titleContainer\":{\"yt\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, yt-page-header-view-model yt-dynamic-text-view-model, .ytPageHeaderViewModelHeadlineInfo > yt-dynamic-text-view-model\",\"ytm\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, ytmusic-immersive-header-renderer .ytmusic-immersive-header-renderer yt-formatted-string.title\"},\"titleContainerChannelName\":{\"yt\":\"yt-formatted-string, h1 > .yt-core-attributed-string, h1 > .ytAttributedStringHost, h1 > span\",\"ytm\":\"yt-formatted-string, span.yt-core-attributed-string\"},\"titleContainerChannelNameAlternate\":{\"ytm\":\"ytmusic-visual-header-renderer .content-container h2 yt-formatted-string\"},\"titleContainerButtonsContainer\":{\"yt\":\"#inner-header-container #buttons, yt-flexible-actions-view-model\"},\"titleContainerButtonsContainerLastButton\":{\"ytm\":\"ytmusic-subscribe-button-renderer\"},\"titleContainerButtonsContainerShareButton\":{\"ytm\":\"ytmusic-menu-renderer #top-level-buttons yt-button-renderer:last-of-type\"},\"titleContainerOtherButtons_sub_ytAppHeader\":{\"yt\":\"#channel-header-container #other-buttons, yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action, yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction\"},\"channelName_global\":{\"ytm\":\".ytmusic-immersive-header-renderer > h1 > yt-formatted-string\"},\"channelNameFallback_global\":{\"ytm\":\"ytmusic-immersive-header-renderer .content-container yt-formatted-string[role=\\\"heading\\\"]\"}},\"observer\":{\"bytmDialogContainer\":\"#bytm-dialog-container\",\"browseResponse\":{\"ytm\":\"ytmusic-browse-response\"},\"searchPage\":{\"ytm\":\"ytmusic-search-page\"},\"navBar\":{\"ytm\":\"ytmusic-nav-bar\"},\"mainPanel\":{\"ytm\":\"ytmusic-player-page #main-panel\"},\"sideBar\":{\"ytm\":\"ytmusic-app-layout tp-yt-app-drawer\"},\"sidePanel\":{\"ytm\":\"#side-panel\"},\"playerBar\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app\"},\"playerBarInfo\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app .middle-controls .content-info-wrapper\"},\"playerBarMiddleButtons\":{\"ytm\":\".middle-controls .middle-controls-buttons\"},\"playerBarRightControls\":{\"ytm\":\"#right-controls\"},\"popupContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container\"},\"ytGuide\":{\"yt\":\"#content tp-yt-app-drawer#guide #guide-inner-content\"},\"ytdBrowse\":{\"yt\":\"ytd-app ytd-page-manager ytd-browse:not([hidden])\"},\"ytAppHeader\":{\"yt\":\"#header ytd-app-header, #header ytd-tabbed-page-header\"},\"ytWatchFlexy\":{\"yt\":\"ytd-app ytd-watch-flexy\"},\"ytWatchMetadata\":{\"yt\":\"#columns #primary-inner ytd-watch-metadata\"},\"ytMasthead\":{\"yt\":\"#content ytd-masthead#masthead\"},\"ytPopupContainer\":{\"yt\":\"ytd-app > ytd-popup-container\"}}}")
+		selectors: /* @__PURE__ */ JSON.parse("{\"generic\":{\"app\":{\"yt\":\"ytd-app\",\"ytm\":\"ytmusic-app\"},\"appHeader\":{\"ytm\":\"ytmusic-header-renderer\"},\"navBar\":{\"yt\":\"#masthead-container\",\"ytm\":\"ytmusic-nav-bar\"},\"player\":{\"ytm\":\"ytmusic-player#player\"},\"playerMedia\":{\"ytm\":\"ytmusic-player #song-media-window\"},\"video\":{\"yt\":\"ytd-player #shorts-player video, ytd-player #movie_player video\",\"ytm\":\"ytmusic-player video\"},\"pageHeaderContainer_sub_ytAppHeader\":{\"yt\":\"#channel-header-container, #page-header, #page-header-container\"},\"browseResponseHeader_sub_browseResponse\":{\"ytm\":\"ytmusic-browse-response #header.ytmusic-browse-response\"},\"playlistPopup_sub_popupContainer\":{\"yt\":\"tp-yt-iron-dropdown[prevent-autonav=true]\",\"ytm\":\"tp-yt-paper-dialog\"},\"playlistPopupMainContainer_sub_popupContainer\":{\"yt\":\"yt-contextual-sheet-layout > .ytContextualSheetLayoutContentContainer\",\"ytm\":\"#playlists, #contents\"}},\"layout\":{\"navBarLogoContent\":{\"ytm\":\"ytmusic-logo a\"},\"navBarLogoPath\":{\"ytm\":\"svg > g > path\"},\"navbarSettingsButton\":{\"yt\":\"ytd-topbar-menu-button-renderer > button\",\"ytm\":\"ytmusic-nav-bar ytmusic-settings-button button\"},\"sidebarItems_sub_sidebar\":{\"ytm\":\"ytmusic-guide-entry-renderer tp-yt-paper-item\"},\"sidebarItemRenderers_sub_sidebar\":{\"ytm\":\"#contentContainer #guide-content #items ytmusic-guide-entry-renderer\"},\"miniSidebarContainer\":{\"ytm\":\"#mini-guide ytmusic-guide-renderer ytmusic-guide-section-renderer #items ytmusic-guide-entry-renderer\"},\"listItemLeftItems_sub_listItem\":{\"ytm\":\".left-items\"},\"listItemTitle_sub_listItem\":{\"ytm\":\".title-column .title a\"},\"listItem_homePage\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-carousel-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_watchPageRelated\":{\"ytm\":\"ytmusic-tab-renderer[page-type=\\\"MUSIC_PAGE_TYPE_TRACK_RELATED\\\"] ytmusic-responsive-list-item-renderer\"},\"listItem_playlists\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_genericShelves\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"genericSongListItems\":{\"ytm\":\"ytmusic-responsive-list-item-renderer, .card-content-container\"},\"genericSongListItemPlayButton_sub_listItem\":{\"ytm\":\"ytmusic-play-button-renderer\"},\"playerBarSubtitleContainer\":{\"ytm\":\".content-info-wrapper .subtitle yt-formatted-string\"},\"playerBarSubtitleAnchors_sub_playerBarInfo\":{\"ytm\":\".subtitle > yt-formatted-string a, .subtitle > yt-formatted-string span\"},\"popupListItemContainer_sub_popupContainer\":{\"yt\":\"yt-sheet-view-model .ytContextualSheetLayoutContentContainer yt-list-view-model\",\"ytm\":\"ytmusic-add-to-playlist-renderer #playlists\"},\"popupListItemsAll_sub_popupContainer\":{\"yt\":\"yt-list-view-model > toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"queueHeaderButtons_sub_sidePanel\":{\"ytm\":\"ytmusic-tab-renderer ytmusic-queue-header-renderer #buttons\"},\"queueHeaderRenderer_sub_sidePanel\":{\"ytm\":\"ytmusic-queue-header-renderer\"},\"sharePanel\":{\"yt\":\"yt-unified-share-panel-renderer\",\"ytm\":\"tp-yt-paper-dialog ytmusic-unified-share-panel-renderer\"},\"sharePanelInput_sub_sharePanel\":\"input#share-url\",\"ytmConfigMenuOptionContainer\":{\"ytm\":\"tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container\"},\"ytConfigMenuOptionContainerChild\":{\"yt\":\"ytd-active-account-header-renderer #channel-container #account-name\"},\"ytConfigMenuOptionContainerParent\":{\"yt\":\"ytd-multi-page-menu-renderer\"},\"ytConfigMenuOptionContainerSubsection\":{\"yt\":\"#container #sections yt-multi-page-menu-section-renderer:nth-of-type(4) #items\"}},\"watchPage\":{\"channelName\":{\"yt\":\"/* regular: */ #owner ytd-channel-name yt-formatted-string a, /* collab vids: */ #owner ytd-video-owner-renderer yt-attributed-string a\",\"ytm\":\"ytmusic-player-bar .content-info-wrapper .subtitle a.yt-formatted-string[href]\"},\"votesRenderer\":{\"yt\":\"ytd-watch-metadata segmented-like-dislike-button-view-model\",\"ytm\":\".middle-controls-buttons ytmusic-like-button-renderer\"},\"votesRendererShorts\":{\"yt\":\"reel-action-bar-view-model\"},\"likeBtn\":{\"yt\":\"#actions ytd-menu-renderer like-button-view-model button\",\"ytm\":\"ytmusic-like-button-renderer #button-shape-like\"},\"likeBtnShorts\":{\"yt\":\"like-button-view-model button\"},\"likeBtnRenderer\":{\"ytm\":\"ytmusic-like-button-renderer#like-button-renderer\"},\"likeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-like\"},\"dislikeBtn\":{\"ytm\":\"ytmusic-like-button-renderer #button-shape-dislike\"},\"dislikeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-dislike\"},\"dislikeBtnShorts\":{\"yt\":\".ryd-synthetic-shorts-dislike button, dislike-button-view-model\"},\"likeBtnAlternate\":{\"yt\":\"like-button-view-model button\",\"ytm\":\"#button-shape-like button\"},\"dislikeBtnAlternate\":{\"yt\":\"dislike-button-view-model button\",\"ytm\":\"#button-shape-dislike button\"},\"progressBar\":{\"yt\":\".ytp-chrome-bottom div.ytp-progress-bar[role=\\\"slider\\\"]\",\"ytm\":\"tp-yt-paper-slider#progress-bar tp-yt-paper-progress#sliderBar\"},\"videoPlayer\":{\"yt\":\"#movie_player\"},\"songImg\":{\"ytm\":\"ytmusic-player #song-image\"}},\"songLists\":{\"all\":{\"yt\":\"yt-section-list-renderer #contents\",\"ytm\":\"ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents\"},\"searchPage\":{\"ytm\":\"ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container\"},\"currentQueueContainer\":{\"ytm\":\"ytmusic-player-queue #contents\"},\"currentQueueSongAndArtistNames\":{\"ytm\":\"yt-formatted-string\"},\"autoplayQueueContainer\":{\"ytm\":\"ytmusic-player-queue #automix-contents\"},\"playlistPageArtistName\":{\"ytm\":\"ytmusic-detail-header-renderer .metadata .subtitle-container yt-formatted-string a\"},\"playlistPageArtistNameAlternate\":{\"ytm\":\"ytmusic-responsive-header-renderer .strapline a.yt-formatted-string[href]\"},\"genericListArtistName\":{\"ytm\":\".secondary-flex-columns yt-formatted-string:first-child a, .secondary-flex-columns yt-formatted-string[title]\"},\"genericListSongName\":{\"ytm\":\".title-column yt-formatted-string a\"},\"queueItem\":{\"ytm\":\"ytmusic-player-queue-item\"},\"queueItemThumbnailImg\":{\"ytm\":\"yt-img-shadow img\"},\"queueItemPopoverContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container tp-yt-iron-dropdown\"},\"queueItemPopoverRemoveFromListBtn\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(3)\"},\"queueItemPopoverRemoveFromListBtnOptional\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(4)\"},\"queueItemDotsBtn\":{\"ytm\":\"ytmusic-menu-renderer yt-button-shape[id=\\\"button-shape\\\"] button\"},\"queueMultiSelect\":{\"ytm\":\"ytmusic-dialog[dialog-type=\\\"multiSelectMenuBar\\\"]\"},\"allCurrentQueueItems_global\":{\"ytm\":\"#contents.ytmusic-player-queue > ytmusic-player-queue-item\"},\"allCurrentQueueItemsSongInfo_global\":{\"ytm\":\".song-info, .flex-columns.ytmusic-responsive-list-item-renderer\"},\"allGenericListItems_sub_listContainer\":{\"yt\":\"div\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"}},\"volume\":{\"volSlider_sub_playerBarRightControls\":{\"ytm\":\"tp-yt-paper-slider#volume-slider\"},\"volSliderExpanded_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu tp-yt-paper-slider#expand-volume-slider\"},\"volSliderContainer_sub_playerBarRightControls\":{\"ytm\":\".bytm-vol-slider-cont\"},\"volSliderExpandedContainer_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu .bytm-vol-slider-cont\"}},\"integration\":{\"themeSongPlayerBarControls\":{\"ytm\":\"#ts-panel-container\"}},\"autoLike\":{\"titleContainer\":{\"yt\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, yt-page-header-view-model yt-dynamic-text-view-model, .ytPageHeaderViewModelHeadlineInfo > yt-dynamic-text-view-model\",\"ytm\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, ytmusic-immersive-header-renderer .ytmusic-immersive-header-renderer yt-formatted-string.title\"},\"titleContainerChannelName\":{\"yt\":\"yt-formatted-string, h1 > .yt-core-attributed-string, h1 > .ytAttributedStringHost, h1 > span\",\"ytm\":\"yt-formatted-string, span.yt-core-attributed-string\"},\"titleContainerChannelNameAlternate\":{\"ytm\":\"ytmusic-visual-header-renderer .content-container h2 yt-formatted-string\"},\"titleContainerButtonsContainer\":{\"yt\":\"#inner-header-container #buttons, yt-flexible-actions-view-model\"},\"titleContainerButtonsContainerLastButton\":{\"ytm\":\"ytmusic-subscribe-button-renderer\"},\"titleContainerButtonsContainerShareButton\":{\"ytm\":\"ytmusic-menu-renderer #top-level-buttons yt-button-renderer:last-of-type\"},\"titleContainerOtherButtons_sub_ytAppHeader\":{\"yt\":\"#channel-header-container #other-buttons, yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action, yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction\"},\"channelName_global\":{\"ytm\":\".ytmusic-immersive-header-renderer > h1 > yt-formatted-string\"},\"channelNameFallback_global\":{\"ytm\":\"ytmusic-immersive-header-renderer .content-container yt-formatted-string[role=\\\"heading\\\"]\"}},\"observer\":{\"bytmDialogContainer\":\"#bytm-dialog-container\",\"browseResponse\":{\"ytm\":\"ytmusic-browse-response\"},\"searchPage\":{\"ytm\":\"ytmusic-search-page\"},\"navBar\":{\"ytm\":\"ytmusic-nav-bar\"},\"mainPanel\":{\"ytm\":\"ytmusic-player-page #main-panel\"},\"sideBar\":{\"ytm\":\"ytmusic-app-layout tp-yt-app-drawer\"},\"sidePanel\":{\"ytm\":\"#side-panel\"},\"playerBar\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app\"},\"playerBarInfo\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app .middle-controls .content-info-wrapper\"},\"playerBarMiddleButtons\":{\"ytm\":\".middle-controls .middle-controls-buttons\"},\"playerBarRightControls\":{\"ytm\":\"#right-controls\"},\"popupContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container\"},\"ytGuide\":{\"yt\":\"#content tp-yt-app-drawer#guide #guide-inner-content\"},\"ytdBrowse\":{\"yt\":\"ytd-app ytd-page-manager ytd-browse:not([hidden])\"},\"ytAppHeader\":{\"yt\":\"#header ytd-app-header, #header ytd-tabbed-page-header\"},\"ytWatchFlexy\":{\"yt\":\"ytd-app ytd-watch-flexy\"},\"ytWatchMetadata\":{\"yt\":\"#columns #primary-inner ytd-watch-metadata\"},\"ytMasthead\":{\"yt\":\"#content ytd-masthead#masthead\"},\"ytPopupContainer\":{\"yt\":\"ytd-app > ytd-popup-container\"}}}")
 	};
 	//#endregion
 	//#region src/utils/domain.ts
@@ -2647,7 +2647,7 @@
 			"openuserjs": "https://openuserjs.org/scripts/Sv443/BetterYTM"
 		},
 		dependencies: {
-			"@sv443-network/userutils": "11.2.0",
+			"@sv443-network/userutils": "11.3.0",
 			"compare-versions": "6.1.1",
 			"dompurify": "3.3.3",
 			"marked": "17.0.4",
@@ -3138,6 +3138,14 @@
 	}
 	//#endregion
 	//#region src/utils/element.ts
+	/** Keys that are passed to `GM_addElement()` directly - their property and attribute names have to be identical */
+	var gmAddElementKeys = new Set([
+		"src",
+		"srcset",
+		"href",
+		"type",
+		"textContent"
+	]);
 	/**
 	* Creates an element using [`GM_addElement()`](https://www.tampermonkey.net/documentation.php?q=GM_addElement#api:GM_addElement) to bypass [CSP.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)  
 	* If `useGMaddElement` is disabled or the grant is not available, falls back to [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement).  
@@ -3152,14 +3160,18 @@
 		const modifyElement = typeof attributesOrModifyElementFn === "function" ? attributesOrModifyElementFn : void 0;
 		const createElementFallback = () => {
 			const elem = document.createElement(tagName);
-			for (const [key, val] of Object.entries(attributes ?? {})) elem[key] = val;
+			Object.assign(elem, attributes);
 			modifyElement?.(elem);
 			return elem;
 		};
 		try {
 			if (!getFeature("useGMaddElement") && !force) return createElementFallback();
-			const elem = GM_addElement(tagName, attributes ?? {});
+			const gmAttrs = {};
+			const props = {};
+			for (const [key, val] of Object.entries(attributes ?? {})) (gmAddElementKeys.has(key) ? gmAttrs : props)[key] = val;
+			const elem = GM_addElement(tagName, gmAttrs);
 			if (!(elem instanceof HTMLElement)) throw new _sv443_network_userutils.DatedError(`Value returned by GM_addElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+			Object.assign(elem, props);
 			modifyElement?.(elem);
 			if (!(elem instanceof HTMLElement)) throw new _sv443_network_userutils.DatedError(`Value returned by modifyElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
 			return elem;
@@ -7330,7 +7342,9 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			disableDiscardBeforeUnload,
 			broadcastTxID,
 			emitBroadcast,
-			getStaticData
+			getStaticData,
+			configSetFeatsWithTags,
+			configGetFeatsWithTags
 		};
 	}
 	//#endregion
@@ -7619,7 +7633,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				privacySelectElem.appendChild(optionElem);
 			}
 			let privacySelectDefaultVal = "default";
-			for (const [, ftInfo] of Object.entries(featDefaults)) if ("tags" in ftInfo && ftInfo.tags.includes("privacy") && typeof ftInfo.default === "boolean") privacySelectDefaultVal = Object.values(getFeaturesWithTags(["privacy"])).filter((v) => typeof v === "boolean").every((v) => !v) ? "enhanced" : "default";
+			for (const [, ftInfo] of Object.entries(featDefaults)) if ("tags" in ftInfo && ftInfo.tags.includes("privacy") && typeof ftInfo.default === "boolean") privacySelectDefaultVal = Object.values(configGetFeatsWithTags(["privacy"])).filter((v) => typeof v === "boolean").every((v) => !v) ? "enhanced" : "default";
 			privacySelectElem.value = privacySelectDefaultVal;
 			privacySelectElem.addEventListener("change", async () => {
 				const isPrivacy = privacySelectElem.value === "enhanced";
@@ -10276,29 +10290,33 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		container.appendChild(cfgOptElem);
 		loggers.layout.log("Added BYTM-Configuration button to menu popover");
 	}
-	/** Called whenever the titlebar (masthead) exists on YT to add a BYTM config menu button */
+	/** Called whenever the profile popover exists on YT to add a BYTM config menu button */
 	async function addConfigMenuOptionYT(container) {
-		const cfgOptWrapperElem = createElement("div");
-		cfgOptWrapperElem.classList.add("bytm-yt-cfg-menu-option", "darkreader-ignore");
-		cfgOptWrapperElem.role = "button";
-		cfgOptWrapperElem.tabIndex = 0;
-		cfgOptWrapperElem.ariaLabel = cfgOptWrapperElem.title = t("open_menu_tooltip", scriptInfo$1.name);
-		const cfgOptElem = createElement("div");
-		cfgOptElem.classList.add("bytm-yt-cfg-menu-option-inner");
-		const cfgOptImgElem = createElement("img");
-		cfgOptImgElem.classList.add("bytm-yt-cfg-menu-option-icon");
-		cfgOptImgElem.src = await getResourceUrl("img-logo_dev");
-		cfgOptImgElem.ariaHidden = "true";
-		const cfgOptItemElem = createElement("div");
-		cfgOptItemElem.classList.add("bytm-yt-cfg-menu-option-item");
-		cfgOptItemElem.textContent = scriptInfo$1.name;
-		cfgOptElem.appendChild(cfgOptImgElem);
-		cfgOptElem.appendChild(cfgOptItemElem);
-		cfgOptWrapperElem.appendChild(cfgOptElem);
-		onInteraction(cfgOptWrapperElem, () => openCfgMenu());
-		const firstChild = container?.firstElementChild;
-		if (firstChild) container.insertBefore(cfgOptWrapperElem, firstChild);
-		else return loggers.layout.error("Couldn't add config menu option to YT titlebar - couldn't find container element");
+		const cfgOptWrapperElem = createElement("div", {
+			className: "bytm-yt-cfg-menu-option darkreader-ignore",
+			role: "button",
+			tabIndex: 0,
+			title: t("open_menu_tooltip", scriptInfo$1.name)
+		});
+		const cfgOptItemElem = createElement("div", { className: "bytm-yt-cfg-menu-option-item" });
+		const cfgOptImgElem = createElement("img", {
+			className: "bytm-yt-cfg-menu-option-icon",
+			src: await getResourceUrl("img-logo_dev"),
+			ariaHidden: "true"
+		});
+		const cfgOptTextElem = createElement("div", {
+			className: "bytm-yt-cfg-menu-option-text style-scope",
+			textContent: scriptInfo$1.name
+		});
+		cfgOptItemElem.appendChild(cfgOptImgElem);
+		cfgOptItemElem.appendChild(cfgOptTextElem);
+		cfgOptWrapperElem.appendChild(cfgOptItemElem);
+		container.appendChild(cfgOptWrapperElem);
+		onInteraction(cfgOptItemElem, () => {
+			document.querySelector(getSelector("layout", "navbarSettingsButton"))?.click();
+			openCfgMenu();
+		});
+		loggers.layout.log("Added BYTM-Configuration button to menu popover");
 	}
 	/** Adds anchors around elements and tweaks existing ones so songs are easier to open in a new tab */
 	async function addAnchorImprovements() {
@@ -12282,8 +12300,16 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 				if (feats.removeThumbnailRatingBar) ftInit.push(["removeThumbnailRatingBar", (async () => void await addStyleFromResource("css-remove_thumb_rating_bar"))()]);
 			}
 			try {
-				if (domain === "ytm") addSelectorListener("popupContainer", "tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container", { listener: addConfigMenuOptionYTM });
-				else if (domain === "yt") addSelectorListener("ytGuide", "#sections ytd-guide-section-renderer:nth-child(6) #items ytd-guide-entry-renderer:nth-child(1)", { listener: (el) => el.parentElement && addConfigMenuOptionYT(el.parentElement) });
+				if (domain === "ytm") addSelectorListener("popupContainer", getSelector("layout", "ytmConfigMenuOptionContainer"), { listener: addConfigMenuOptionYTM });
+				else if (domain === "yt") addSelectorListener("ytPopupContainer", getSelector("layout", "ytConfigMenuOptionContainerChild"), {
+					continuous: true,
+					listener: (el) => {
+						const containerEl = el.closest(getSelector("layout", "ytConfigMenuOptionContainerParent"));
+						if (containerEl?.querySelector(".bytm-yt-cfg-menu-option")) return;
+						const subsecEl = containerEl?.querySelector(getSelector("layout", "ytConfigMenuOptionContainerSubsection"));
+						subsecEl && addConfigMenuOptionYT(subsecEl);
+					}
+				});
 			} catch (err) {
 				loggers.init.error("Couldn't add config menu option:", err);
 			}
@@ -12347,7 +12373,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		const preloadAssetRegex = new RegExp(resources_default.preloadAssetPattern);
 		const urlPromises = Object.keys(resources_default.resources).filter((k) => preloadAssetRegex.test(k)).map((k) => getResourceUrl(k));
 		const urls = await Promise.all(urlPromises);
-		if (urls.length > 0) loggers.init.info("Preloading", urls.length, "resources:", urls);
+		if (urls.length > 0) loggers.init.log("Preloading", urls.length, "of", Object.keys(resources_default.resources).length, "resources");
 		else loggers.init.info("No resources to preload");
 		await (0, _sv443_network_userutils.preloadImages)(urls);
 	}
@@ -12603,7 +12629,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "ed16feed",
+				buildNumber: "fd2f6e61",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),

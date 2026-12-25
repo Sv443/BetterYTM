@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@ed16feed/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@fd2f6e61/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 18 Dec 2026 23:47:37 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 00:11:06 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ ed16feed                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ fd2f6e61                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ 66yDMWJ9M2vQ                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ 8AC1gJ4T7gzO                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -195,7 +195,7 @@
 		module.exports = {};
 	}));
 	//#endregion
-	//#region node_modules/.pnpm/@sv443-network+userutils@11.2.0/node_modules/@sv443-network/userutils/dist/UserUtils.mjs
+	//#region node_modules/.pnpm/@sv443-network+userutils@11.3.0/node_modules/@sv443-network/userutils/dist/UserUtils.mjs
 	var UserUtils_exports = /* @__PURE__ */ __exportAll({
 		BrowserStorageEngine: () => BrowserStorageEngine,
 		ChecksumMismatchError: () => ChecksumMismatchError,
@@ -382,8 +382,8 @@
 		return retArray;
 	}
 	function takeRandomItem(arr) {
-		var _a;
-		return (_a = takeRandomItemIndex(arr)) == null ? void 0 : _a[0];
+		var _a2;
+		return (_a2 = takeRandomItemIndex(arr)) == null ? void 0 : _a2[0];
 	}
 	function takeRandomItemIndex(arr) {
 		const [itm, idx] = randomItemIndex(arr);
@@ -392,7 +392,7 @@
 		return [itm, idx];
 	}
 	function darkenColor(color, percent, upperCase = false) {
-		var _a;
+		var _a2;
 		color = color.trim();
 		const darkenRgb = (r2, g2, b2, percent2) => {
 			r2 = Math.max(0, Math.min(255, r2 - r2 * percent2 / 100));
@@ -408,7 +408,7 @@
 		const isHexCol = color.match(/^#?([0-9A-Fa-f]{3}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/);
 		if (isHexCol) [r, g, b, a] = hexToRgb(color);
 		else if (color.startsWith("rgb")) {
-			const rgbValues = (_a = color.match(/\d+(\.\d+)?/g)) == null ? void 0 : _a.map(Number);
+			const rgbValues = (_a2 = color.match(/\d+(\.\d+)?/g)) == null ? void 0 : _a2.map(Number);
 			if (!rgbValues) throw new TypeError("Invalid RGB/RGBA color format");
 			[r, g, b, a] = rgbValues;
 		} else throw new TypeError("Unsupported color format");
@@ -447,8 +447,8 @@
 		return Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
 	}
 	async function compress(input, compressionFormat, outputType = "string") {
-		var _a;
-		const byteArray = input instanceof Uint8Array ? input : new TextEncoder().encode((_a = input == null ? void 0 : input.toString()) != null ? _a : String(input));
+		var _a2;
+		const byteArray = input instanceof Uint8Array ? input : new TextEncoder().encode((_a2 = input == null ? void 0 : input.toString()) != null ? _a2 : String(input));
 		const comp = new CompressionStream(compressionFormat);
 		const writer = comp.writable.getWriter();
 		writer.write(byteArray);
@@ -457,8 +457,8 @@
 		return outputType === "arrayBuffer" ? uintArr : abtoa(uintArr);
 	}
 	async function decompress(input, compressionFormat, outputType = "string") {
-		var _a;
-		const byteArray = input instanceof Uint8Array ? input : atoab((_a = input == null ? void 0 : input.toString()) != null ? _a : String(input));
+		var _a2;
+		const byteArray = input instanceof Uint8Array ? input : atoab((_a2 = input == null ? void 0 : input.toString()) != null ? _a2 : String(input));
 		const decomp = new DecompressionStream(compressionFormat);
 		const writer = decomp.writable.getWriter();
 		writer.write(byteArray);
@@ -609,30 +609,30 @@
 		setTimeout(exit, timeout);
 	}
 	function getCallStack(asArray, lines = Infinity) {
-		var _a;
+		var _a2;
 		if (typeof lines !== "number" || isNaN(lines) || lines < 0) throw new TypeError("lines parameter must be a non-negative number");
 		try {
 			throw new CustomError("GetCallStack", "Capturing a stack trace with CoreUtils.getCallStack(). If you see this anywhere, you can safely ignore it.");
 		} catch (err) {
-			const stack = ((_a = err.stack) != null ? _a : "").split("\n").map((line) => line.trim()).slice(2, lines + 2);
+			const stack = ((_a2 = err.stack) != null ? _a2 : "").split("\n").map((line) => line.trim()).slice(2, lines + 2);
 			return asArray !== false ? stack : stack.join("\n");
 		}
 	}
 	function createRecurringTask(options) {
-		var _a;
+		var _a2;
 		let iterations = 0;
 		let aborted = false;
-		(_a = options.signal) == null || _a.addEventListener("abort", () => {
+		(_a2 = options.signal) == null || _a2.addEventListener("abort", () => {
 			aborted = true;
 		}, { once: true });
 		const runRecurringTask = async (initial = false) => {
 			var _a3, _b;
-			var _a2;
+			var _a22;
 			if (aborted) return;
 			try {
 				if (((_a3 = options.immediate) != null ? _a3 : true) || !initial) {
 					iterations++;
-					if ((_b = await ((_a2 = options.condition) == null ? void 0 : _a2.call(options, iterations - 1))) != null ? _b : true) {
+					if ((_b = await ((_a22 = options.condition) == null ? void 0 : _a22.call(options, iterations - 1))) != null ? _b : true) {
 						const val = await options.task(iterations - 1);
 						if (options.onSuccess) await options.onSuccess(val, iterations - 1);
 					}
@@ -685,9 +685,9 @@
 	}
 	function insertValues(input, ...values) {
 		return input.replace(/%\d/gm, (match) => {
+			var _a3;
 			var _a2;
-			var _a;
-			return (_a = (_a2 = values[Number(match.substring(1)) - 1]) != null ? _a2 : match) == null ? void 0 : _a.toString();
+			return (_a2 = (_a3 = values[Number(match.substring(1)) - 1]) != null ? _a3 : match) == null ? void 0 : _a2.toString();
 		});
 	}
 	function joinArrayReadable(array, separators = ", ", lastSeparator = " and ") {
@@ -714,8 +714,8 @@
 		].join("");
 	}
 	function truncStr(input, length, endStr = "...") {
-		var _a;
-		const str = (_a = input == null ? void 0 : input.toString()) != null ? _a : String(input);
+		var _a2;
+		const str = (_a2 = input == null ? void 0 : input.toString()) != null ? _a2 : String(input);
 		const finalStr = str.length > length ? str.substring(0, length - endStr.length) + endStr : str;
 		return finalStr.length > length ? finalStr.substring(0, length) : finalStr;
 	}
@@ -761,8 +761,8 @@
 		}
 	};
 	function createTable(rows, options) {
-		var _a2, _b, _c, _d, _e, _f, _g, _h;
-		var _a;
+		var _a3, _b, _c, _d, _e, _f, _g, _h;
+		var _a2;
 		const opts = {
 			columnAlign: "left",
 			truncateAbove: Infinity,
@@ -780,7 +780,7 @@
 		const lnCh = opts.lineCharset[opts.lineStyle];
 		const stripAnsi = (str) => str.replace(/\u001b\[[0-9;]*m/g, "");
 		const stringRows = rows.map((row) => row.map((cell) => String(cell)));
-		const colCount = (_a2 = (_a = rows[0]) == null ? void 0 : _a.length) != null ? _a2 : 0;
+		const colCount = (_a3 = (_a2 = rows[0]) == null ? void 0 : _a2.length) != null ? _a3 : 0;
 		if (colCount === 0 || stringRows.length === 0) return "";
 		if (isFinite(opts.truncateAbove)) {
 			const truncAnsi = (str, maxVisible, endStr) => {
@@ -814,21 +814,21 @@
 			for (const row of stringRows) for (let j = 0; j < row.length; j++) if (stripAnsi((_b = row[j]) != null ? _b : "").length > opts.truncateAbove) row[j] = truncAnsi((_c = row[j]) != null ? _c : "", opts.truncateAbove, opts.truncEndStr);
 		}
 		const colWidths = Array.from({ length: colCount }, (_, j) => Math.max(0, ...stringRows.map((row) => {
-			var _a3;
-			return stripAnsi((_a3 = row[j]) != null ? _a3 : "").length;
+			var _a4;
+			return stripAnsi((_a4 = row[j]) != null ? _a4 : "").length;
 		})));
 		const applyLn = (i, j, ch) => {
-			var _a3;
-			const [before = "", after = ""] = (_a3 = opts.applyLineStyle(i, j)) != null ? _a3 : [];
+			var _a4;
+			const [before = "", after = ""] = (_a4 = opts.applyLineStyle(i, j)) != null ? _a4 : [];
 			return `${before}${ch}${after}`;
 		};
 		const buildBorderRow = (lineIdx, leftCh, midCh, rightCh) => {
-			var _a3;
+			var _a4;
 			let result = "";
 			let j = 0;
 			result += applyLn(lineIdx, j++, leftCh);
 			for (let col = 0; col < colCount; col++) {
-				const cellWidth = ((_a3 = colWidths[col]) != null ? _a3 : 0) + opts.minPadding * 2;
+				const cellWidth = ((_a4 = colWidths[col]) != null ? _a4 : 0) + opts.minPadding * 2;
 				for (let ci = 0; ci < cellWidth; ci++) result += applyLn(lineIdx, j++, lnCh.horizontal);
 				if (col < colCount - 1) result += applyLn(lineIdx, j++, midCh);
 			}
@@ -882,11 +882,11 @@
 		},
 		events: {},
 		on(event, cb) {
-			var _a;
-			((_a = this.events)[event] || (_a[event] = [])).push(cb);
+			var _a2;
+			((_a2 = this.events)[event] || (_a2[event] = [])).push(cb);
 			return () => {
-				var _a2;
-				this.events[event] = (_a2 = this.events[event]) == null ? void 0 : _a2.filter((i) => cb !== i);
+				var _a3;
+				this.events[event] = (_a3 = this.events[event]) == null ? void 0 : _a3.filter((i) => cb !== i);
 			};
 		}
 	});
@@ -911,8 +911,8 @@
 		* You should use this over `this.events.emit()` in subclasses as it updates the catch-up memory for any event listed in `catchUpEvents`, so that listeners attached after emitting can still receive the latest value.
 		*/
 		emitEvent(event, ...args) {
-			var _a;
-			if ((_a = this.emitterOptions.catchUpEvents) == null ? void 0 : _a.includes(event)) this.catchUpMemory.set(event, args);
+			var _a2;
+			if ((_a2 = this.emitterOptions.catchUpEvents) == null ? void 0 : _a2.includes(event)) this.catchUpMemory.set(event, args);
 			this.events.emit(event, ...args);
 		}
 		/**
@@ -1105,7 +1105,7 @@
 		* @param opts The options for this DataStore instance
 		*/
 		constructor(opts) {
-			var _a, _b, _c;
+			var _a2, _b, _c;
 			super(opts.nanoEmitterOptions);
 			__publicField(this, "id");
 			__publicField(this, "formatVersion");
@@ -1130,7 +1130,7 @@
 			this.id = opts.id;
 			this.formatVersion = opts.formatVersion;
 			this.defaultData = opts.defaultData;
-			this.memoryCache = (_a = opts.memoryCache) != null ? _a : true;
+			this.memoryCache = (_a2 = opts.memoryCache) != null ? _a2 : true;
 			this.cachedData = this.memoryCache ? opts.defaultData : {};
 			this.migrations = opts.migrations;
 			if (opts.migrateIds) this.migrateIds = Array.isArray(opts.migrateIds) ? opts.migrateIds : [opts.migrateIds];
@@ -1163,7 +1163,7 @@
 		* Also runs all necessary migration functions if the data format has changed since the last time the data was saved.
 		*/
 		async loadData() {
-			var _a;
+			var _a2;
 			try {
 				if (this.firstInit) {
 					this.firstInit = false;
@@ -1184,7 +1184,7 @@
 							"0",
 							true,
 							"true"
-						].includes(oldEnc) ? (_a = this.compressionFormat) != null ? _a : null : null);
+						].includes(oldEnc) ? (_a2 = this.compressionFormat) != null ? _a2 : null : null);
 						else {
 							promises.push(this.engine.setValue(`${this.keyPrefix}${this.id}-enf`, this.compressionFormat));
 							promises.push(this.engine.deleteValue(`_uucfgenc-${this.id}`));
@@ -1276,13 +1276,13 @@
 		* Calling {@linkcode loadData()} or {@linkcode setData()} after this method was called will recreate persistent storage with the cached or default data.
 		*/
 		async deleteData() {
-			var _a, _b;
+			var _a2, _b;
 			await Promise.allSettled([
 				this.engine.deleteValue(`${this.keyPrefix}${this.id}-dat`),
 				this.engine.deleteValue(`${this.keyPrefix}${this.id}-ver`),
 				this.engine.deleteValue(`${this.keyPrefix}${this.id}-enf`)
 			]);
-			await ((_b = (_a = this.engine).deleteStorage) == null ? void 0 : _b.call(_a));
+			await ((_b = (_a2 = this.engine).deleteStorage) == null ? void 0 : _b.call(_a2));
 			this.emitEvent("deleteData");
 		}
 		/** Returns whether encoding and decoding are enabled for this DataStore instance */
@@ -1372,19 +1372,19 @@
 		}
 		/** Serializes the given object to a string, optionally encoded with `options.encodeData` if {@linkcode useEncoding} is not set to false and the `encodeData` and `decodeData` options are set */
 		async serializeData(data, useEncoding) {
-			var _a, _b, _c, _d, _e;
+			var _a2, _b, _c, _d, _e;
 			this.ensureDataStoreOptions();
 			const stringData = JSON.stringify(data);
-			if (!useEncoding || !((_a = this.dataStoreOptions) == null ? void 0 : _a.encodeData) || !((_b = this.dataStoreOptions) == null ? void 0 : _b.decodeData)) return stringData;
+			if (!useEncoding || !((_a2 = this.dataStoreOptions) == null ? void 0 : _a2.encodeData) || !((_b = this.dataStoreOptions) == null ? void 0 : _b.decodeData)) return stringData;
 			const encRes = (_e = (_d = (_c = this.dataStoreOptions) == null ? void 0 : _c.encodeData) == null ? void 0 : _d[1]) == null ? void 0 : _e.call(_d, stringData);
 			if (encRes instanceof Promise) return await encRes;
 			return encRes;
 		}
 		/** Deserializes the given string to a JSON object, optionally decoded with `options.decodeData` if {@linkcode useEncoding} is set to true */
 		async deserializeData(data, useEncoding) {
-			var _a, _b, _c;
+			var _a2, _b, _c;
 			this.ensureDataStoreOptions();
-			let decRes = ((_a = this.dataStoreOptions) == null ? void 0 : _a.decodeData) && useEncoding ? (_c = (_b = this.dataStoreOptions.decodeData) == null ? void 0 : _b[1]) == null ? void 0 : _c.call(_b, data) : void 0;
+			let decRes = ((_a2 = this.dataStoreOptions) == null ? void 0 : _a2.decodeData) && useEncoding ? (_c = (_b = this.dataStoreOptions.decodeData) == null ? void 0 : _b[1]) == null ? void 0 : _c.call(_b, data) : void 0;
 			if (decRes instanceof Promise) decRes = await decRes;
 			return JSON.parse(decRes != null ? decRes : data);
 		}
@@ -1454,30 +1454,30 @@
 		}
 		/** Reads the file contents */
 		async readFile() {
-			var _a2;
-			var _a, _b, _c, _d;
+			var _a3;
+			var _a2, _b, _c, _d;
 			this.ensureDataStoreOptions();
 			try {
-				if (!fs) fs = (_a = await Promise.resolve().then(() => /* @__PURE__ */ __toESM(require___vite_browser_external(), 1))) == null ? void 0 : _a.default;
+				if (!fs) fs = (_a2 = await Promise.resolve().then(() => /* @__PURE__ */ __toESM(require___vite_browser_external(), 1))) == null ? void 0 : _a2.default;
 				if (!fs) throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
 				const path = typeof this.options.filePath === "string" ? this.options.filePath : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
 				const data = await fs.readFile(path, "utf-8");
-				return data ? JSON.parse((_a2 = await ((_d = (_c = (_b = this.dataStoreOptions) == null ? void 0 : _b.decodeData) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, data))) != null ? _a2 : data) : void 0;
+				return data ? JSON.parse((_a3 = await ((_d = (_c = (_b = this.dataStoreOptions) == null ? void 0 : _b.decodeData) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, data))) != null ? _a3 : data) : void 0;
 			} catch (e) {
 				return;
 			}
 		}
 		/** Overwrites the file contents */
 		async writeFile(data) {
-			var _a2;
-			var _a, _b, _c, _d;
+			var _a3;
+			var _a2, _b, _c, _d;
 			this.ensureDataStoreOptions();
 			try {
-				if (!fs) fs = (_a = await Promise.resolve().then(() => /* @__PURE__ */ __toESM(require___vite_browser_external(), 1))) == null ? void 0 : _a.default;
+				if (!fs) fs = (_a2 = await Promise.resolve().then(() => /* @__PURE__ */ __toESM(require___vite_browser_external(), 1))) == null ? void 0 : _a2.default;
 				if (!fs) throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
 				const path = typeof this.options.filePath === "string" ? this.options.filePath : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
 				await fs.mkdir(path.slice(0, path.lastIndexOf(path.includes("/") ? "/" : "\\")), { recursive: true });
-				await fs.writeFile(path, (_a2 = await ((_d = (_c = (_b = this.dataStoreOptions) == null ? void 0 : _b.encodeData) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, JSON.stringify(data)))) != null ? _a2 : JSON.stringify(data, void 0, 2), "utf-8");
+				await fs.writeFile(path, (_a3 = await ((_d = (_c = (_b = this.dataStoreOptions) == null ? void 0 : _b.encodeData) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, JSON.stringify(data)))) != null ? _a3 : JSON.stringify(data, void 0, 2), "utf-8");
 			} catch (err) {
 				console.error("Error writing file:", err);
 			}
@@ -1535,10 +1535,10 @@
 		}
 		/** Deletes the file that contains the data of this DataStore. */
 		async deleteStorage() {
-			var _a;
+			var _a2;
 			this.ensureDataStoreOptions();
 			try {
-				if (!fs) fs = (_a = await Promise.resolve().then(() => /* @__PURE__ */ __toESM(require___vite_browser_external(), 1))) == null ? void 0 : _a.default;
+				if (!fs) fs = (_a2 = await Promise.resolve().then(() => /* @__PURE__ */ __toESM(require___vite_browser_external(), 1))) == null ? void 0 : _a2.default;
 				if (!fs) throw new ScriptContextError("FileStorageEngine requires Node.js or Deno with Node compatibility (v1.31+)", { cause: new DatedError("'node:fs/promises' module not available") });
 				const path = typeof this.options.filePath === "string" ? this.options.filePath : this.options.filePath(this.dataStoreOptions.id, this.dataStoreOptions);
 				return await fs.unlink(path);
@@ -1547,35 +1547,29 @@
 			}
 		}
 	};
-	var IndexedDBStorageEngine = class extends DataStoreEngine {
+	var _a;
+	var IndexedDBStorageEngine = (_a = class extends DataStoreEngine {
 		/**
 		* Creates an instance of `IndexedDBStorageEngine`, a {@linkcode DataStore} storage engine that uses the [IndexedDB API.](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)  
 		* This allows even non-JSON-serializable data to be stored, like a [File](https://developer.mozilla.org/en-US/docs/Web/API/File) or [Blob.](https://developer.mozilla.org/en-US/docs/Web/API/Blob)  
 		*   
-		* - ⚠️ Requires an environment with access to the [IndexedDB API.](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)  
-		* - ⚠️ Don't reuse engine instances, always create a new one for each instance of stored data (or {@linkcode DataStore} instance).
+		* - ⚠️ Requires a DOM environment with access to the [IndexedDB API.](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)  
+		* - ⚠️ Don't reuse engine instances, always create a new one for each {@linkcode DataStore} instance.
 		*/
 		constructor(options) {
 			super(options == null ? void 0 : options.dataStoreOptions);
 			__publicField(this, "options");
-			/** Name of the IndexedDB object store that holds the key-value pairs */
-			__publicField(this, "storeName");
 			/** Cached handle to the opened database, populated lazily on the first call to {@linkcode getValue}, {@linkcode setValue} or {@linkcode deleteValue} */
 			__publicField(this, "db");
 			/** Resolves once the database has finished opening, so concurrent calls don't open it more than once */
 			__publicField(this, "dbOpenPromise");
-			this.options = {
-				dbStoreName: "keyval",
-				dbPrefix: "__ds-",
-				...options
-			};
-			this.storeName = this.options.dbStoreName;
+			this.options = { ...options };
 		}
 		/** Fetches a value from persistent storage. */
 		async getValue(name, defaultValue) {
 			const db = await this.openDb();
 			const val = await new Promise((resolve, reject) => {
-				const req = db.transaction(this.storeName, "readonly").objectStore(this.storeName).get(name);
+				const req = db.transaction(_a.storeName, "readonly").objectStore(_a.storeName).get(name);
 				req.addEventListener("success", () => resolve(req.result));
 				req.addEventListener("error", () => reject(req.error));
 			});
@@ -1585,8 +1579,8 @@
 		async setValue(name, value) {
 			const db = await this.openDb();
 			await new Promise((resolve, reject) => {
-				const tx = db.transaction(this.storeName, "readwrite");
-				tx.objectStore(this.storeName).put(value, name);
+				const tx = db.transaction(_a.storeName, "readwrite");
+				tx.objectStore(_a.storeName).put(value, name);
 				tx.addEventListener("complete", () => resolve());
 				tx.addEventListener("error", () => reject(tx.error));
 				tx.addEventListener("abort", () => reject(tx.error));
@@ -1596,8 +1590,8 @@
 		async deleteValue(name) {
 			const db = await this.openDb();
 			await new Promise((resolve, reject) => {
-				const tx = db.transaction(this.storeName, "readwrite");
-				tx.objectStore(this.storeName).delete(name);
+				const tx = db.transaction(_a.storeName, "readwrite");
+				tx.objectStore(_a.storeName).delete(name);
 				tx.addEventListener("complete", () => resolve());
 				tx.addEventListener("error", () => reject(tx.error));
 				tx.addEventListener("abort", () => reject(tx.error));
@@ -1610,9 +1604,10 @@
 			if (this.dbOpenPromise) return this.dbOpenPromise;
 			if (typeof indexedDB === "undefined") throw new ScriptContextError("IndexedDBStorageEngine requires a DOM environment with access to the IndexedDB API", { cause: new DatedError("'indexedDB' is not available in the global scope") });
 			return this.dbOpenPromise = new Promise((resolve, reject) => {
-				const req = indexedDB.open(`${this.options.dbPrefix}${this.dataStoreOptions.id}`);
+				var _a2;
+				const req = indexedDB.open(`${(_a2 = this.options.dbPrefix) != null ? _a2 : "__ds-"}${this.dataStoreOptions.id}`);
 				req.addEventListener("upgradeneeded", () => {
-					req.result.createObjectStore(this.storeName);
+					req.result.createObjectStore(_a.storeName);
 				});
 				req.addEventListener("success", () => {
 					this.db = req.result;
@@ -1621,16 +1616,11 @@
 				req.addEventListener("error", () => reject(req.error));
 			});
 		}
-	};
-	var DataStoreSerializer = class _DataStoreSerializer extends PicoEmitter {
+	}, __publicField(_a, "storeName", "keyval"), _a);
+	var DataStoreSerializer = class _DataStoreSerializer {
 		constructor(stores, options = {}) {
-			super(options == null ? void 0 : options.picoEmitterOptions);
 			__publicField(this, "stores");
 			__publicField(this, "options");
-			/** Set of IDs of loaded stores. Is kept in sync via {@linkcode bindStoreEvents()}. */
-			__publicField(this, "loadedStores", /* @__PURE__ */ new Set());
-			/** Unsubscribe functions for the event listeners bound to each contained {@linkcode DataStore} instance, keyed by store ID. */
-			__publicField(this, "storeEventUnsubs", /* @__PURE__ */ new Map());
 			if (!crypto || !crypto.subtle) throw new ScriptContextError("DataStoreSerializer has to run in a secure context (HTTPS) or in another environment that implements the subtleCrypto API!");
 			this.stores = stores;
 			this.options = {
@@ -1638,56 +1628,32 @@
 				ensureIntegrity: true,
 				remapIds: {},
 				stringifyData: true,
-				picoEmitterOptions: {},
 				...options
 			};
-			for (const store of this.stores) this.bindStoreEvents(store);
 		}
 		/**
-		* Subscribes to the relevant events of a single {@linkcode DataStore} instance and forwards them as this instance's own events, so that they're also emitted when a contained store is loaded, reset or deleted directly through its own instance instead of through this serializer.
+		* Calculates the checksum of a string or {@linkcode DataStoreData} object. Uses {@linkcode computeHash()} with SHA-256 and digests as a hex string by default.  
+		* Override this in a subclass if a custom checksum method is needed.
 		*/
-		bindStoreEvents(store) {
-			this.storeEventUnsubs.set(store.id, [
-				store.on("loadData", () => {
-					this.loadedStores.add(store.id);
-					this.emitEvent("loadedStore", store);
-					if (this.stores.every((s) => this.loadedStores.has(s.id))) this.emitEvent("loadedAllStores");
-				}),
-				store.on("setDefaultData", () => this.emitEvent("resetStores", [store])),
-				store.on("deleteData", () => {
-					this.loadedStores.delete(store.id);
-					this.emitEvent("deletedStores", [store]);
-				})
-			]);
-		}
-		/** Unsubscribes from the events of all currently bound {@linkcode DataStore} instances. */
-		unbindStoreEvents() {
-			for (const unsubs of this.storeEventUnsubs.values()) for (const unsub of unsubs) unsub();
-			this.storeEventUnsubs.clear();
-		}
-		/**
-		* Calculates the checksum of a string or {@linkcode DataStoreData} object. By default, this uses {@linkcode computeHash()} with SHA-256, digested as a hex string.  
-		* Override this in a subclass if a custom checksum method is needed for some reason.
-		*/
-		async calcChecksum(input, algorithm = "SHA-256") {
+		async calcChecksum(input) {
 			try {
-				return computeHash(typeof input === "string" ? input : JSON.stringify(input), algorithm);
+				return computeHash(typeof input === "string" ? input : JSON.stringify(input), "SHA-256");
 			} catch (err) {
 				throw new Error(`Failed to calculate checksum: ${err.message}`, { cause: err });
 			}
 		}
 		/**
-		* Serializes only a subset of the {@linkcode DataStore}s into a string.  
+		* Serializes only a subset of the data stores into a string.  
 		* @param stores An array of store IDs or functions that take a store ID and return a boolean
 		* @param useEncoding Whether to encode the data using each DataStore's `encodeData()` method
 		* @param stringified Whether to return the result as a string or as an array of `SerializedDataStore` objects
 		*/
 		async serializePartial(stores, useEncoding = true, stringified = true) {
-			var _a;
+			var _a2;
 			const serData = [];
 			const filteredStores = this.stores.filter((s) => typeof stores === "function" ? stores(s.id) : stores.includes(s.id));
 			for (const storeInst of filteredStores) {
-				const encoded = Boolean(useEncoding && storeInst.encodingEnabled() && ((_a = storeInst.encodeData) == null ? void 0 : _a[1]));
+				const encoded = Boolean(useEncoding && storeInst.encodingEnabled() && ((_a2 = storeInst.encodeData) == null ? void 0 : _a2[1]));
 				const rawData = storeInst.memoryCache ? storeInst.getData() : await storeInst.loadData();
 				const data = encoded ? await storeInst.encodeData[1](JSON.stringify(rawData)) : this.options.stringifyData ? JSON.stringify(rawData) : rawData;
 				serData.push({
@@ -1702,7 +1668,7 @@
 		}
 		/**
 		* Serializes the data stores into a string.  
-		* @param useEncoding Whether to encode the data using each {@linkcode DataStore}'s `encodeData()` method
+		* @param useEncoding Whether to encode the data using each DataStore's `encodeData()` method
 		* @param stringified Whether to return the result as a string or as an array of `SerializedDataStore` objects
 		*/
 		async serialize(useEncoding = true, stringified = true) {
@@ -1716,15 +1682,16 @@
 			const deserStores = typeof data === "string" ? JSON.parse(data) : data;
 			if (!Array.isArray(deserStores) || !deserStores.every(_DataStoreSerializer.isSerializedDataStoreObj)) throw new TypeError("Invalid serialized data format! Expected an array of SerializedDataStore objects.");
 			const resolveStoreId = (id) => {
+				var _a3;
 				var _a2;
-				var _a;
-				return (_a2 = (_a = Object.entries(this.options.remapIds).find(([, v]) => v.includes(id))) == null ? void 0 : _a[0]) != null ? _a2 : id;
+				return (_a3 = (_a2 = Object.entries(this.options.remapIds).find(([, v]) => v.includes(id))) == null ? void 0 : _a2[0]) != null ? _a3 : id;
 			};
+			const matchesFilter = (id) => typeof stores === "function" ? stores(id) : stores.includes(id);
 			for (const storeData of deserStores) {
-				const curStoreID = resolveStoreId(storeData.id);
-				if (!(typeof stores === "function" ? stores(curStoreID) : stores.includes(curStoreID))) continue;
-				const storeInst = this.stores.find((s) => s.id === curStoreID);
-				if (!storeInst) throw new DatedError(`Can't deserialize data because no DataStore instance with the ID "${curStoreID}" was found! Make sure to provide it in the DataStoreSerializer constructor.`);
+				const effectiveId = resolveStoreId(storeData.id);
+				if (!matchesFilter(effectiveId)) continue;
+				const storeInst = this.stores.find((s) => s.id === effectiveId);
+				if (!storeInst) throw new DatedError(`Can't deserialize data because no DataStore instance with the ID "${effectiveId}" was found! Make sure to provide it in the DataStoreSerializer constructor.`);
 				if (this.options.ensureIntegrity && typeof storeData.checksum === "string") {
 					const checksum = await this.calcChecksum(storeData.data);
 					if (checksum !== storeData.checksum) throw new ChecksumMismatchError(`Checksum mismatch for DataStore with ID "${storeData.id}"!
@@ -1737,14 +1704,14 @@ Has: ${checksum}`);
 			}
 		}
 		/**
-		* Deserializes the data exported via {@linkcode serialize()} and imports the data into all matching {@linkcode DataStore} instances.  
+		* Deserializes the data exported via {@linkcode serialize()} and imports the data into all matching DataStore instances.  
 		* Also triggers the migration process if the data format has changed.
 		*/
 		async deserialize(data) {
 			return this.deserializePartial(this.stores.map((s) => s.id), data);
 		}
 		/**
-		* Loads the persistent data of the {@linkcode DataStore} instances into the in-memory cache.  
+		* Loads the persistent data of the DataStore instances into the in-memory cache.  
 		* Also triggers the migration process if the data format has changed.
 		* @param stores An array of store IDs or a function that takes the store IDs and returns a boolean - if omitted, all stores will be loaded
 		* @returns Returns a PromiseSettledResult array with the results of each DataStore instance in the format `{ id: string, data: object }`
@@ -1756,47 +1723,31 @@ Has: ${checksum}`);
 			})));
 		}
 		/**
-		* Resets the persistent and in-memory data of the {@linkcode DataStore} instances to their default values.
+		* Resets the persistent and in-memory data of the DataStore instances to their default values.
 		* @param stores An array of store IDs or a function that takes the store IDs and returns a boolean - if omitted, all stores will be affected
 		*/
 		async resetStoresData(stores) {
 			return Promise.allSettled(this.getStoresFiltered(stores).map((store) => store.saveDefaultData()));
 		}
 		/**
-		* Deletes the persistent data of the {@linkcode DataStore} instances.
-		* Leaves the in-memory data untouched.
+		* Deletes the persistent data of the DataStore instances.  
+		* Leaves the in-memory data untouched.  
 		* @param stores An array of store IDs or a function that takes the store IDs and returns a boolean - if omitted, all stores will be affected
 		*/
 		async deleteStoresData(stores) {
 			return Promise.allSettled(this.getStoresFiltered(stores).map((store) => store.deleteData()));
 		}
-		/** Returns an array of the {@linkcode DataStore} instances managed by this DataStoreSerializer. */
-		getStores() {
-			return this.stores;
-		}
-		/**
-		* Overwrites this DataStoreSerializer instance's stores.
-		* @param stores Array of new stores for this instance to manage.
-		* @param loadData Set to true to call {@linkcode DataStoreSerializer.loadStoresData()} for the overwritten stores before resolving.
-		*/
-		async setStores(stores, loadData = false) {
-			this.unbindStoreEvents();
-			this.stores = stores;
-			this.loadedStores = /* @__PURE__ */ new Set();
-			for (const store of this.stores) this.bindStoreEvents(store);
-			if (loadData) await this.loadStoresData();
-		}
-		/** Returns the {@linkcode DataStore} instances whose IDs match the provided array or function. */
-		getStoresFiltered(stores) {
-			return this.stores.filter((s) => typeof stores === "undefined" ? true : Array.isArray(stores) ? stores.includes(s.id) : stores(s.id));
-		}
-		/** Checks if a given value is an array of SerializedDataStore objects. */
+		/** Checks if a given value is an array of SerializedDataStore objects */
 		static isSerializedDataStoreObjArray(obj) {
 			return Array.isArray(obj) && obj.every((o) => typeof o === "object" && o !== null && "id" in o && "data" in o && "formatVersion" in o && "encoded" in o);
 		}
-		/** Checks if a given value is a SerializedDataStore object. */
+		/** Checks if a given value is a SerializedDataStore object */
 		static isSerializedDataStoreObj(obj) {
 			return typeof obj === "object" && obj !== null && "id" in obj && "data" in obj && "formatVersion" in obj && "encoded" in obj;
+		}
+		/** Returns the DataStore instances whose IDs match the provided array or function */
+		getStoresFiltered(stores) {
+			return this.stores.filter((s) => typeof stores === "undefined" ? true : Array.isArray(stores) ? stores.includes(s.id) : stores(s.id));
 		}
 	};
 	var Debouncer = class extends NanoEmitter$1 {
@@ -1896,8 +1847,8 @@ Has: ${checksum}`);
 		return func;
 	}
 	var rawConsts$1 = {
-		coreUtilsVersion: "3.9.0",
-		userUtilsVersion: "11.1.0"
+		coreUtilsVersion: "3.10.0",
+		userUtilsVersion: "11.3.0"
 	};
 	function getConst(constKey, defaultVal) {
 		const val = rawConsts$1[constKey];
@@ -1957,8 +1908,8 @@ Has: ${checksum}`);
 		}
 	}
 	function getSiblingsFrame(refElement, siblingAmount, refElementAlignment = "center-top", includeRef = true) {
-		var _a, _b;
-		const siblings = [...(_b = (_a = refElement.parentNode) == null ? void 0 : _a.childNodes) != null ? _b : []];
+		var _a2, _b;
+		const siblings = [...(_b = (_a2 = refElement.parentNode) == null ? void 0 : _a2.childNodes) != null ? _b : []];
 		const elemSiblIdx = siblings.indexOf(refElement);
 		if (elemSiblIdx === -1) throw new Error("Element doesn't have a parent node");
 		if (refElementAlignment === "top") return [...siblings.slice(elemSiblIdx + Number(!includeRef), elemSiblIdx + siblingAmount + Number(!includeRef))];
@@ -1974,8 +1925,8 @@ Has: ${checksum}`);
 	}
 	var ttPolicy$1;
 	function setInnerHtmlUnsafe(element, html) {
-		var _a, _b, _c;
-		if (!ttPolicy$1 && typeof ((_a = window == null ? void 0 : window.trustedTypes) == null ? void 0 : _a.createPolicy) === "function") ttPolicy$1 = window.trustedTypes.createPolicy("_uu_set_innerhtml_unsafe", { createHTML: (unsafeHtml) => unsafeHtml });
+		var _a2, _b, _c;
+		if (!ttPolicy$1 && typeof ((_a2 = window == null ? void 0 : window.trustedTypes) == null ? void 0 : _a2.createPolicy) === "function") ttPolicy$1 = window.trustedTypes.createPolicy("_uu_set_innerhtml_unsafe", { createHTML: (unsafeHtml) => unsafeHtml });
 		element.innerHTML = (_c = (_b = ttPolicy$1 == null ? void 0 : ttPolicy$1.createHTML) == null ? void 0 : _b.call(ttPolicy$1, html)) != null ? _c : html;
 		return element;
 	}
@@ -2162,10 +2113,10 @@ Has: ${checksum}`);
 		}
 		/** Call after DOMContentLoaded to pre-render the dialog and invisibly mount it in the DOM */
 		async mount() {
-			var _a;
+			var _a2;
 			if (this.dialogMounted) return;
 			this.dialogMounted = true;
-			if (!document.querySelector("style.uu-dialog-css")) addGlobalStyle((_a = this.options.dialogCss) != null ? _a : defaultDialogCss).classList.add("uu-dialog-css");
+			if (!document.querySelector("style.uu-dialog-css")) addGlobalStyle((_a2 = this.options.dialogCss) != null ? _a2 : defaultDialogCss).classList.add("uu-dialog-css");
 			const bgElem = document.createElement("div");
 			bgElem.id = `uu-${this.id}-dialog-bg`;
 			bgElem.classList.add("uu-dialog-bg");
@@ -2183,11 +2134,11 @@ Has: ${checksum}`);
 		}
 		/** Closes the dialog and clears all its contents (unmounts elements from the DOM) in preparation for a new rendering call */
 		unmount() {
-			var _a;
+			var _a2;
 			this.close();
 			this.dialogMounted = false;
 			const clearSelectors = [`#uu-${this.id}-dialog-bg`, `#uu-style-dialog-${this.id}`];
-			for (const sel of clearSelectors) (_a = document.querySelector(sel)) == null || _a.remove();
+			for (const sel of clearSelectors) (_a2 = document.querySelector(sel)) == null || _a2.remove();
 			this.events.emit("clear");
 		}
 		/** Clears the DOM of the dialog and then renders it again */
@@ -2200,7 +2151,7 @@ Has: ${checksum}`);
 		* Prevents default action and immediate propagation of the passed event
 		*/
 		async open(e) {
-			var _a;
+			var _a2;
 			e?.preventDefault();
 			e?.stopImmediatePropagation();
 			if (this.isOpen()) return;
@@ -2214,7 +2165,7 @@ Has: ${checksum}`);
 			dialogBg.inert = false;
 			currentDialogId$1 = this.id;
 			openDialogs$1.unshift(this.id);
-			for (const dialogId of openDialogs$1) if (dialogId !== this.id) (_a = document.querySelector(`#uu-${dialogId}-dialog-bg`)) == null || _a.setAttribute("inert", "true");
+			for (const dialogId of openDialogs$1) if (dialogId !== this.id) (_a2 = document.querySelector(`#uu-${dialogId}-dialog-bg`)) == null || _a2.setAttribute("inert", "true");
 			document.body.classList.remove("uu-no-select");
 			document.body.setAttribute("inert", "true");
 			this.events.emit("open");
@@ -2222,7 +2173,7 @@ Has: ${checksum}`);
 		}
 		/** Closes the dialog - prevents default action and immediate propagation of the passed event */
 		close(e) {
-			var _a, _b;
+			var _a2, _b;
 			e?.preventDefault();
 			e?.stopImmediatePropagation();
 			if (!this.isOpen()) return;
@@ -2233,7 +2184,7 @@ Has: ${checksum}`);
 			dialogBg.style.display = "none";
 			dialogBg.inert = true;
 			openDialogs$1.splice(openDialogs$1.indexOf(this.id), 1);
-			currentDialogId$1 = (_a = openDialogs$1[0]) != null ? _a : null;
+			currentDialogId$1 = (_a2 = openDialogs$1[0]) != null ? _a2 : null;
 			if (currentDialogId$1) (_b = document.querySelector(`#uu-${currentDialogId$1}-dialog-bg`)) == null || _b.removeAttribute("inert");
 			if (openDialogs$1.length === 0) {
 				document.body.classList.add("uu-no-select");
@@ -2266,14 +2217,14 @@ Has: ${checksum}`);
 			return openDialogs$1;
 		}
 		getString(key) {
-			var _a;
-			return (_a = this.strings[key]) != null ? _a : defaultStrings[key];
+			var _a2;
+			return (_a2 = this.strings[key]) != null ? _a2 : defaultStrings[key];
 		}
 		/** Called once to attach all generic event listeners */
 		attachListeners(bgElem) {
 			if (this.options.closeOnBgClick) bgElem.addEventListener("click", (e) => {
-				var _a;
-				if (this.isOpen() && ((_a = e.target) == null ? void 0 : _a.id) === `uu-${this.id}-dialog-bg`) this.close(e);
+				var _a2;
+				if (this.isOpen() && ((_a2 = e.target) == null ? void 0 : _a2.id) === `uu-${this.id}-dialog-bg`) this.close(e);
 			});
 			if (this.options.closeOnEscPress) document.body.addEventListener("keydown", (e) => {
 				if (e.key === "Escape" && this.isOpen() && _Dialog.getCurrentDialogId() === this.id) this.close(e);
@@ -2309,8 +2260,8 @@ Has: ${checksum}`);
 		}
 		/** Returns the dialog content element and all its children */
 		async getDialogContent() {
-			var _a, _b, _c, _d;
-			const header = (_b = (_a = this.options).renderHeader) == null ? void 0 : _b.call(_a);
+			var _a2, _b, _c, _d;
+			const header = (_b = (_a2 = this.options).renderHeader) == null ? void 0 : _b.call(_a2);
 			const footer = (_d = (_c = this.options).renderFooter) == null ? void 0 : _d.call(_c);
 			const dialogWrapperEl = document.createElement("div");
 			dialogWrapperEl.id = `uu-${this.id}-dialog`;
@@ -2384,13 +2335,13 @@ Has: ${checksum}`);
 			const descriptor = Object.getOwnPropertyDescriptor(elementPrototype, property);
 			Object.defineProperty(element, property, {
 				get: function() {
-					var _a;
-					return (_a = descriptor == null ? void 0 : descriptor.get) == null ? void 0 : _a.apply(this, arguments);
+					var _a2;
+					return (_a2 = descriptor == null ? void 0 : descriptor.get) == null ? void 0 : _a2.apply(this, arguments);
 				},
 				set: function() {
-					var _a;
+					var _a2;
 					const oldValue = this[property];
-					(_a = descriptor == null ? void 0 : descriptor.set) == null || _a.apply(this, arguments);
+					(_a2 = descriptor == null ? void 0 : descriptor.set) == null || _a2.apply(this, arguments);
 					const newValue = this[property];
 					if (typeof callback === "function") callback.bind(this, oldValue, newValue);
 					return newValue;
@@ -2406,16 +2357,16 @@ Has: ${checksum}`);
 		};
 	}
 	function interceptEvent(eventObject, eventName, predicate = () => true) {
-		var _a;
-		if (typeof window.GM === "object" && ((_a = GM == null ? void 0 : GM.info) == null ? void 0 : _a.scriptHandler) && GM.info.scriptHandler === "FireMonkey" && (eventObject === window || eventObject === getUnsafeWindow())) throw new PlatformError("Intercepting window events is not supported on FireMonkey due to the isolated context the userscript is forced to run in.");
+		var _a2;
+		if (typeof window.GM === "object" && ((_a2 = GM == null ? void 0 : GM.info) == null ? void 0 : _a2.scriptHandler) && GM.info.scriptHandler === "FireMonkey" && (eventObject === window || eventObject === getUnsafeWindow())) throw new PlatformError("Intercepting window events is not supported on FireMonkey due to the isolated context the userscript is forced to run in.");
 		if ("stackTraceLimit" in Error) {
 			Error.stackTraceLimit = Math.max(Number(Error.stackTraceLimit), 100);
 			if (isNaN(Number(Error.stackTraceLimit))) Error.stackTraceLimit = 100;
 		}
 		(function(original) {
 			eventObject.__proto__.addEventListener = function(...args) {
-				var _a2, _b;
-				const origListener = typeof args[1] === "function" ? args[1] : (_b = (_a2 = args[1]) == null ? void 0 : _a2.handleEvent) != null ? _b : (() => void 0);
+				var _a3, _b;
+				const origListener = typeof args[1] === "function" ? args[1] : (_b = (_a3 = args[1]) == null ? void 0 : _a3.handleEvent) != null ? _b : (() => void 0);
 				args[1] = function(...a) {
 					if (args[0] === eventName && predicate(Array.isArray(a) ? a[0] : a)) return;
 					else return origListener.apply(this, a);
@@ -2515,9 +2466,9 @@ Has: ${checksum}`);
 			__publicField(this, "autoIncPrioEnabled");
 			/** The current auto-increment priority counter */
 			__publicField(this, "autoIncPrioCounter", /* @__PURE__ */ new Map());
-			var _a, _b, _c;
+			var _a2, _b, _c;
 			this.defaultMixinCfg = pureObj$1({
-				priority: (_a = config.defaultPriority) != null ? _a : 0,
+				priority: (_a2 = config.defaultPriority) != null ? _a2 : 0,
 				stopPropagation: (_b = config.defaultStopPropagation) != null ? _b : false,
 				signal: config.defaultSignal
 			});
@@ -2578,9 +2529,9 @@ Has: ${checksum}`);
 		}
 		/** Calculates the priority for a mixin based on the given configuration and the current auto-increment state of the instance */
 		calcPriority(mixinKey, config) {
-			var _a;
+			var _a2;
 			if (config.priority !== void 0) return void 0;
-			if (!this.autoIncPrioEnabled) return (_a = config.priority) != null ? _a : this.defaultMixinCfg.priority;
+			if (!this.autoIncPrioEnabled) return (_a2 = config.priority) != null ? _a2 : this.defaultMixinCfg.priority;
 			if (!this.autoIncPrioCounter.has(mixinKey)) this.autoIncPrioCounter.set(mixinKey, this.defaultMixinCfg.priority);
 			let prio = this.autoIncPrioCounter.get(mixinKey);
 			while (this.mixins.some((m) => m.key === mixinKey && m.priority === prio)) prio++;
@@ -2612,7 +2563,7 @@ Has: ${checksum}`);
 			this.baseElement = baseElement;
 			this.options = options;
 			this.listenerMap = /* @__PURE__ */ new Map();
-			const { defaultDebounce, defaultDebounceType, disableOnNoListeners, enableOnAddListener, debounceChecks, ...observerOptions } = options;
+			const { defaultDebounce, defaultDebounceType, disableOnNoListeners, enableOnAddListener, debounceChecks, checkInterval, ...observerOptions } = options;
 			this.observerOptions = {
 				childList: true,
 				subtree: true,
@@ -2623,7 +2574,8 @@ Has: ${checksum}`);
 				defaultDebounceType: defaultDebounceType != null ? defaultDebounceType : "immediate",
 				disableOnNoListeners: disableOnNoListeners != null ? disableOnNoListeners : false,
 				enableOnAddListener: enableOnAddListener != null ? enableOnAddListener : true,
-				debounceChecks: debounceChecks != null ? debounceChecks : true
+				debounceChecks: debounceChecks != null ? debounceChecks : true,
+				checkInterval
 			};
 			this.checkSelectorDebouncer = new Debouncer(this.customOptions.defaultDebounce, this.customOptions.defaultDebounceType);
 			this.checkSelectorDebouncer.on("call", () => this.checkAllSelectors());
@@ -2651,7 +2603,7 @@ Has: ${checksum}`);
 		}
 		/** Checks if the element(s) with the given {@linkcode selector} exist in the DOM and calls the respective {@linkcode listeners} accordingly */
 		checkSelector(selector, listeners) {
-			var _a;
+			var _a2;
 			if (!this.enabled) return;
 			const baseElement = typeof this.baseElement === "string" ? document.querySelector(this.baseElement) : this.baseElement;
 			if (!baseElement) return;
@@ -2677,7 +2629,7 @@ Has: ${checksum}`);
 					});
 					if (!options.continuous) this.removeListener(selector, options);
 				}
-				if (((_a = this.listenerMap.get(selector)) == null ? void 0 : _a.length) === 0) this.listenerMap.delete(selector);
+				if (((_a2 = this.listenerMap.get(selector)) == null ? void 0 : _a2.length) === 0) this.listenerMap.delete(selector);
 				if (this.listenerMap.size === 0 && this.customOptions.disableOnNoListeners) this.disable();
 			}
 		}
@@ -2707,10 +2659,10 @@ Has: ${checksum}`);
 		}
 		/** Disables the observation of the child elements */
 		disable() {
-			var _a;
+			var _a2;
 			if (!this.enabled) return;
 			this.enabled = false;
-			(_a = this.observer) == null || _a.disconnect();
+			(_a2 = this.observer) == null || _a2.disconnect();
 			this.emitEvent("disabled");
 		}
 		/**
@@ -2719,11 +2671,11 @@ Has: ${checksum}`);
 		* @returns Returns true when the observation was enabled, false otherwise (e.g. when the base element wasn't found)
 		*/
 		enable(immediatelyCheckSelectors = true) {
-			var _a;
+			var _a2;
 			const baseElement = typeof this.baseElement === "string" ? document.querySelector(this.baseElement) : this.baseElement;
 			if (this.enabled || !baseElement) return false;
 			this.enabled = true;
-			(_a = this.observer) == null || _a.observe(baseElement, this.observerOptions);
+			(_a2 = this.observer) == null || _a2.observe(baseElement, this.observerOptions);
 			this.emitEvent("enabled");
 			if (immediatelyCheckSelectors) this.checkAllSelectors();
 			return true;
@@ -3182,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "ed16feed";
+	var buildNumber$1 = "fd2f6e61";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1797637657388;
+	var buildTimestamp = 1798157466136;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -3269,6 +3221,10 @@ Has: ${checksum}`);
 		volume: "Volume",
 		xhr: "XHR"
 	};
+	/** Whether the given value is a `BytmDialog`, checked without importing the component */
+	function isBytmDialog(val) {
+		return typeof val === "object" && val !== null && val[Symbol.toStringTag] === "BytmDialog";
+	}
 	/**
 	* Class used for all kinds of ephemeral logging. Log data does *not* persist across sessions.  
 	* Each log has a category, severity, timestamp, and arguments, so that they can be filtered, serialized and displayed neatly.  
@@ -3276,10 +3232,6 @@ Has: ${checksum}`);
 	* All instances share a single static log store accessible via {@linkcode Logger.logs}.  
 	* Custom logging infrastructure should push new log lines using the static method {@linkcode Logger.pushLog()}, so that a BYTM log download will include the custom logs as well.
 	*/
-	/** Whether the given value is a `BytmDialog`, checked without importing the component */
-	function isBytmDialog(val) {
-		return typeof val === "object" && val !== null && val[Symbol.toStringTag] === "BytmDialog";
-	}
 	var Logger = class Logger {
 		category;
 		/** Current log level applied across all Logger instances. */
@@ -5098,7 +5050,7 @@ Has: ${checksum}`);
 		return modified;
 	}
 	/** Returns a subset of the feature config where each property's feature has *all* the given `tags`. */
-	function getFeaturesWithTags(tags) {
+	function configGetFeatsWithTags(tags) {
 		const feats = {};
 		for (const [ftKey, ftInfo] of Object.entries(featDefaults)) {
 			if (!("tags" in ftInfo) || "tags" in ftInfo && !tags.every((tag) => ftInfo.tags.includes(tag))) continue;
@@ -6855,7 +6807,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 		}],
 		alerts: [],
 		strings: { "ytm_platform_logo_svg_url": "https://music.youtube.com/img/on_platform_logo_dark.svg" },
-		selectors: /* @__PURE__ */ JSON.parse("{\"generic\":{\"app\":{\"yt\":\"ytd-app\",\"ytm\":\"ytmusic-app\"},\"appHeader\":{\"ytm\":\"ytmusic-header-renderer\"},\"navBar\":{\"yt\":\"#masthead-container\",\"ytm\":\"ytmusic-nav-bar\"},\"player\":{\"ytm\":\"ytmusic-player#player\"},\"playerMedia\":{\"ytm\":\"ytmusic-player #song-media-window\"},\"video\":{\"yt\":\"ytd-player #shorts-player video, ytd-player #movie_player video\",\"ytm\":\"ytmusic-player video\"},\"pageHeaderContainer_sub_ytAppHeader\":{\"yt\":\"#channel-header-container, #page-header, #page-header-container\"},\"browseResponseHeader_sub_browseResponse\":{\"ytm\":\"ytmusic-browse-response #header.ytmusic-browse-response\"},\"playlistPopup_sub_popupContainer\":{\"yt\":\"tp-yt-iron-dropdown[prevent-autonav=true]\",\"ytm\":\"tp-yt-paper-dialog\"},\"playlistPopupMainContainer_sub_popupContainer\":{\"yt\":\"yt-contextual-sheet-layout > .ytContextualSheetLayoutContentContainer\",\"ytm\":\"#playlists, #contents\"}},\"layout\":{\"navBarLogoContent\":{\"ytm\":\"ytmusic-logo a\"},\"navBarLogoPath\":{\"ytm\":\"svg > g > path\"},\"navbarSettingsButton\":{\"ytm\":\"ytmusic-nav-bar ytmusic-settings-button button\"},\"sidebarItems_sub_sidebar\":{\"ytm\":\"ytmusic-guide-entry-renderer tp-yt-paper-item\"},\"sidebarItemRenderers_sub_sidebar\":{\"ytm\":\"#contentContainer #guide-content #items ytmusic-guide-entry-renderer\"},\"miniSidebarContainer\":{\"ytm\":\"#mini-guide ytmusic-guide-renderer ytmusic-guide-section-renderer #items ytmusic-guide-entry-renderer\"},\"listItemLeftItems_sub_listItem\":{\"ytm\":\".left-items\"},\"listItemTitle_sub_listItem\":{\"ytm\":\".title-column .title a\"},\"listItem_homePage\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-carousel-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_watchPageRelated\":{\"ytm\":\"ytmusic-tab-renderer[page-type=\\\"MUSIC_PAGE_TYPE_TRACK_RELATED\\\"] ytmusic-responsive-list-item-renderer\"},\"listItem_playlists\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_genericShelves\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"genericSongListItems\":{\"ytm\":\"ytmusic-responsive-list-item-renderer, .card-content-container\"},\"genericSongListItemPlayButton_sub_listItem\":{\"ytm\":\"ytmusic-play-button-renderer\"},\"playerBarSubtitleContainer\":{\"ytm\":\".content-info-wrapper .subtitle yt-formatted-string\"},\"playerBarSubtitleAnchors_sub_playerBarInfo\":{\"ytm\":\".subtitle > yt-formatted-string a, .subtitle > yt-formatted-string span\"},\"popupListItemContainer_sub_popupContainer\":{\"yt\":\"yt-sheet-view-model .ytContextualSheetLayoutContentContainer yt-list-view-model\",\"ytm\":\"ytmusic-add-to-playlist-renderer #playlists\"},\"popupListItemsAll_sub_popupContainer\":{\"yt\":\"yt-list-view-model > toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"queueHeaderButtons_sub_sidePanel\":{\"ytm\":\"ytmusic-tab-renderer ytmusic-queue-header-renderer #buttons\"},\"queueHeaderRenderer_sub_sidePanel\":{\"ytm\":\"ytmusic-queue-header-renderer\"},\"sharePanel\":{\"yt\":\"yt-unified-share-panel-renderer\",\"ytm\":\"tp-yt-paper-dialog ytmusic-unified-share-panel-renderer\"},\"sharePanelInput_sub_sharePanel\":\"input#share-url\"},\"watchPage\":{\"channelName\":{\"yt\":\"/* regular: */ #owner ytd-channel-name yt-formatted-string a, /* collab vids: */ #owner ytd-video-owner-renderer yt-attributed-string a\",\"ytm\":\"ytmusic-player-bar .content-info-wrapper .subtitle a.yt-formatted-string[href]\"},\"votesRenderer\":{\"yt\":\"ytd-watch-metadata segmented-like-dislike-button-view-model\",\"ytm\":\".middle-controls-buttons ytmusic-like-button-renderer\"},\"votesRendererShorts\":{\"yt\":\"reel-action-bar-view-model\"},\"likeBtn\":{\"yt\":\"#actions ytd-menu-renderer like-button-view-model button\",\"ytm\":\"ytmusic-like-button-renderer #button-shape-like\"},\"likeBtnShorts\":{\"yt\":\"like-button-view-model button\"},\"likeBtnRenderer\":{\"ytm\":\"ytmusic-like-button-renderer#like-button-renderer\"},\"likeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-like\"},\"dislikeBtn\":{\"ytm\":\"ytmusic-like-button-renderer #button-shape-dislike\"},\"dislikeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-dislike\"},\"dislikeBtnShorts\":{\"yt\":\".ryd-synthetic-shorts-dislike button, dislike-button-view-model\"},\"likeBtnAlternate\":{\"yt\":\"like-button-view-model button\",\"ytm\":\"#button-shape-like button\"},\"dislikeBtnAlternate\":{\"yt\":\"dislike-button-view-model button\",\"ytm\":\"#button-shape-dislike button\"},\"progressBar\":{\"yt\":\".ytp-chrome-bottom div.ytp-progress-bar[role=\\\"slider\\\"]\",\"ytm\":\"tp-yt-paper-slider#progress-bar tp-yt-paper-progress#sliderBar\"},\"videoPlayer\":{\"yt\":\"#movie_player\"},\"songImg\":{\"ytm\":\"ytmusic-player #song-image\"}},\"songLists\":{\"all\":{\"yt\":\"yt-section-list-renderer #contents\",\"ytm\":\"ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents\"},\"searchPage\":{\"ytm\":\"ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container\"},\"currentQueueContainer\":{\"ytm\":\"ytmusic-player-queue #contents\"},\"currentQueueSongAndArtistNames\":{\"ytm\":\"yt-formatted-string\"},\"autoplayQueueContainer\":{\"ytm\":\"ytmusic-player-queue #automix-contents\"},\"playlistPageArtistName\":{\"ytm\":\"ytmusic-detail-header-renderer .metadata .subtitle-container yt-formatted-string a\"},\"playlistPageArtistNameAlternate\":{\"ytm\":\"ytmusic-responsive-header-renderer .strapline a.yt-formatted-string[href]\"},\"genericListArtistName\":{\"ytm\":\".secondary-flex-columns yt-formatted-string:first-child a, .secondary-flex-columns yt-formatted-string[title]\"},\"genericListSongName\":{\"ytm\":\".title-column yt-formatted-string a\"},\"queueItem\":{\"ytm\":\"ytmusic-player-queue-item\"},\"queueItemThumbnailImg\":{\"ytm\":\"yt-img-shadow img\"},\"queueItemPopoverContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container tp-yt-iron-dropdown\"},\"queueItemPopoverRemoveFromListBtn\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(3)\"},\"queueItemPopoverRemoveFromListBtnOptional\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(4)\"},\"queueItemDotsBtn\":{\"ytm\":\"ytmusic-menu-renderer yt-button-shape[id=\\\"button-shape\\\"] button\"},\"queueMultiSelect\":{\"ytm\":\"ytmusic-dialog[dialog-type=\\\"multiSelectMenuBar\\\"]\"},\"allCurrentQueueItems_global\":{\"ytm\":\"#contents.ytmusic-player-queue > ytmusic-player-queue-item\"},\"allCurrentQueueItemsSongInfo_global\":{\"ytm\":\".song-info, .flex-columns.ytmusic-responsive-list-item-renderer\"},\"allGenericListItems_sub_listContainer\":{\"yt\":\"div\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"}},\"volume\":{\"volSlider_sub_playerBarRightControls\":{\"ytm\":\"tp-yt-paper-slider#volume-slider\"},\"volSliderExpanded_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu tp-yt-paper-slider#expand-volume-slider\"},\"volSliderContainer_sub_playerBarRightControls\":{\"ytm\":\".bytm-vol-slider-cont\"},\"volSliderExpandedContainer_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu .bytm-vol-slider-cont\"}},\"integration\":{\"themeSongPlayerBarControls\":{\"ytm\":\"#ts-panel-container\"}},\"autoLike\":{\"titleContainer\":{\"yt\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, yt-page-header-view-model yt-dynamic-text-view-model, .ytPageHeaderViewModelHeadlineInfo > yt-dynamic-text-view-model\",\"ytm\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, ytmusic-immersive-header-renderer .ytmusic-immersive-header-renderer yt-formatted-string.title\"},\"titleContainerChannelName\":{\"yt\":\"yt-formatted-string, h1 > .yt-core-attributed-string, h1 > .ytAttributedStringHost, h1 > span\",\"ytm\":\"yt-formatted-string, span.yt-core-attributed-string\"},\"titleContainerChannelNameAlternate\":{\"ytm\":\"ytmusic-visual-header-renderer .content-container h2 yt-formatted-string\"},\"titleContainerButtonsContainer\":{\"yt\":\"#inner-header-container #buttons, yt-flexible-actions-view-model\"},\"titleContainerButtonsContainerLastButton\":{\"ytm\":\"ytmusic-subscribe-button-renderer\"},\"titleContainerButtonsContainerShareButton\":{\"ytm\":\"ytmusic-menu-renderer #top-level-buttons yt-button-renderer:last-of-type\"},\"titleContainerOtherButtons_sub_ytAppHeader\":{\"yt\":\"#channel-header-container #other-buttons, yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action, yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction\"},\"channelName_global\":{\"ytm\":\".ytmusic-immersive-header-renderer > h1 > yt-formatted-string\"},\"channelNameFallback_global\":{\"ytm\":\"ytmusic-immersive-header-renderer .content-container yt-formatted-string[role=\\\"heading\\\"]\"}},\"observer\":{\"bytmDialogContainer\":\"#bytm-dialog-container\",\"browseResponse\":{\"ytm\":\"ytmusic-browse-response\"},\"searchPage\":{\"ytm\":\"ytmusic-search-page\"},\"navBar\":{\"ytm\":\"ytmusic-nav-bar\"},\"mainPanel\":{\"ytm\":\"ytmusic-player-page #main-panel\"},\"sideBar\":{\"ytm\":\"ytmusic-app-layout tp-yt-app-drawer\"},\"sidePanel\":{\"ytm\":\"#side-panel\"},\"playerBar\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app\"},\"playerBarInfo\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app .middle-controls .content-info-wrapper\"},\"playerBarMiddleButtons\":{\"ytm\":\".middle-controls .middle-controls-buttons\"},\"playerBarRightControls\":{\"ytm\":\"#right-controls\"},\"popupContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container\"},\"ytGuide\":{\"yt\":\"#content tp-yt-app-drawer#guide #guide-inner-content\"},\"ytdBrowse\":{\"yt\":\"ytd-app ytd-page-manager ytd-browse:not([hidden])\"},\"ytAppHeader\":{\"yt\":\"#header ytd-app-header, #header ytd-tabbed-page-header\"},\"ytWatchFlexy\":{\"yt\":\"ytd-app ytd-watch-flexy\"},\"ytWatchMetadata\":{\"yt\":\"#columns #primary-inner ytd-watch-metadata\"},\"ytMasthead\":{\"yt\":\"#content ytd-masthead#masthead\"},\"ytPopupContainer\":{\"yt\":\"ytd-app > ytd-popup-container\"}}}")
+		selectors: /* @__PURE__ */ JSON.parse("{\"generic\":{\"app\":{\"yt\":\"ytd-app\",\"ytm\":\"ytmusic-app\"},\"appHeader\":{\"ytm\":\"ytmusic-header-renderer\"},\"navBar\":{\"yt\":\"#masthead-container\",\"ytm\":\"ytmusic-nav-bar\"},\"player\":{\"ytm\":\"ytmusic-player#player\"},\"playerMedia\":{\"ytm\":\"ytmusic-player #song-media-window\"},\"video\":{\"yt\":\"ytd-player #shorts-player video, ytd-player #movie_player video\",\"ytm\":\"ytmusic-player video\"},\"pageHeaderContainer_sub_ytAppHeader\":{\"yt\":\"#channel-header-container, #page-header, #page-header-container\"},\"browseResponseHeader_sub_browseResponse\":{\"ytm\":\"ytmusic-browse-response #header.ytmusic-browse-response\"},\"playlistPopup_sub_popupContainer\":{\"yt\":\"tp-yt-iron-dropdown[prevent-autonav=true]\",\"ytm\":\"tp-yt-paper-dialog\"},\"playlistPopupMainContainer_sub_popupContainer\":{\"yt\":\"yt-contextual-sheet-layout > .ytContextualSheetLayoutContentContainer\",\"ytm\":\"#playlists, #contents\"}},\"layout\":{\"navBarLogoContent\":{\"ytm\":\"ytmusic-logo a\"},\"navBarLogoPath\":{\"ytm\":\"svg > g > path\"},\"navbarSettingsButton\":{\"yt\":\"ytd-topbar-menu-button-renderer > button\",\"ytm\":\"ytmusic-nav-bar ytmusic-settings-button button\"},\"sidebarItems_sub_sidebar\":{\"ytm\":\"ytmusic-guide-entry-renderer tp-yt-paper-item\"},\"sidebarItemRenderers_sub_sidebar\":{\"ytm\":\"#contentContainer #guide-content #items ytmusic-guide-entry-renderer\"},\"miniSidebarContainer\":{\"ytm\":\"#mini-guide ytmusic-guide-renderer ytmusic-guide-section-renderer #items ytmusic-guide-entry-renderer\"},\"listItemLeftItems_sub_listItem\":{\"ytm\":\".left-items\"},\"listItemTitle_sub_listItem\":{\"ytm\":\".title-column .title a\"},\"listItem_homePage\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-carousel-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_watchPageRelated\":{\"ytm\":\"ytmusic-tab-renderer[page-type=\\\"MUSIC_PAGE_TYPE_TRACK_RELATED\\\"] ytmusic-responsive-list-item-renderer\"},\"listItem_playlists\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_genericShelves\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"genericSongListItems\":{\"ytm\":\"ytmusic-responsive-list-item-renderer, .card-content-container\"},\"genericSongListItemPlayButton_sub_listItem\":{\"ytm\":\"ytmusic-play-button-renderer\"},\"playerBarSubtitleContainer\":{\"ytm\":\".content-info-wrapper .subtitle yt-formatted-string\"},\"playerBarSubtitleAnchors_sub_playerBarInfo\":{\"ytm\":\".subtitle > yt-formatted-string a, .subtitle > yt-formatted-string span\"},\"popupListItemContainer_sub_popupContainer\":{\"yt\":\"yt-sheet-view-model .ytContextualSheetLayoutContentContainer yt-list-view-model\",\"ytm\":\"ytmusic-add-to-playlist-renderer #playlists\"},\"popupListItemsAll_sub_popupContainer\":{\"yt\":\"yt-list-view-model > toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"queueHeaderButtons_sub_sidePanel\":{\"ytm\":\"ytmusic-tab-renderer ytmusic-queue-header-renderer #buttons\"},\"queueHeaderRenderer_sub_sidePanel\":{\"ytm\":\"ytmusic-queue-header-renderer\"},\"sharePanel\":{\"yt\":\"yt-unified-share-panel-renderer\",\"ytm\":\"tp-yt-paper-dialog ytmusic-unified-share-panel-renderer\"},\"sharePanelInput_sub_sharePanel\":\"input#share-url\",\"ytmConfigMenuOptionContainer\":{\"ytm\":\"tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container\"},\"ytConfigMenuOptionContainerChild\":{\"yt\":\"ytd-active-account-header-renderer #channel-container #account-name\"},\"ytConfigMenuOptionContainerParent\":{\"yt\":\"ytd-multi-page-menu-renderer\"},\"ytConfigMenuOptionContainerSubsection\":{\"yt\":\"#container #sections yt-multi-page-menu-section-renderer:nth-of-type(4) #items\"}},\"watchPage\":{\"channelName\":{\"yt\":\"/* regular: */ #owner ytd-channel-name yt-formatted-string a, /* collab vids: */ #owner ytd-video-owner-renderer yt-attributed-string a\",\"ytm\":\"ytmusic-player-bar .content-info-wrapper .subtitle a.yt-formatted-string[href]\"},\"votesRenderer\":{\"yt\":\"ytd-watch-metadata segmented-like-dislike-button-view-model\",\"ytm\":\".middle-controls-buttons ytmusic-like-button-renderer\"},\"votesRendererShorts\":{\"yt\":\"reel-action-bar-view-model\"},\"likeBtn\":{\"yt\":\"#actions ytd-menu-renderer like-button-view-model button\",\"ytm\":\"ytmusic-like-button-renderer #button-shape-like\"},\"likeBtnShorts\":{\"yt\":\"like-button-view-model button\"},\"likeBtnRenderer\":{\"ytm\":\"ytmusic-like-button-renderer#like-button-renderer\"},\"likeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-like\"},\"dislikeBtn\":{\"ytm\":\"ytmusic-like-button-renderer #button-shape-dislike\"},\"dislikeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-dislike\"},\"dislikeBtnShorts\":{\"yt\":\".ryd-synthetic-shorts-dislike button, dislike-button-view-model\"},\"likeBtnAlternate\":{\"yt\":\"like-button-view-model button\",\"ytm\":\"#button-shape-like button\"},\"dislikeBtnAlternate\":{\"yt\":\"dislike-button-view-model button\",\"ytm\":\"#button-shape-dislike button\"},\"progressBar\":{\"yt\":\".ytp-chrome-bottom div.ytp-progress-bar[role=\\\"slider\\\"]\",\"ytm\":\"tp-yt-paper-slider#progress-bar tp-yt-paper-progress#sliderBar\"},\"videoPlayer\":{\"yt\":\"#movie_player\"},\"songImg\":{\"ytm\":\"ytmusic-player #song-image\"}},\"songLists\":{\"all\":{\"yt\":\"yt-section-list-renderer #contents\",\"ytm\":\"ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents\"},\"searchPage\":{\"ytm\":\"ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container\"},\"currentQueueContainer\":{\"ytm\":\"ytmusic-player-queue #contents\"},\"currentQueueSongAndArtistNames\":{\"ytm\":\"yt-formatted-string\"},\"autoplayQueueContainer\":{\"ytm\":\"ytmusic-player-queue #automix-contents\"},\"playlistPageArtistName\":{\"ytm\":\"ytmusic-detail-header-renderer .metadata .subtitle-container yt-formatted-string a\"},\"playlistPageArtistNameAlternate\":{\"ytm\":\"ytmusic-responsive-header-renderer .strapline a.yt-formatted-string[href]\"},\"genericListArtistName\":{\"ytm\":\".secondary-flex-columns yt-formatted-string:first-child a, .secondary-flex-columns yt-formatted-string[title]\"},\"genericListSongName\":{\"ytm\":\".title-column yt-formatted-string a\"},\"queueItem\":{\"ytm\":\"ytmusic-player-queue-item\"},\"queueItemThumbnailImg\":{\"ytm\":\"yt-img-shadow img\"},\"queueItemPopoverContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container tp-yt-iron-dropdown\"},\"queueItemPopoverRemoveFromListBtn\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(3)\"},\"queueItemPopoverRemoveFromListBtnOptional\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(4)\"},\"queueItemDotsBtn\":{\"ytm\":\"ytmusic-menu-renderer yt-button-shape[id=\\\"button-shape\\\"] button\"},\"queueMultiSelect\":{\"ytm\":\"ytmusic-dialog[dialog-type=\\\"multiSelectMenuBar\\\"]\"},\"allCurrentQueueItems_global\":{\"ytm\":\"#contents.ytmusic-player-queue > ytmusic-player-queue-item\"},\"allCurrentQueueItemsSongInfo_global\":{\"ytm\":\".song-info, .flex-columns.ytmusic-responsive-list-item-renderer\"},\"allGenericListItems_sub_listContainer\":{\"yt\":\"div\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"}},\"volume\":{\"volSlider_sub_playerBarRightControls\":{\"ytm\":\"tp-yt-paper-slider#volume-slider\"},\"volSliderExpanded_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu tp-yt-paper-slider#expand-volume-slider\"},\"volSliderContainer_sub_playerBarRightControls\":{\"ytm\":\".bytm-vol-slider-cont\"},\"volSliderExpandedContainer_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu .bytm-vol-slider-cont\"}},\"integration\":{\"themeSongPlayerBarControls\":{\"ytm\":\"#ts-panel-container\"}},\"autoLike\":{\"titleContainer\":{\"yt\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, yt-page-header-view-model yt-dynamic-text-view-model, .ytPageHeaderViewModelHeadlineInfo > yt-dynamic-text-view-model\",\"ytm\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, ytmusic-immersive-header-renderer .ytmusic-immersive-header-renderer yt-formatted-string.title\"},\"titleContainerChannelName\":{\"yt\":\"yt-formatted-string, h1 > .yt-core-attributed-string, h1 > .ytAttributedStringHost, h1 > span\",\"ytm\":\"yt-formatted-string, span.yt-core-attributed-string\"},\"titleContainerChannelNameAlternate\":{\"ytm\":\"ytmusic-visual-header-renderer .content-container h2 yt-formatted-string\"},\"titleContainerButtonsContainer\":{\"yt\":\"#inner-header-container #buttons, yt-flexible-actions-view-model\"},\"titleContainerButtonsContainerLastButton\":{\"ytm\":\"ytmusic-subscribe-button-renderer\"},\"titleContainerButtonsContainerShareButton\":{\"ytm\":\"ytmusic-menu-renderer #top-level-buttons yt-button-renderer:last-of-type\"},\"titleContainerOtherButtons_sub_ytAppHeader\":{\"yt\":\"#channel-header-container #other-buttons, yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action, yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction\"},\"channelName_global\":{\"ytm\":\".ytmusic-immersive-header-renderer > h1 > yt-formatted-string\"},\"channelNameFallback_global\":{\"ytm\":\"ytmusic-immersive-header-renderer .content-container yt-formatted-string[role=\\\"heading\\\"]\"}},\"observer\":{\"bytmDialogContainer\":\"#bytm-dialog-container\",\"browseResponse\":{\"ytm\":\"ytmusic-browse-response\"},\"searchPage\":{\"ytm\":\"ytmusic-search-page\"},\"navBar\":{\"ytm\":\"ytmusic-nav-bar\"},\"mainPanel\":{\"ytm\":\"ytmusic-player-page #main-panel\"},\"sideBar\":{\"ytm\":\"ytmusic-app-layout tp-yt-app-drawer\"},\"sidePanel\":{\"ytm\":\"#side-panel\"},\"playerBar\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app\"},\"playerBarInfo\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app .middle-controls .content-info-wrapper\"},\"playerBarMiddleButtons\":{\"ytm\":\".middle-controls .middle-controls-buttons\"},\"playerBarRightControls\":{\"ytm\":\"#right-controls\"},\"popupContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container\"},\"ytGuide\":{\"yt\":\"#content tp-yt-app-drawer#guide #guide-inner-content\"},\"ytdBrowse\":{\"yt\":\"ytd-app ytd-page-manager ytd-browse:not([hidden])\"},\"ytAppHeader\":{\"yt\":\"#header ytd-app-header, #header ytd-tabbed-page-header\"},\"ytWatchFlexy\":{\"yt\":\"ytd-app ytd-watch-flexy\"},\"ytWatchMetadata\":{\"yt\":\"#columns #primary-inner ytd-watch-metadata\"},\"ytMasthead\":{\"yt\":\"#content ytd-masthead#masthead\"},\"ytPopupContainer\":{\"yt\":\"ytd-app > ytd-popup-container\"}}}")
 	};
 	//#endregion
 	//#region src/utils/domain.ts
@@ -7052,7 +7004,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 			"openuserjs": "https://openuserjs.org/scripts/Sv443/BetterYTM"
 		},
 		dependencies: {
-			"@sv443-network/userutils": "11.2.0",
+			"@sv443-network/userutils": "11.3.0",
 			"compare-versions": "6.1.1",
 			"dompurify": "3.3.3",
 			"marked": "17.0.4",
@@ -9148,6 +9100,14 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 	var purify = createDOMPurify();
 	//#endregion
 	//#region src/utils/element.ts
+	/** Keys that are passed to `GM_addElement()` directly - their property and attribute names have to be identical */
+	var gmAddElementKeys = new Set([
+		"src",
+		"srcset",
+		"href",
+		"type",
+		"textContent"
+	]);
 	/**
 	* Creates an element using [`GM_addElement()`](https://www.tampermonkey.net/documentation.php?q=GM_addElement#api:GM_addElement) to bypass [CSP.](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)  
 	* If `useGMaddElement` is disabled or the grant is not available, falls back to [`document.createElement()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement).  
@@ -9162,14 +9122,18 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 		const modifyElement = typeof attributesOrModifyElementFn === "function" ? attributesOrModifyElementFn : void 0;
 		const createElementFallback = () => {
 			const elem = document.createElement(tagName);
-			for (const [key, val] of Object.entries(attributes ?? {})) elem[key] = val;
+			Object.assign(elem, attributes);
 			modifyElement?.(elem);
 			return elem;
 		};
 		try {
 			if (!getFeature("useGMaddElement") && !force) return createElementFallback();
-			const elem = GM_addElement(tagName, attributes ?? {});
+			const gmAttrs = {};
+			const props = {};
+			for (const [key, val] of Object.entries(attributes ?? {})) (gmAddElementKeys.has(key) ? gmAttrs : props)[key] = val;
+			const elem = GM_addElement(tagName, gmAttrs);
 			if (!(elem instanceof HTMLElement)) throw new DatedError(`Value returned by GM_addElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+			Object.assign(elem, props);
 			modifyElement?.(elem);
 			if (!(elem instanceof HTMLElement)) throw new DatedError(`Value returned by modifyElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
 			return elem;
@@ -13514,7 +13478,9 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			disableDiscardBeforeUnload,
 			broadcastTxID,
 			emitBroadcast,
-			getStaticData
+			getStaticData,
+			configSetFeatsWithTags,
+			configGetFeatsWithTags
 		};
 	}
 	//#endregion
@@ -13803,7 +13769,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				privacySelectElem.appendChild(optionElem);
 			}
 			let privacySelectDefaultVal = "default";
-			for (const [, ftInfo] of Object.entries(featDefaults)) if ("tags" in ftInfo && ftInfo.tags.includes("privacy") && typeof ftInfo.default === "boolean") privacySelectDefaultVal = Object.values(getFeaturesWithTags(["privacy"])).filter((v) => typeof v === "boolean").every((v) => !v) ? "enhanced" : "default";
+			for (const [, ftInfo] of Object.entries(featDefaults)) if ("tags" in ftInfo && ftInfo.tags.includes("privacy") && typeof ftInfo.default === "boolean") privacySelectDefaultVal = Object.values(configGetFeatsWithTags(["privacy"])).filter((v) => typeof v === "boolean").every((v) => !v) ? "enhanced" : "default";
 			privacySelectElem.value = privacySelectDefaultVal;
 			privacySelectElem.addEventListener("change", async () => {
 				const isPrivacy = privacySelectElem.value === "enhanced";
@@ -16460,29 +16426,33 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		container.appendChild(cfgOptElem);
 		loggers.layout.log("Added BYTM-Configuration button to menu popover");
 	}
-	/** Called whenever the titlebar (masthead) exists on YT to add a BYTM config menu button */
+	/** Called whenever the profile popover exists on YT to add a BYTM config menu button */
 	async function addConfigMenuOptionYT(container) {
-		const cfgOptWrapperElem = createElement("div");
-		cfgOptWrapperElem.classList.add("bytm-yt-cfg-menu-option", "darkreader-ignore");
-		cfgOptWrapperElem.role = "button";
-		cfgOptWrapperElem.tabIndex = 0;
-		cfgOptWrapperElem.ariaLabel = cfgOptWrapperElem.title = t("open_menu_tooltip", scriptInfo$1.name);
-		const cfgOptElem = createElement("div");
-		cfgOptElem.classList.add("bytm-yt-cfg-menu-option-inner");
-		const cfgOptImgElem = createElement("img");
-		cfgOptImgElem.classList.add("bytm-yt-cfg-menu-option-icon");
-		cfgOptImgElem.src = await getResourceUrl("img-logo_dev");
-		cfgOptImgElem.ariaHidden = "true";
-		const cfgOptItemElem = createElement("div");
-		cfgOptItemElem.classList.add("bytm-yt-cfg-menu-option-item");
-		cfgOptItemElem.textContent = scriptInfo$1.name;
-		cfgOptElem.appendChild(cfgOptImgElem);
-		cfgOptElem.appendChild(cfgOptItemElem);
-		cfgOptWrapperElem.appendChild(cfgOptElem);
-		onInteraction(cfgOptWrapperElem, () => openCfgMenu());
-		const firstChild = container?.firstElementChild;
-		if (firstChild) container.insertBefore(cfgOptWrapperElem, firstChild);
-		else return loggers.layout.error("Couldn't add config menu option to YT titlebar - couldn't find container element");
+		const cfgOptWrapperElem = createElement("div", {
+			className: "bytm-yt-cfg-menu-option darkreader-ignore",
+			role: "button",
+			tabIndex: 0,
+			title: t("open_menu_tooltip", scriptInfo$1.name)
+		});
+		const cfgOptItemElem = createElement("div", { className: "bytm-yt-cfg-menu-option-item" });
+		const cfgOptImgElem = createElement("img", {
+			className: "bytm-yt-cfg-menu-option-icon",
+			src: await getResourceUrl("img-logo_dev"),
+			ariaHidden: "true"
+		});
+		const cfgOptTextElem = createElement("div", {
+			className: "bytm-yt-cfg-menu-option-text style-scope",
+			textContent: scriptInfo$1.name
+		});
+		cfgOptItemElem.appendChild(cfgOptImgElem);
+		cfgOptItemElem.appendChild(cfgOptTextElem);
+		cfgOptWrapperElem.appendChild(cfgOptItemElem);
+		container.appendChild(cfgOptWrapperElem);
+		onInteraction(cfgOptItemElem, () => {
+			document.querySelector(getSelector("layout", "navbarSettingsButton"))?.click();
+			openCfgMenu();
+		});
+		loggers.layout.log("Added BYTM-Configuration button to menu popover");
 	}
 	/** Adds anchors around elements and tweaks existing ones so songs are easier to open in a new tab */
 	async function addAnchorImprovements() {
@@ -18466,8 +18436,16 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 				if (feats.removeThumbnailRatingBar) ftInit.push(["removeThumbnailRatingBar", (async () => void await addStyleFromResource("css-remove_thumb_rating_bar"))()]);
 			}
 			try {
-				if (domain === "ytm") addSelectorListener("popupContainer", "tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container", { listener: addConfigMenuOptionYTM });
-				else if (domain === "yt") addSelectorListener("ytGuide", "#sections ytd-guide-section-renderer:nth-child(6) #items ytd-guide-entry-renderer:nth-child(1)", { listener: (el) => el.parentElement && addConfigMenuOptionYT(el.parentElement) });
+				if (domain === "ytm") addSelectorListener("popupContainer", getSelector("layout", "ytmConfigMenuOptionContainer"), { listener: addConfigMenuOptionYTM });
+				else if (domain === "yt") addSelectorListener("ytPopupContainer", getSelector("layout", "ytConfigMenuOptionContainerChild"), {
+					continuous: true,
+					listener: (el) => {
+						const containerEl = el.closest(getSelector("layout", "ytConfigMenuOptionContainerParent"));
+						if (containerEl?.querySelector(".bytm-yt-cfg-menu-option")) return;
+						const subsecEl = containerEl?.querySelector(getSelector("layout", "ytConfigMenuOptionContainerSubsection"));
+						subsecEl && addConfigMenuOptionYT(subsecEl);
+					}
+				});
 			} catch (err) {
 				loggers.init.error("Couldn't add config menu option:", err);
 			}
@@ -18531,7 +18509,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		const preloadAssetRegex = new RegExp(resources_default.preloadAssetPattern);
 		const urlPromises = Object.keys(resources_default.resources).filter((k) => preloadAssetRegex.test(k)).map((k) => getResourceUrl(k));
 		const urls = await Promise.all(urlPromises);
-		if (urls.length > 0) loggers.init.info("Preloading", urls.length, "resources:", urls);
+		if (urls.length > 0) loggers.init.log("Preloading", urls.length, "of", Object.keys(resources_default.resources).length, "resources");
 		else loggers.init.info("No resources to preload");
 		await preloadImages(urls);
 	}
@@ -18787,7 +18765,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "ed16feed",
+				buildNumber: "fd2f6e61",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
