@@ -28,16 +28,16 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 ### Translation progress:
 | &nbsp; | Locale | Translated keys | Based on |
 | :----: | ------ | --------------- | :------: |
-|  | [`en-US`](./en-US.json) | `577` (default locale) |  |
-| ✅ | [`de-DE`](./de-DE.json) | `577/577` (100%) | ─ |
-|  | [`en-GB`](./en-GB.json) | `577/577` (100%) | `en-US` |
-| ‼️ | [`es-ES`](./es-ES.json) | `503/577` (87.2%) | ─ |
-| ‼️ | [`fr-FR`](./fr-FR.json) | `503/577` (87.2%) | ─ |
-| ‼️ | [`hi-IN`](./hi-IN.json) | `503/577` (87.2%) | ─ |
-| ‼️ | [`ja-JP`](./ja-JP.json) | `503/577` (87.2%) | ─ |
-| ‼️ | [`pt-BR`](./pt-BR.json) | `503/577` (87.2%) | ─ |
-| ‼️ | [`tr-TR`](./tr-TR.json) | `503/577` (87.2%) | ─ |
-| ‼️ | [`zh-CN`](./zh-CN.json) | `503/577` (87.2%) | ─ |
+|  | [`en-US`](./en-US.json) | `576` (default locale) |  |
+| ✅ | [`de-DE`](./de-DE.json) | `576/576` (100%) | ─ |
+|  | [`en-GB`](./en-GB.json) | `576/576` (100%) | `en-US` |
+| ‼️ | [`es-ES`](./es-ES.json) | `502/576` (87.2%) | ─ |
+| ‼️ | [`fr-FR`](./fr-FR.json) | `502/576` (87.2%) | ─ |
+| ‼️ | [`hi-IN`](./hi-IN.json) | `502/576` (87.2%) | ─ |
+| ‼️ | [`ja-JP`](./ja-JP.json) | `502/576` (87.2%) | ─ |
+| ‼️ | [`pt-BR`](./pt-BR.json) | `502/576` (87.2%) | ─ |
+| ‼️ | [`tr-TR`](./tr-TR.json) | `502/576` (87.2%) | ─ |
+| ‼️ | [`zh-CN`](./zh-CN.json) | `502/576` (87.2%) | ─ |
 
 > <sub>✅ Fully translated</sub><br>
 > <sub>⚠ Almost fully translated</sub><br>
@@ -90,7 +90,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -111,7 +112,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -120,11 +121,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
@@ -171,7 +171,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -192,7 +193,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -201,11 +202,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
@@ -252,7 +252,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -273,7 +274,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -282,11 +283,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
@@ -333,7 +333,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -354,7 +355,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -363,11 +364,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
@@ -414,7 +414,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -435,7 +436,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -444,11 +445,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
@@ -495,7 +495,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -516,7 +517,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -525,11 +526,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
@@ -576,7 +576,8 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `style_option.gradient` | `Gradient` |
 | `style_option.opaque` | `Opaque` |
 | `style_option.transparent` | `Transparent` |
-| `interaction_lock_message` | `All keyboard and mouse interactions are currently locked.\nTo unlock them, press the hotkey ${hotkeyParts} or click the button below.` |
+| `video_fit.scale_down` | `Scale down` |
+| `video_fit.cover` | `Crop` |
 | `prompt_unregister` | `Unregister` |
 | `click_to_unregister_tooltip` | `Click to unregister` |
 | `plugin_list.no_permissions` | `Plugin has no permissions.` |
@@ -597,7 +598,7 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_group_header.accessibility` | `Accessibility:` |
 | `feature_group_header.searchableLists` | `Searchable Lists:` |
 | `feature_group_header.lyricsSearchPromptHotkeyEnabled` | `Lyrics Search Dialog:` |
-| `feature_group_header.interactionLockHotkey` | `Interaction Lock:` |
+| `feature_desc.watchPageFullSizeVideoFit` | `How should videos that don't match the expected aspect ratio be fitted into the full-size player?` |
 | `feature_desc.searchablePlaylistPopupsEnabled` | `Add a search bar to playlist popups` |
 | `feature_desc.searchableSongListsEnabled` | `Add a search bar to generic song and video lists` |
 | `feature_desc.volumeSliderLabelStyle` | `How to style the volume slider label` |
@@ -606,11 +607,10 @@ To submit or edit a translation, please [follow this guide.](../../docs/contribu
 | `feature_desc.songListTrackNumbersDomains` | `On which sites should the track numbers be shown?` |
 | `feature_desc.lyricsSearchPromptHotkeyEnabled` | `Add a hotkey to open the lyrics search dialog` |
 | `feature_desc.lyricsSearchPromptHotkey` | `Hotkey to open the lyrics search` |
-| `feature_desc.interactionLockHotkeyEnabled` | `Add a hotkey to lock all interactions with the page` |
-| `feature_desc.interactionLockHotkey` | `Hotkey to lock or unlock page interactions` |
-| `feature_desc.interactionLockOverlayTimeout` | `How long to show an unlock hint for when an interaction is blocked - 0 to disable` |
 | `feature_desc.verboseObservers` | `Log to the console whenever a document observer checks for and finds elements` |
 | `feature_helptext.verboseObservers` | `This setting should only be enabled to debug the performance of BetterYTM features, as it will pollute the console a lot.` |
+| `feature_desc.useGMaddElement` | `Use GM_addElement to create elements` |
+| `feature_helptext.useGMaddElement` | `When enabled, creating elements will be slower, but it bypasses restrictions imposed by the site's CSP (Content Security Policy).` |
 | `feature_desc.openWelcomeMenu` | `Open the welcome menu` |
 | `feature_btn.openWelcomeMenu` | `Open` |
 | `feature_btn.openWelcomeMenu_running` | `Opening...` |
