@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@f1e7d6da0/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@881410712/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 25 Dec 2026 04:20:09 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 04:24:27 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ f1e7d6da0                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ 881410712                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ 5r8zuqGpCyjI                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ gU4zm4WX5Dr6                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3134,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "f1e7d6da0";
+	var buildNumber$1 = "881410712";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798172409434;
+	var buildTimestamp = 1798172667479;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -16531,13 +16531,13 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 	}
 	/** Called whenever the profile popover exists on YT to add a BYTM config menu button */
 	async function addConfigMenuOptionYT(container) {
-		const cfgOptWrapperElem = createElement("div", {
-			className: "bytm-yt-cfg-menu-option darkreader-ignore",
+		const cfgOptWrapperElem = createElement("div", { className: "bytm-yt-cfg-menu-option darkreader-ignore" });
+		const cfgOptItemElem = createElement("div", {
+			className: "bytm-yt-cfg-menu-option-item",
 			role: "button",
 			tabIndex: 0,
 			title: t("open_menu_tooltip", scriptInfo$1.name)
 		});
-		const cfgOptItemElem = createElement("div", { className: "bytm-yt-cfg-menu-option-item" });
 		const cfgOptImgElem = createElement("img", {
 			className: "bytm-yt-cfg-menu-option-icon",
 			src: await getResourceUrl("img-logo_dev"),
@@ -18873,7 +18873,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "f1e7d6da0",
+				buildNumber: "881410712",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),

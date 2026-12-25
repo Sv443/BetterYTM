@@ -175,13 +175,13 @@ export async function addConfigMenuOptionYTM(container: HTMLElement) {
 export async function addConfigMenuOptionYT(container: HTMLElement) {
   const cfgOptWrapperElem = createElement("div", {
     className: "bytm-yt-cfg-menu-option darkreader-ignore",
-    role: "button",
-    tabIndex: 0,
-    title: t("open_menu_tooltip", scriptInfo.name),
   });
 
   const cfgOptItemElem = createElement("div", {
     className: "bytm-yt-cfg-menu-option-item",
+    role: "button",
+    tabIndex: 0,
+    title: t("open_menu_tooltip", scriptInfo.name),
   });
 
   const cfgOptImgElem = createElement("img", {
