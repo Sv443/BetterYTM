@@ -8,6 +8,6 @@
 
 > **ResourceKey** = keyof *typeof* [`assets/resources.json`](../../../assets/resources.json/README.md)\[`"resources"`\] \| `` `trans-${keyof typeof assets/locales.json}` ``
 
-Defined in: [src/types.ts:53](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L53)
+Defined in: [src/types.ts:60](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L60)
 
-Key of a resource in `assets/resources.json` and extra keys defined by `tools/post-build.ts`
+Key of a resource in `assets/resources.json` and extra keys defined by `src/tools/vite-plugin-bytm.ts`

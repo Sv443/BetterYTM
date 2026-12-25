@@ -8,7 +8,7 @@
 
 > **initSiteEvents**(): `void`
 
-Defined in: [src/siteEvents.ts:125](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/siteEvents.ts#L125)
+Defined in: [src/siteEvents.ts:110](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/siteEvents.ts#L110)
 
 Creates MutationObservers that check if parts of the site have changed, then emit an event on the `siteEvents` instance.
 

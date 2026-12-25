@@ -8,7 +8,7 @@
 
 > **getAutoLikeDataInterface**(`token`): [`AutoLikeData`](../../types/type-aliases/AutoLikeData.md) \| `undefined`
 
-Defined in: [src/interface.ts:645](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/interface.ts#L645)
+Defined in: [src/interface.ts:614](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/interface.ts#L614)
 
 Returns the auto-like data.  
 This is an authenticated function so you must pass the session- and plugin-unique token, retreived at registration.

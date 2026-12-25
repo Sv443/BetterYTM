@@ -1,44 +1,118 @@
-ytmusic-player-page > .content {
-  padding: 16px !important;
+:root {
+  /** Padding around the main panel */
+  --bytm-wpfs-padding-vertical: 16px;
+  --bytm-wpfs-padding-horizontal: 16px;
+  /** Gap between the main panel and the side panel */
+  --bytm-wpfs-panel-gap: 24px;
+  /** Space reserved below the player for the A/V switcher (only if it is present) */
+  --bytm-wpfs-av-switcher-height: 56px;
+  /** Aspect ratio of the player in video mode */
+  --bytm-wpfs-video-aspect-ratio: 16 / 9;
+  /** Height available to the main panel, derived from the content element's height */
+  --bytm-wpfs-available-height: calc(
+    var(--bytm-global-wpfs-content-height, 100%) - 1 * var(--bytm-wpfs-padding-vertical)
+  );
+}
+
+ytmusic-player-page:not([is-mweb-modernization-enabled]) > .content {
+  box-sizing: border-box !important;
+  padding: var(--bytm-wpfs-padding-vertical) var(--bytm-wpfs-padding-horizontal) !important;
 }
 
 ytmusic-player-page > .content #side-panel {
-  margin-left: 24px !important;
+  margin-left: var(--bytm-wpfs-panel-gap) !important;
+  max-width: calc(max(35vw, 300px));
 }
 
-@container player-page (min-width: 1600px) and (max-width: 1799px) {
-  :root ytmusic-app #main-panel {
-    padding: 0 calc(35% - 47vh) !important;
+@media (min-width: 936px) {
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]) #main-panel.ytmusic-player-page {
+    padding: 0 !important;
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--bytm-wpfs-available-height) !important;
+    max-height: var(--bytm-wpfs-available-height) !important;
+    display: flex;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative;
+    /* allows the player to size itself relative to the panel with cqw / cqh units */
+    container-type: size;
+  }
+
+  /* with the song / video switcher present, it gets taken out of the flow and its space reserved, so it doesn't count towards the player's available height */
+  :root ytmusic-app ytmusic-player-page[has-av-switcher]:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #main-panel.ytmusic-player-page {
+    padding-bottom: var(--bytm-wpfs-av-switcher-height) !important;
+  }
+
+  :root ytmusic-app ytmusic-player-page[has-av-switcher]:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #main-panel.ytmusic-player-page > .av.ytmusic-player-page {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--bytm-wpfs-av-switcher-height);
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] {
+    /* audio mode: square player that fills the panel as much as possible */
+    --bytm-wpfs-player-aspect-ratio: 1 / 1;
+    /* size is computed explicitly instead of relying on aspect-ratio, so the children can reuse it. cqw / cqh are relative to #main-panel */
+    --bytm-ytm-watch-page-player-width: min(100cqw, 100cqh * (var(--bytm-wpfs-player-aspect-ratio)));
+    --bytm-ytm-watch-page-player-height: calc(var(--bytm-ytm-watch-page-player-width) / (var(--bytm-wpfs-player-aspect-ratio)));
+    box-sizing: border-box;
+    /* YTM sets `flex: 1` on the player, which makes it ignore its width and stretch across the whole panel */
+    flex: none !important;
+    margin: 0 !important;
+    width: var(--bytm-ytm-watch-page-player-width) !important;
+    height: var(--bytm-ytm-watch-page-player-height) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened])[video-mode] #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] {
+    --bytm-wpfs-player-aspect-ratio: var(--bytm-wpfs-video-aspect-ratio);
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-image,
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video,
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #error-wrapper,
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #bytm-thumbnail-overlay {
+    box-sizing: border-box;
+    padding-top: 0 !important;
+    width: var(--bytm-ytm-watch-page-player-width) !important;
+    height: var(--bytm-ytm-watch-page-player-height) !important;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #bytm-thumbnail-overlay {
+    top: 0;
+    left: 0;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video {
+    overflow: hidden;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video #movie_player,
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video .html5-video-container {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video video {
+    position: absolute;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: var(--bytm-global-wpfs-video-fit, scale-down);
   }
 }
 
-@container player-page (min-width: 1400px) and (max-width: 1599px) {
-  :root ytmusic-app #main-panel {
-    padding: 0 calc(36% - 47vh) !important;
-  }
-}
-
-@container player-page (min-width: 1200px) and (max-width: 1399px) {
-  :root ytmusic-app #main-panel {
-    padding: 0 calc(37% - 47vh) !important;
-  }
-}
-
-@container player-page (min-width: 1000px) and (max-width: 1199px) {
-  :root ytmusic-app #main-panel {
-    padding: 0 calc(38% - 47vh) !important;
-  }
-}
-
-@container player-page (min-width: 840px) and (max-width: 999px) {
-  :root ytmusic-app #main-panel {
-    padding: 0 calc(39% - 47vh) !important;
-  }
-
-  :root
-    ytmusic-app
-    ytmusic-player-page:not([video-mode]):not([player-fullscreened])
-    #player.ytmusic-player-page {
-    max-width: unset !important;
-  }
+#side-panel ytmusic-player-queue ytmusic-player-queue-item .left-items {
+  width: 38px;
+  height: 38px;
 }

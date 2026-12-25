@@ -8,6 +8,6 @@
 
 > `const` **changelogUrl**: `string`
 
-Defined in: [src/constants.ts:49](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/constants.ts#L49)
+Defined in: [src/constants.ts:30](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/constants.ts#L30)
 
 URL to the changelog file

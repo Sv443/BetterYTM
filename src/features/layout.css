@@ -13,7 +13,7 @@ html[dark] {
   --bytm-themed-icon-col: #fff;
 }
 
-.bytm-disable-scroll {
+.bytm-no-scroll {
   overflow: hidden !important;
 }
 
@@ -42,6 +42,20 @@ html[dark] {
   flex-direction: row;
   align-items: center;
   gap: 16px;
+}
+
+.bytm-flex-row-gap-m {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.bytm-flex-row-gap-s {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
 }
 
 .bytm-flex-row-no-gap {
@@ -258,7 +272,7 @@ ytmusic-logo a.bytm-logo-exchanged .bytm-mod-logo-img {
   -webkit-user-select: none;
 }
 
-/* YTM does some weird styling that breaks everything, so this reverts all of BYTM's buttons to the browser default style */
+/* YT and YTM do some weird styling that breaks everything, so this reverts all of BYTM's buttons to the browser default style */
 button.bytm-btn {
   padding: revert;
   border: revert;
@@ -269,6 +283,14 @@ button.bytm-btn {
   background: revert;
   cursor: pointer;
   line-height: 1.4em;
+  user-select: none;
+  -ms-user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+}
+
+button.bytm-btn:not(.no-min-width) {
+  min-width: 50px;
 }
 
 .bytm-link,
@@ -284,11 +306,11 @@ button.bytm-btn {
   text-decoration: underline !important;
 }
 
-button[disabled] {
+.bytm-btn[disabled] {
   cursor: not-allowed;
 }
 
-button[disabled].bytm-busy {
+.bytm-btn[disabled].bytm-busy {
   cursor: progress;
 }
 
@@ -335,54 +357,40 @@ button[disabled].bytm-busy {
   line-height: 2rem;
 }
 
-yt-multi-page-menu-section-renderer.ytd-multi-page-menu-renderer {
-  border-bottom: 1px solid var(--yt-spec-10-percent-layer, #3e3e3e);
-}
-
 .bytm-yt-cfg-menu-option {
-  position: relative;
-  width: calc(100% - 12px);
-}
-
-.bytm-yt-cfg-menu-option-inner {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  min-height: var(--paper-item-min-height, 48px);
-  max-width: calc(100% - 12px);
-  padding: 0px 12px;
-  border-radius: var(--paper-item-focused-before-border-radius, 10px);
-  cursor: pointer;
-  background-color: transparent;
-  transition: background-color 0.2s ease;
-}
-
-.bytm-yt-cfg-menu-option-inner:hover {
-  background-color: var(
-    --yt-spec-badge-chip-background,
-    rgba(255, 255, 255, 0.1)
-  );
-}
-
-.bytm-yt-cfg-menu-option-icon {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  width: 24px;
-  height: 24px;
-  margin-right: 24px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .bytm-yt-cfg-menu-option-item {
-  width: 100%;
-  color: var(--yt-spec-text-primary, #fff);
-  font-size: 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px 16px;
+  font-weight: 400;
+  min-height: 40px;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
 }
 
 .bytm-yt-cfg-menu-option-item:hover {
-  /* Support for "Enhancer for YouTube" extension's custom themes */
-  color: var(--main-color, var(--yt-spec-text-primary, #fff)) !important;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.bytm-yt-cfg-menu-option-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 16px;
+}
+
+.bytm-yt-cfg-menu-option-text {
+  font-family: Roboto,Arial,sans-serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--yt-compact-link-color, #f1f1f1);
+  line-height: 2rem;
 }
 
 /* #region watermark */
@@ -476,21 +484,37 @@ ytmusic-player[player-ui-state="FULLSCREEN"] #bytm-thumbnail-overlay {
   border-radius: 0;
 }
 
-#bytm-thumbnail-overlay-img {
+.bytm-thumbnail-overlay-img {
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: inherit;
   object-fit: contain;
+  filter: drop-shadow(0 0 1.25rem rgba(0, 0, 0, 0.7));
 }
 
-#bytm-thumbnail-overlay-img[data-media-type="song"] {
+:root #bytm-thumbnail-overlay-img[data-media-type="song"] {
   object-fit: cover;
 }
 
 ytmusic-player[player-ui-state="FULLSCREEN"]
   #bytm-thumbnail-overlay-img[data-media-type="song"] {
   object-fit: contain;
+}
+
+:root #bytm-thumbnail-overlay-bg-img {
+  display: none;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  object-fit: cover;
+  filter: blur(12px) brightness(75%) contrast(85%);
+}
+
+ytmusic-player[player-ui-state="FULLSCREEN"]
+  #bytm-thumbnail-overlay-bg-img[data-media-type="song"] {
+  display: inline-block;
 }
 
 #bytm-thumbnail-overlay-indicator {
@@ -594,4 +618,10 @@ ytmusic-app-layout[player-ui-state="FULLSCREEN"] .bytm-vote-label {
     transform: translateY(100%);
     opacity: 0;
   }
+}
+
+/* #region list search bars */
+
+.bytm-list-search-bar-cont {
+  padding: 0px 16px 8px 16px;
 }

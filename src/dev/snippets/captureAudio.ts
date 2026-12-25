@@ -67,7 +67,7 @@
     // Start sampling
     requestAnimationFrame(sampleAudioData);
 
-    console.info("Audio analyzer successfully connected");
+    console.info("Audio analyzer connected");
 
   } catch (error) {
     console.error("Audio analysis error:", error);

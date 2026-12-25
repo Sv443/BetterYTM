@@ -8,7 +8,7 @@
 
 > **createHotkeyInput**(`__namedParameters`): `HTMLElement`
 
-Defined in: [src/components/hotkeyInput.ts:18](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/hotkeyInput.ts#L18)
+Defined in: [src/components/hotkeyInput.ts:22](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/hotkeyInput.ts#L22)
 
 Creates a hotkey input element
 

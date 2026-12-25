@@ -8,7 +8,7 @@
 
 > **emitBroadcast**\<`TPacketType`\>(`packet`, `to?`): `Promise`\<`void`\>
 
-Defined in: [src/utils/broadcast.ts:211](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L211)
+Defined in: [src/utils/broadcast.ts:235](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L235)
 
 Emits a packet through BYTM's broadcast system to all other sessions that might be open, or only to specific sessions if the `to` parameter is provided.  
 The packet will be wrapped in a [`BroadcastTransitPacket`](../type-aliases/BroadcastTransitPacket.md) that includes metadata about the sender and intended recipients.
