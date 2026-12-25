@@ -74,6 +74,36 @@ export const loggerCategoryMapping = {
   xhr:           "XHR",
 } as const satisfies Record<string, LogCategory>;
 
+/** Mapping of logger categories to `rgb()` CSS color codes. Related categories share a hue family and all are dark enough for light text. */
+const loggerCategoryColors = {
+  Uncategorized: "rgb(17, 95, 158)",
+  AutoLike:      "rgb(165, 35, 105)",
+  Behavior:      "rgb(75, 105, 35)",
+  Broadcast:     "rgb(50, 80, 140)",
+  Command:       "rgb(45, 80, 90)",
+  ConfigMenu:    "rgb(90, 50, 135)",
+  Data:          "rgb(123, 86, 48)",
+  Debug:         "rgb(105, 105, 0)",
+  Dialog:        "rgb(125, 60, 165)",
+  Feature:       "rgb(20, 110, 85)",
+  Hotkey:        "rgb(0, 85, 105)",
+  Init:          "rgb(35, 120, 50)",
+  Input:         "rgb(0, 110, 120)",
+  Integration:   "rgb(105, 55, 95)",
+  Interface:     "rgb(70, 70, 170)",
+  Layout:        "rgb(100, 70, 175)",
+  Lyrics:        "rgb(140, 45, 150)",
+  Misc:          "rgb(80, 80, 85)",
+  Performance:   "rgb(138, 119, 13)",
+  Plugin:        "rgb(130, 45, 120)",
+  Observer:      "rgb(65, 80, 115)",
+  SiteEvent:     "rgb(85, 90, 135)",
+  SongLists:     "rgb(155, 50, 80)",
+  Translation:   "rgb(30, 105, 140)",
+  Volume:        "rgb(177, 80, 0)",
+  XHR:           "rgb(124, 53, 23)",
+} as const satisfies { [key in LogCategory]: `rgb(${string},${string},${string})` };
+
 /** Whether the given value is a `BytmDialog`, checked without importing the component */
 function isBytmDialog(val: unknown): val is { id: string, isOpen: () => boolean } {
   return typeof val === "object" && val !== null
@@ -110,6 +140,12 @@ export class Logger {
   /** Common prefix for each console line of type DEBUG (using the method {@linkcode Logger.dbg()}). Allows easy filtering of debug info. */
   public readonly conPrefixDbg: string;
 
+  /** Common prefix for each console line, including `%c` style insertion marks. Allows easy filtering of log lines. */
+  public readonly conPrefixStyled: string;
+
+  /** Common prefix for each console line of type DEBUG (using the method {@linkcode Logger.dbg()}), including `%c` style insertion marks. Allows easy filtering of debug info. */
+  public readonly conPrefixDbgStyled: string;
+
   /** Callback that gets called when the {@linkcode Logger.error()} method is called. This is used for showing a toast notification for each error. */
   private readonly onError: ((...args: unknown[]) => void) | null;
 
@@ -120,8 +156,10 @@ export class Logger {
    */
   constructor(category: LogCategory, options?: LoggerOptions) {
     this.category = category;
-    this.conPrefix = `[${scriptInfo.name}/${category}]`;
-    this.conPrefixDbg = `[${scriptInfo.name}/${category}/#DEBUG#]`;
+    this.conPrefixStyled = `%c[${scriptInfo.name}]%c·%c[${category}]%c`;
+    this.conPrefixDbgStyled = `%c[${scriptInfo.name}]%c·%c[${category}]%c·%c[#DEBUG#]%c`;
+    this.conPrefix = this.conPrefixStyled.replace(/%c/gm, "");
+    this.conPrefixDbg = this.conPrefixDbgStyled.replace(/%c/gm, "");
     this.onError = options?.onError ?? null;
   }
 
@@ -228,12 +266,53 @@ export class Logger {
     }, "");
   }
 
+  /** Returns the `rgb()` CSS color code for the given log category. If no default color is defined, `Uncategorized` is used. */
+  public static getCategoryColor(category: LogCategory): string {
+    return loggerCategoryColors[category as keyof typeof loggerCategoryColors] ?? loggerCategoryColors.Uncategorized;
+  }
+
   //#region serialize element
 
   /** Serializes an element in a way where it can actually be traced back on the page. */
   static serializeElement(val: Element) {
     const sibIdx = !val.parentElement ? "(root)" : [...val.parentElement!.childNodes].findIndex((el) => el === val);
     return `[Element <${val.tagName.toLowerCase()}${val.id ? ` id="${val.id}"` : ""}${val.className ? ` class="${val.className}"` : ""} sibling-idx="${sibIdx}"${val.childNodes.length > 0 ? ` children="${val.childNodes.length}"` : ""}>]`;
+  }
+
+  //#region getPrefix
+
+  /**
+   * Returns a tuple of the console prefix for log messages and, if enabled, an array of styles that should be spread into the console log call to make the prefix have a neat colorful background.
+   * @param isDebug Whether to show the extra debug prefix.
+   * @returns Returns a tuple that always has at least one entry (the prefix), and additional CSS style strings.
+   */
+  public getPrefix(isDebug = false): [prefix: string, ...styles: string[]] {
+    const gradientBg = true;
+
+    const baseStyles = [
+      "color: #f2f2f2; background: rgb(154, 31, 103); background: linear-gradient(90deg, rgb(154, 31, 103) 0%, rgb(135, 31, 31) 40%, rgb(165, 57, 36) 100%);",
+      "color: #f2f2f2; background: revert;",
+      `color: #f2f2f2; background: ${Logger.getCategoryColor(this.category)};`,
+    ];
+
+    const regularStyles = [
+      ...baseStyles,
+      "color: #f2f2f2; background: revert;",
+    ];
+
+    const dbgStyles = [
+      ...baseStyles,
+      "color: #f2f2f2; background: revert;",
+      `color: #f2f2f2; background: ${loggerCategoryColors.Debug};`,
+      "color: #f2f2f2; background: revert;",
+    ];
+
+    return [
+      isDebug
+        ? (gradientBg ? this.conPrefixDbgStyled : this.conPrefixDbg)
+        : (gradientBg ? this.conPrefixStyled : this.conPrefix),
+      ...(gradientBg ? (isDebug ? dbgStyles : regularStyles) : []),
+    ];
   }
 
   //#region instance methods
@@ -244,8 +323,10 @@ export class Logger {
    */
   public log(...args: unknown[]): void {
     Logger.pushLog(this.category, "LOG", Date.now(), ...args);
-    if(Logger.curLogLevel <= Logger.getLogLevel(args))
-      console.log(this.conPrefix, ...args);
+    if(Logger.curLogLevel <= Logger.getLogLevel(args)) {
+      const [prefix, ...styles] = this.getPrefix();
+      console.log(prefix, ...styles, ...args);
+    }
   }
 
   /**
@@ -254,20 +335,24 @@ export class Logger {
    */
   public info(...args: unknown[]): void {
     Logger.pushLog(this.category, "INFO", Date.now(), ...args);
-    if(Logger.curLogLevel <= Logger.getLogLevel(args))
-      console.info(this.conPrefix, ...args);
+    if(Logger.curLogLevel <= Logger.getLogLevel(args)) {
+      const [prefix, ...styles] = this.getPrefix();
+      console.info(prefix, ...styles, ...args);
+    }
   }
 
   /** Logs all passed values to the console as a warning, no matter the log level. */
   public warn(...args: unknown[]): void {
     Logger.pushLog(this.category, "WARN", Date.now(), ...args);
-    console.warn(this.conPrefix, ...args);
+    const [prefix, ...styles] = this.getPrefix();
+    console.warn(prefix, ...styles, ...args);
   }
 
   /** Logs all passed values to the console as an error, no matter the log level. */
   public error(...args: unknown[]): void {
     Logger.pushLog(this.category, "ERROR", Date.now(), ...args);
-    console.error(this.conPrefix, ...args);
+    const [prefix, ...styles] = this.getPrefix();
+    console.error(prefix, ...styles, ...args);
     try {
       this.onError?.(...args);
     }
@@ -280,12 +365,14 @@ export class Logger {
   /** Logs all passed values to the console as an error, no matter the log level. Doesn't show an error toast. */
   public errorNoToast(...args: unknown[]): void {
     Logger.pushLog(this.category, "ERROR", Date.now(), ...args);
-    console.error(this.conPrefix, ...args);
+    const [prefix, ...styles] = this.getPrefix(true);
+    console.error(prefix, ...styles, ...args);
   }
 
   /** Logs all passed values to the console with a debug-specific prefix. */
   public dbg(...args: unknown[]): void {
     Logger.pushLog(this.category, "DBG", Date.now(), ...args);
-    console.log(this.conPrefixDbg, ...args);
+    const [prefix, ...styles] = this.getPrefix(true);
+    console.log(prefix, ...styles, ...args);
   }
 }

@@ -42,6 +42,7 @@
     - `arrowKeyVolumeStep`: 25 -> 100
     - `volumeSliderSize`: 500 -> Infinity
     - `rememberSongTimeDuration`: 604,800 -> Infinity
+  - Console messages in the browser's JavaScript console will now have colored prefixes to help identify the different log categories better.
 - **Fixes:**
   - Fixed multiple CSS selectors that were broken by upstream page updates over time.
   - Added an "enhanced compatibility" build of the script that is meant to fix import issues on Chromium-based browsers, by including all dependencies directly in the script (at the cost of installation size).

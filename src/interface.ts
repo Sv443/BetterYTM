@@ -1,8 +1,8 @@
 import * as UserUtils from "@sv443-network/userutils";
 import * as compareVersions from "compare-versions";
 import { setGlobalProp } from "@/core/globals.ts";
-import { emitInterface, setLogEventsEnabled, allInterfaceEvents, type InterfaceEvents, type InterfaceEventsMap } from "@/core/interfaceEvents.ts";
-import { registeredPlugins, registeredPluginTokens, emitOnPlugins, getPluginKey, pluginPermissionsStore, ensurePluginPermissionsLoaded, getPermStorePerms, setRegisteredPluginPerms, defToIntentsBitSet, parseBitSetEnumArray } from "@/plugins/store.ts";
+import { emitInterface } from "@/core/interfaceEvents.ts";
+import { registeredPlugins, registeredPluginTokens, emitOnPlugins, getPluginKey, pluginPermissionsStore, ensurePluginPermissionsLoaded, getPermStorePerms, defToIntentsBitSet, parseBitSetEnumArray } from "@/plugins/store.ts";
 import { broadcastTxID, emitBroadcast, reloadAllTabs } from "@util/broadcast.ts";
 import * as constants from "@/constants.ts";
 import { waitVideoElementReady, getVideoTime, setInnerHtml, getCurrentMediaType, getVideoElement, getVideoSelector, getLikeDislikeBtns, sanitizeHtml, preventEvents } from "@util/dom.ts";
@@ -170,15 +170,7 @@ export function preInitInterface() {
 
   for(const [key, value] of Object.entries(props))
     setGlobalProp(key, value);
-
-  loggers.interface.log("Initialized BYTM interface");
 }
-
-
-export { setGlobalProp };
-
-export { emitInterface, setLogEventsEnabled, allInterfaceEvents, emitOnPlugins, getPluginKey, pluginPermissionsStore, getPermStorePerms, setRegisteredPluginPerms, defToIntentsBitSet, parseBitSetEnumArray };
-export type { InterfaceEvents, InterfaceEventsMap };
 
 //#region register plugins
 
