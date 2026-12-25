@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@3930a713/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@d1fb85d8/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 25 Dec 2026 01:24:37 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 02:47:36 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 3930a713                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ d1fb85d8                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ Y0IMr7I6oGjg                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ tlL4bZp91gKO                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "3930a713";
+	var buildNumber$1 = "d1fb85d8";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798161877460;
+	var buildTimestamp = 1798166856219;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -374,6 +374,35 @@
 		volume: "Volume",
 		xhr: "XHR"
 	};
+	/** Mapping of logger categories to `rgb()` CSS color codes. Related categories share a hue family and all are dark enough for light text. */
+	var loggerCategoryColors = {
+		Uncategorized: "rgb(17, 95, 158)",
+		AutoLike: "rgb(165, 35, 105)",
+		Behavior: "rgb(75, 105, 35)",
+		Broadcast: "rgb(50, 80, 140)",
+		Command: "rgb(45, 80, 90)",
+		ConfigMenu: "rgb(90, 50, 135)",
+		Data: "rgb(123, 86, 48)",
+		Debug: "rgb(105, 105, 0)",
+		Dialog: "rgb(125, 60, 165)",
+		Feature: "rgb(20, 110, 85)",
+		Hotkey: "rgb(0, 85, 105)",
+		Init: "rgb(35, 120, 50)",
+		Input: "rgb(0, 110, 120)",
+		Integration: "rgb(105, 55, 95)",
+		Interface: "rgb(70, 70, 170)",
+		Layout: "rgb(100, 70, 175)",
+		Lyrics: "rgb(140, 45, 150)",
+		Misc: "rgb(80, 80, 85)",
+		Performance: "rgb(138, 119, 13)",
+		Plugin: "rgb(130, 45, 120)",
+		Observer: "rgb(65, 80, 115)",
+		SiteEvent: "rgb(85, 90, 135)",
+		SongLists: "rgb(155, 50, 80)",
+		Translation: "rgb(30, 105, 140)",
+		Volume: "rgb(177, 80, 0)",
+		XHR: "rgb(124, 53, 23)"
+	};
 	/** Whether the given value is a `BytmDialog`, checked without importing the component */
 	function isBytmDialog(val) {
 		return typeof val === "object" && val !== null && val[Symbol.toStringTag] === "BytmDialog";
@@ -404,6 +433,10 @@
 		conPrefix;
 		/** Common prefix for each console line of type DEBUG (using the method {@linkcode Logger.dbg()}). Allows easy filtering of debug info. */
 		conPrefixDbg;
+		/** Common prefix for each console line, including `%c` style insertion marks. Allows easy filtering of log lines. */
+		conPrefixStyled;
+		/** Common prefix for each console line of type DEBUG (using the method {@linkcode Logger.dbg()}), including `%c` style insertion marks. Allows easy filtering of debug info. */
+		conPrefixDbgStyled;
 		/** Callback that gets called when the {@linkcode Logger.error()} method is called. This is used for showing a toast notification for each error. */
 		onError;
 		/**
@@ -413,8 +446,10 @@
 		*/
 		constructor(category, options) {
 			this.category = category;
-			this.conPrefix = `[${scriptInfo$1.name}/${category}]`;
-			this.conPrefixDbg = `[${scriptInfo$1.name}/${category}/#DEBUG#]`;
+			this.conPrefixStyled = `%c[${scriptInfo$1.name}]%c·%c[${category}]%c`;
+			this.conPrefixDbgStyled = `%c[${scriptInfo$1.name}]%c·%c[${category}]%c·%c[#DEBUG#]%c`;
+			this.conPrefix = this.conPrefixStyled.replace(/%c/gm, "");
+			this.conPrefixDbg = this.conPrefixDbgStyled.replace(/%c/gm, "");
 			this.onError = options?.onError ?? null;
 		}
 		/**
@@ -483,10 +518,34 @@
 				}
 			}, "");
 		}
+		/** Returns the `rgb()` CSS color code for the given log category. If no default color is defined, `Uncategorized` is used. */
+		static getCategoryColor(category) {
+			return loggerCategoryColors[category] ?? loggerCategoryColors.Uncategorized;
+		}
 		/** Serializes an element in a way where it can actually be traced back on the page. */
 		static serializeElement(val) {
 			const sibIdx = !val.parentElement ? "(root)" : [...val.parentElement.childNodes].findIndex((el) => el === val);
 			return `[Element <${val.tagName.toLowerCase()}${val.id ? ` id="${val.id}"` : ""}${val.className ? ` class="${val.className}"` : ""} sibling-idx="${sibIdx}"${val.childNodes.length > 0 ? ` children="${val.childNodes.length}"` : ""}>]`;
+		}
+		/**
+		* Returns a tuple of the console prefix for log messages and, if enabled, an array of styles that should be spread into the console log call to make the prefix have a neat colorful background.
+		* @param isDebug Whether to show the extra debug prefix.
+		* @returns Returns a tuple that always has at least one entry (the prefix), and additional CSS style strings.
+		*/
+		getPrefix(isDebug = false) {
+			const baseStyles = [
+				"color: #f2f2f2; background: rgb(154, 31, 103); background: linear-gradient(90deg, rgb(154, 31, 103) 0%, rgb(135, 31, 31) 40%, rgb(165, 57, 36) 100%);",
+				"color: #f2f2f2; background: revert;",
+				`color: #f2f2f2; background: ${Logger.getCategoryColor(this.category)};`
+			];
+			const regularStyles = [...baseStyles, "color: #f2f2f2; background: revert;"];
+			const dbgStyles = [
+				...baseStyles,
+				"color: #f2f2f2; background: revert;",
+				`color: #f2f2f2; background: ${loggerCategoryColors.Debug};`,
+				"color: #f2f2f2; background: revert;"
+			];
+			return [isDebug ? this.conPrefixDbgStyled : this.conPrefixStyled, ...isDebug ? dbgStyles : regularStyles];
 		}
 		/**
 		* Logs all passed values to the console, as long as the log level is sufficient.  
@@ -494,7 +553,10 @@
 		*/
 		log(...args) {
 			Logger.pushLog(this.category, "LOG", Date.now(), ...args);
-			if (Logger.curLogLevel <= Logger.getLogLevel(args)) console.log(this.conPrefix, ...args);
+			if (Logger.curLogLevel <= Logger.getLogLevel(args)) {
+				const [prefix, ...styles] = this.getPrefix();
+				console.log(prefix, ...styles, ...args);
+			}
 		}
 		/**
 		* Logs all passed values to the console as info, as long as the log level is sufficient.  
@@ -502,17 +564,22 @@
 		*/
 		info(...args) {
 			Logger.pushLog(this.category, "INFO", Date.now(), ...args);
-			if (Logger.curLogLevel <= Logger.getLogLevel(args)) console.info(this.conPrefix, ...args);
+			if (Logger.curLogLevel <= Logger.getLogLevel(args)) {
+				const [prefix, ...styles] = this.getPrefix();
+				console.info(prefix, ...styles, ...args);
+			}
 		}
 		/** Logs all passed values to the console as a warning, no matter the log level. */
 		warn(...args) {
 			Logger.pushLog(this.category, "WARN", Date.now(), ...args);
-			console.warn(this.conPrefix, ...args);
+			const [prefix, ...styles] = this.getPrefix();
+			console.warn(prefix, ...styles, ...args);
 		}
 		/** Logs all passed values to the console as an error, no matter the log level. */
 		error(...args) {
 			Logger.pushLog(this.category, "ERROR", Date.now(), ...args);
-			console.error(this.conPrefix, ...args);
+			const [prefix, ...styles] = this.getPrefix();
+			console.error(prefix, ...styles, ...args);
 			try {
 				this.onError?.(...args);
 			} catch (e) {
@@ -523,12 +590,14 @@
 		/** Logs all passed values to the console as an error, no matter the log level. Doesn't show an error toast. */
 		errorNoToast(...args) {
 			Logger.pushLog(this.category, "ERROR", Date.now(), ...args);
-			console.error(this.conPrefix, ...args);
+			const [prefix, ...styles] = this.getPrefix(true);
+			console.error(prefix, ...styles, ...args);
 		}
 		/** Logs all passed values to the console with a debug-specific prefix. */
 		dbg(...args) {
 			Logger.pushLog(this.category, "DBG", Date.now(), ...args);
-			console.log(this.conPrefixDbg, ...args);
+			const [prefix, ...styles] = this.getPrefix(true);
+			console.log(prefix, ...styles, ...args);
 		}
 	};
 	//#endregion
@@ -556,7 +625,7 @@
 	/** Sets the current log level across all Logger instances. 0 = Debug, 1 = Info */
 	function setLogLevel(level) {
 		setGlobalProp("logLevel", level);
-		if (Logger.curLogLevel !== level) loggers.misc.log("Set the log level to", LogLevel[level]);
+		if (Logger.curLogLevel !== level) loggers.misc.log(`Set the log level to '${LogLevel[level]}' (${level})`);
 		Logger.curLogLevel = level;
 	}
 	/** Error class for errors thrown by the lyrics fetching functions - extends {@linkcode DatedError} */
@@ -3229,7 +3298,7 @@
 						runIntervalChecks();
 					}
 				});
-				loggers.siteEvent.info("Successfully initialized SiteEvents observers");
+				loggers.siteEvent.info("Initialized SiteEvents observers");
 				observers = observers.concat([queueObs, autoplayObs]);
 				const playerFullscreenObs = new MutationObserver(([{ target }]) => {
 					const isFullscreen = target.getAttribute("player-ui-state")?.toUpperCase() === "FULLSCREEN";
@@ -6097,7 +6166,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			}, 100));
 		});
 		siteEvents.on("broadcast", handleBroadcastPacket);
-		loggers.broadcast.info(`Initialized broadcast module with TxID "${broadcastTxID}"`);
+		loggers.broadcast.info(`Initialized broadcast module with TxID '${broadcastTxID}'`);
 	}
 	/** Called to parse and handle received broadcast packets. */
 	async function handleBroadcastPacket(type, { from, to, packet }) {
@@ -7017,7 +7086,6 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			compareVersions: compare_versions
 		};
 		for (const [key, value] of Object.entries(props)) setGlobalProp(key, value);
-		loggers.interface.log("Initialized BYTM interface");
 	}
 	/** Pre-init for eager plugins that need to be initialized as soon as physically possible */
 	async function preInitPlugins() {
@@ -7068,7 +7136,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				int: grantedPermsInt,
 				array: parseBitSetEnumArray(grantedPermsInt, PluginIntent)
 			};
-			loggers.plugin.info(`Successfully registered plugin '${plKey}'`, LogLevel.Info);
+			loggers.plugin.info(`Registered plugin '${plKey}'`, LogLevel.Info);
 			setTimeout(() => emitOnPlugins("pluginRegistered", (d) => sameDef(d, def), pluginDefToInfo(def)), 0);
 			return {
 				info: getPluginInfo(token, def),
@@ -11912,7 +11980,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		results.forEach((res, i) => {
 			if (res.status === "rejected") loggers.hotkey.error(`Error while initializing hotkey feature '${inits[i][0]}':`, res.reason);
 		});
-		loggers.hotkey.info("Initialized all hotkey features", LogLevel.Info);
+		loggers.hotkey.info("Initialized all hotkey features");
 		return results;
 	}
 	/** Checks whether the given keyboard event matches the given hotkey object. */
@@ -12227,7 +12295,7 @@ Build #${buildNumber$1} (dev mode)
 			endCfgDur();
 			setLogLevel(features.logLevel);
 			const sesId = getSessionId();
-			loggers.init.info("Session started with ID:", sesId === null ? "(Error: sessionStorage not available)" : sesId, LogLevel.Info);
+			loggers.init.info(`Session started with ID '${sesId === null ? "(Error: sessionStorage not available)" : sesId}'`);
 			const endResCacheDur = measureInitDuration("initResourceCache");
 			await initResourceCache();
 			endResCacheDur();
@@ -12655,7 +12723,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "3930a713",
+				buildNumber: "d1fb85d8",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
