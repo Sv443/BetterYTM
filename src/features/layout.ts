@@ -192,7 +192,7 @@ export async function addConfigMenuOptionYT(container: HTMLElement) {
 
   const cfgOptTextElem = createElement("div", {
     className: "bytm-yt-cfg-menu-option-text style-scope",
-    textContent: scriptInfo.name,
+    textContent: t("config_menu_option", scriptInfo.name),
   });
 
   cfgOptItemElem.appendChild(cfgOptImgElem);
