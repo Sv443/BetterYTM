@@ -32,24 +32,35 @@ export function emitOnPlugins<TEvtKey extends keyof PluginEventMap>(
 
 /**
  * Data stored by the {@linkcode pluginPermissionsStore}.  
- * Maps a plugin key (see {@linkcode getPluginKey()}) to a tuple of granted permissions (index 0), at the point in time where the plugin requested the given intents (index 1).  
- * At init time, should the plugin register itself with an intent bitset that doesn't match the requested intents (tuple index 1), the plugin permission dialog should be shown again, since permissions need to be re-granted or reconfigured.
+ * Maps a plugin key (see {@linkcode getPluginKey()}) to the requested and granted permissions, at the point in time where the plugin requested the given intents.  
+ * At init time, should the plugin register itself with an intent bitset that doesn't match the requested intents, the plugin permission dialog should be shown again, since permissions need to be re-granted or reconfigured.
  */
 type PluginPermissionsStoreData = {
-  [pluginKey: string]: [grantedPermissions: number, requestedIntents: number];
+  [pluginKey: string]: {
+    requested: number;
+    granted: number;
+  };
 };
 
 /**
  * Stores information about plugins that have been registered and have had their intents granted (thus turning them into permissions).  
- * Maps a plugin key (see {@linkcode getPluginKey()}) to a tuple of granted permissions (index 0), at the point in time where the plugin requested the given intents (index 1).  
- * At init time, should the plugin register itself with an intent bitset that doesn't match the requested intents (tuple index 1), the plugin permission dialog should be shown again, since permissions need to be re-granted or reconfigured.
+ * Maps a plugin key (see {@linkcode getPluginKey()}) to the requested and granted permissions, at the point in time where the plugin requested the given intents.  
+ * At init time, should the plugin register itself with an intent bitset that doesn't match the requested intents, the plugin permission dialog should be shown again, since permissions need to be re-granted or reconfigured.
  */
 export const pluginPermissionsStore = new DataStore<PluginPermissionsStoreData>({
   id: "bytm-plugin-permissions",
   engine: new GMStorageEngine(),
   defaultData: {},
-  formatVersion: 0,
+  formatVersion: 1,
   compressionFormat: null,
+  migrations: {
+    1: (oldData: { [pluginKey: string]: [granted: number, requested: number] }) => {
+      return Object.entries(oldData).reduce((a, [key, [granted, requested]]) => ({
+        ...a,
+        [key]: { granted, requested },
+      }), {} as PluginPermissionsStoreData);
+    },
+  },
 });
 registerStore(pluginPermissionsStore);
 
@@ -67,7 +78,8 @@ export async function ensurePluginPermissionsLoaded(): Promise<void> {
 export function getPermStorePerms(def: PluginDefResolvable): [grantedPerms: number, requestedIntents: number] | undefined {
   if(!pluginPermissionsStoreLoaded)
     throw new DatedError(`Couldn't get permissions for plugin '${getPluginKey(def)}' because the permissions store isn't loaded yet.`);
-  return pluginPermissionsStore.getData()?.[getPluginKey(def)];
+  const storeData = pluginPermissionsStore.getData()?.[getPluginKey(def)];
+  return storeData ? [storeData.granted, storeData.requested] : undefined;
 }
 
 /** Updates the given plugin to the given permissions in memory. Doesn't emit the `pluginsUpdated` broadcast event. */

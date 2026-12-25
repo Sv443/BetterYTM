@@ -109,7 +109,7 @@ async function renderFooter(permDlg: BytmDialog, def: PluginDef) {
   footerEl.id = "bytm-plugin-perms-footer";
   footerEl.classList.add("bytm-dialog-footer", "align-right");
 
-  const requestedIntents = defToIntentsBitSet(def);
+  const requested = defToIntentsBitSet(def);
 
   const confirmBtn = createElement("button");
   confirmBtn.classList.add("bytm-btn");
@@ -117,24 +117,24 @@ async function renderFooter(permDlg: BytmDialog, def: PluginDef) {
   confirmBtn.title = t("click_to_confirm_tooltip");
   confirmBtn.autofocus = true;
   onInteraction(confirmBtn, async () => {
-    let grantedPerms = 0;
+    let granted = 0;
 
     for(const [, v] of Object.entries(PluginIntent)) {
       if(typeof v !== "number")
         continue;
 
       const checked = (document.querySelector<HTMLInputElement>(`#bytm-toggle-plugin-intent-${v}`)?.checked ?? false);
-      grantedPerms = grantedPerms | (checked ? v : 0);
+      granted = granted | (checked ? v : 0);
     }
 
     const permStore = pluginPermissionsStore.getData();
-    permStore[pluginKey] = [grantedPerms, requestedIntents];
+    permStore[pluginKey] = { granted, requested };
 
     await pluginPermissionsStore.setData(permStore);
-    setRegisteredPluginPerms(def, grantedPerms);
+    setRegisteredPluginPerms(def, granted);
     emitBroadcast({ type: "pluginsUpdated" });
 
-    loggers.plugin.info(`Updated permissions for plugin '${pluginKey}' - requested:`, requestedIntents, "- granted:", grantedPerms, LogLevel.Info);
+    loggers.plugin.info(`Updated permissions for plugin '${pluginKey}' - requested:`, requested, "- granted:", granted, LogLevel.Info);
 
     permDlg.close();
   });
