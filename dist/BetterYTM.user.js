@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@9b860369/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@83c57118/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 25 Dec 2026 00:14:36 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 01:02:30 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 9b860369                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ 83c57118                      │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ Qtlu869A81li                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ wJ0M2X3uHGl5                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "9b860369";
+	var buildNumber$1 = "83c57118";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798157676304;
+	var buildTimestamp = 1798160550491;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -1251,6 +1251,11 @@
 			default: true,
 			since: "3.0.0"
 		},
+		watchPageFullSizeVideoFit: {
+			type: "select",
+			default: "scale-down",
+			since: "4.0.0"
+		},
 		searchablePlaylistPopupsEnabled: {
 			type: "toggle",
 			default: true,
@@ -2056,7 +2061,8 @@
 				"aboveQueueHeaderStyle",
 				"volumeSliderLabelStyle",
 				"searchablePlaylistPopupsEnabled",
-				"searchableSongListsEnabled"
+				"searchableSongListsEnabled",
+				"watchPageFullSizeVideoFit"
 			]);
 		}
 	};
@@ -7888,6 +7894,14 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			value: "transparent",
 			label: t("style_option.transparent")
 		}],
+		/** `scale-down`, `cover` */
+		videoFit: () => [{
+			value: "scale-down",
+			label: t("video_fit.scale_down")
+		}, {
+			value: "cover",
+			label: t("video_fit.cover")
+		}],
 		/** `gradient`, `opaque`, `transparent` */
 		gradientOpacity: () => [{
 			value: "gradient",
@@ -8281,6 +8295,13 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		},
 		watchPageFullSize: {
 			...featDefaults.watchPageFullSize,
+			category: "layout",
+			group: "watchPageFullSize",
+			supportedSites: ["ytm"]
+		},
+		watchPageFullSizeVideoFit: {
+			...featDefaults.watchPageFullSizeVideoFit,
+			options: options.videoFit,
 			category: "layout",
 			group: "watchPageFullSize",
 			supportedSites: ["ytm"]
@@ -11068,15 +11089,20 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			loggers.layout.error("Couldn't load stylesheet to make watch page full size");
 			return;
 		}
+		setGlobalCssVar("wpfs-video-fit", getFeature("watchPageFullSizeVideoFit"));
 		globservers.mainPanel.once("enabled", () => {
 			const contentEl = document.querySelector("ytmusic-player-page > .content");
 			if (!contentEl) {
 				loggers.layout.error("Couldn't find the content element of the watch page, so the full size feature can't scale the player");
 				return;
 			}
+			let lastHeight = 0;
 			const updateContentHeight = () => {
 				const { height } = contentEl.getBoundingClientRect();
-				if (height > 0) setGlobalCssVar("wpfs-content-height", `${height}px`);
+				if (height <= 0 || height === lastHeight) return;
+				lastHeight = height;
+				setGlobalCssVar("wpfs-content-height", `${height}px`);
+				requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
 			};
 			new ResizeObserver(updateContentHeight).observe(contentEl);
 			updateContentHeight();
@@ -12629,7 +12655,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "9b860369",
+				buildNumber: "83c57118",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
