@@ -171,39 +171,43 @@ export async function addConfigMenuOptionYTM(container: HTMLElement) {
   loggers.layout.log("Added BYTM-Configuration button to menu popover");
 }
 
-/** Called whenever the titlebar (masthead) exists on YT to add a BYTM config menu button */
+/** Called whenever the profile popover exists on YT to add a BYTM config menu button */
 export async function addConfigMenuOptionYT(container: HTMLElement) {
-  const cfgOptWrapperElem = createElement("div");
-  cfgOptWrapperElem.classList.add("bytm-yt-cfg-menu-option", "darkreader-ignore");
-  cfgOptWrapperElem.role = "button";
-  cfgOptWrapperElem.tabIndex = 0;
-  cfgOptWrapperElem.ariaLabel = cfgOptWrapperElem.title = t("open_menu_tooltip", scriptInfo.name);
+  const cfgOptWrapperElem = createElement("div", {
+    className: "bytm-yt-cfg-menu-option darkreader-ignore",
+    role: "button",
+    tabIndex: 0,
+    title: t("open_menu_tooltip", scriptInfo.name),
+  });
 
-  const cfgOptElem = createElement("div");
-  cfgOptElem.classList.add("bytm-yt-cfg-menu-option-inner");
+  const cfgOptItemElem = createElement("div", {
+    className: "bytm-yt-cfg-menu-option-item",
+  });
 
-  const cfgOptImgElem = createElement("img");
-  cfgOptImgElem.classList.add("bytm-yt-cfg-menu-option-icon");
-  cfgOptImgElem.src = await getResourceUrl(mode === "development" ? "img-logo_dev" : "img-logo");
-  cfgOptImgElem.ariaHidden = "true";
+  const cfgOptImgElem = createElement("img", {
+    className: "bytm-yt-cfg-menu-option-icon",
+    src: await getResourceUrl(mode === "development" ? "img-logo_dev" : "img-logo"),
+    ariaHidden: "true",
+  });
 
-  const cfgOptItemElem = createElement("div");
-  cfgOptItemElem.classList.add("bytm-yt-cfg-menu-option-item");
-  cfgOptItemElem.textContent = scriptInfo.name;
+  const cfgOptTextElem = createElement("div", {
+    className: "bytm-yt-cfg-menu-option-text style-scope",
+    textContent: scriptInfo.name,
+  });
 
-  cfgOptElem.appendChild(cfgOptImgElem);
-  cfgOptElem.appendChild(cfgOptItemElem);
+  cfgOptItemElem.appendChild(cfgOptImgElem);
+  cfgOptItemElem.appendChild(cfgOptTextElem);
 
-  cfgOptWrapperElem.appendChild(cfgOptElem);
+  cfgOptWrapperElem.appendChild(cfgOptItemElem);
 
-  onInteraction(cfgOptWrapperElem, () => openCfgMenu());
+  container.appendChild(cfgOptWrapperElem);
 
-  const firstChild = container?.firstElementChild;
+  onInteraction(cfgOptItemElem, () => {
+    document.querySelector<HTMLElement>(getSelector("layout", "navbarSettingsButton"))?.click(); // close popup
+    openCfgMenu();
+  });
 
-  if(firstChild)
-    container.insertBefore(cfgOptWrapperElem, firstChild);
-  else
-    return loggers.layout.error("Couldn't add config menu option to YT titlebar - couldn't find container element");
+  loggers.layout.log("Added BYTM-Configuration button to menu popover");
 }
 
 //#region anchor improvements

@@ -75,6 +75,7 @@
         "ytm": "svg > g > path"
       },
       "navbarSettingsButton": {
+        "yt": "ytd-topbar-menu-button-renderer > button",
         "ytm": "ytmusic-nav-bar ytmusic-settings-button button"
       },
       "sidebarItems_sub_sidebar": {
@@ -134,7 +135,19 @@
         "yt": "yt-unified-share-panel-renderer",
         "ytm": "tp-yt-paper-dialog ytmusic-unified-share-panel-renderer"
       },
-      "sharePanelInput_sub_sharePanel": "input#share-url"
+      "sharePanelInput_sub_sharePanel": "input#share-url",
+      "ytmConfigMenuOptionContainer": {
+        "ytm": "tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container"
+      },
+      "ytConfigMenuOptionContainerChild": {
+        "yt": "ytd-active-account-header-renderer #channel-container #account-name"
+      },
+      "ytConfigMenuOptionContainerParent": {
+        "yt": "ytd-multi-page-menu-renderer"
+      },
+      "ytConfigMenuOptionContainerSubsection": {
+        "yt": "#container #sections yt-multi-page-menu-section-renderer:nth-of-type(4) #items"
+      }
     },
     "watchPage": {
       "channelName": {

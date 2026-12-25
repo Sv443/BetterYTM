@@ -9,6 +9,7 @@ import { reloadAllTabs, broadcastTxID, emitBroadcast, initBroadcast, type Broadc
 import { getResourceUrl } from "@util/resourceUrl.ts";
 import { getLocale, t, tl, type TrKey } from "@util/translations.ts";
 import { initVersionSessionCounter } from "@util/versionSessions.ts";
+import { getSelector } from "@util/staticData.ts";
 import { clearConfig, getFeature, getFeatures } from "@/config.ts";
 import { initConfig } from "@/configInit.ts";
 import { assetSource, buildNumber, compressionFormat, defaultLogLevel, initTime, mode, rawConsts, scriptInfo } from "@/constants.ts";
@@ -374,13 +375,22 @@ async function onDomLoad() {
     //#region (ytm+yt) cfg menu
     try {
       if(domain === "ytm") {
-        addSelectorListener("popupContainer", "tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container", {
+        addSelectorListener("popupContainer", getSelector("layout", "ytmConfigMenuOptionContainer"), {
           listener: addConfigMenuOptionYTM,
         });
       }
       else if(domain === "yt") {
-        addSelectorListener<0, "yt">("ytGuide", "#sections ytd-guide-section-renderer:nth-child(6) #items ytd-guide-entry-renderer:nth-child(1)", {
-          listener: (el) => el.parentElement && addConfigMenuOptionYT(el.parentElement),
+        addSelectorListener<0, "yt">("ytPopupContainer", getSelector("layout", "ytConfigMenuOptionContainerChild"), {
+          continuous: true,
+          listener: (el) => {
+            const containerEl = el.closest(getSelector("layout", "ytConfigMenuOptionContainerParent"));
+
+            if(containerEl?.querySelector(".bytm-yt-cfg-menu-option"))
+              return;
+
+            const subsecEl = containerEl?.querySelector<HTMLElement>(getSelector("layout", "ytConfigMenuOptionContainerSubsection"));
+            subsecEl && addConfigMenuOptionYT(subsecEl);
+          },
         });
       }
     }

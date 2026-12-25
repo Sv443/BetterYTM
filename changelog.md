@@ -21,12 +21,13 @@
   - Some static data like CSS selectors are now fetched remotely, allowing the script to react to layout changes way faster and without having to go through the full release cycle.
   - Improved the welcome menu:
     - It now allows all privacy-sensitive features to be toggled off before the script runs for the first time.
-    - It can now be opened again using an option in the config menu.
+    - It can now be reopened using an option in the config menu.
   - Made the version check feature more resilient to stop erroneous update notifications for weird versions like `5` from showing up (by [@canarado](https://github.com/canarado)).
   - Improved the auto-like feature:
     - It now works with collab videos, although it will only work with the primary channel (the first channel listed in the menu opened by clicking the channel names).
     - Improved the styling of the auto-like channels dialog.
     - The `autoLikeTimeout` feature is now a number input field and allows any value above or equal to `1`, in increments of `0.1`.
+  - The "BetterYTM Configuration" option on YT has moved to the profile popover at the top right of the page.
   - Made translations more consistent.
   - The userscript menu commands are now fully translated, with the exception of written console logs.
   - Document mutation observer performance improvements:
