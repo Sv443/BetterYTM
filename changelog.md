@@ -27,6 +27,9 @@
     - It now works with collab videos, although it will only work with the primary channel (the first channel listed in the menu opened by clicking the channel names).
     - Improved the styling of the auto-like channels dialog.
     - The `autoLikeTimeout` feature is now a number input field and allows any value above or equal to `1`, in increments of `0.1`.
+  - Reworked the styling of the full-size watch page feature:
+    - Video player element now uses even more space, scales responsively in a better way, and doesn't bleed over into other elements.
+    - Added feature config option to change how scaling should be handled.
   - The "BetterYTM Configuration" option on YT has moved to the profile popover at the top right of the page.
   - Made translations more consistent.
   - The userscript menu commands are now fully translated, with the exception of written console logs.
@@ -40,7 +43,6 @@
     - `volumeSliderSize`: 500 -> Infinity
     - `rememberSongTimeDuration`: 604,800 -> Infinity
 - **Fixes:**
-  - Massively improved the styling of the full size /watch page feature to make the video player scale properly.
   - Fixed multiple CSS selectors that were broken by upstream page updates over time.
   - Added an "enhanced compatibility" build of the script that is meant to fix import issues on Chromium-based browsers, by including all dependencies directly in the script (at the cost of installation size).
   - Made error toasts show up again after being broken when toast queueing was overhauled.

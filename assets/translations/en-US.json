@@ -194,6 +194,9 @@
   "style_option.opaque": "Opaque",
   "style_option.transparent": "Transparent",
 
+  "video_fit.scale_down": "Scale down",
+  "video_fit.cover": "Crop",
+
   "alert_mode.never": "Never",
   "alert_mode.all": "Show all alerts",
   "alert_mode.important_only": "Important alerts only",
@@ -454,6 +457,7 @@
   "feature_desc.swapLikeDislikeButtons": "Swap the position of the like and dislike buttons",
   "feature_desc.numbersFormat": "How should numbers be formatted?",
   "feature_desc.watchPageFullSize": "Make the main content on the /watch page use all available space",
+  "feature_desc.watchPageFullSizeVideoFit": "How should videos that don't match the expected aspect ratio be fitted into the full-size player?",
   "feature_desc.searchablePlaylistPopupsEnabled": "Add a search bar to playlist popups",
   "feature_desc.searchableSongListsEnabled": "Add a search bar to generic song and video lists",
 

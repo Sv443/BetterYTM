@@ -1363,6 +1363,8 @@ export async function initWatchPageFullSize() {
     return;
   }
 
+  setGlobalCssVar("wpfs-video-fit", getFeature("watchPageFullSizeVideoFit"));
+
   globservers.mainPanel.once("enabled", () => {
     const contentEl = document.querySelector<HTMLElement>("ytmusic-player-page > .content");
     if(!contentEl) {
@@ -1370,11 +1372,16 @@ export async function initWatchPageFullSize() {
       return;
     }
 
-    // the content element's height is the full page content minus title and player bar
+    // content element height is the full page content minus title and player bar:
+    let lastHeight = 0;
     const updateContentHeight = () => {
       const { height } = contentEl.getBoundingClientRect();
-      if(height > 0)
-        setGlobalCssVar("wpfs-content-height", `${height}px`);
+      if(height <= 0 || height === lastHeight)
+        return;
+      lastHeight = height;
+      setGlobalCssVar("wpfs-content-height", `${height}px`);
+      // make the YT player re-measure its container:
+      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     };
 
     new ResizeObserver(updateContentHeight).observe(contentEl);

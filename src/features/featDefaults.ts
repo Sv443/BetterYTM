@@ -212,6 +212,11 @@ export const featDefaults = {
     default: true,
     since: "3.0.0",
   },
+  watchPageFullSizeVideoFit: {
+    type: "select",
+    default: "scale-down",
+    since: "4.0.0",
+  },
   searchablePlaylistPopupsEnabled: {
     type: "toggle",
     default: true,

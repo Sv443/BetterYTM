@@ -1150,6 +1150,8 @@ export interface FeatureConfig {
   numbersFormat: NumberLengthFormat;
   /** Whether to remove all padding around the main content on the /watch page on YTM */
   watchPageFullSize: boolean;
+  /** How to fit videos with a different aspect ratio than the player into the full-size player on the /watch page (only applies if `watchPageFullSize` is enabled) */
+  watchPageFullSizeVideoFit: "scale-down" | "cover";
   /** Whether to add search bars to "add to playlist" popups on YTM and YT */
   searchablePlaylistPopupsEnabled: boolean;
   /** Whether to add search bars to generic song lists on YTM and YT */

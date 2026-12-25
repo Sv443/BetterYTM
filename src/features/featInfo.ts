@@ -108,6 +108,11 @@ const options = {
     { value: "opaque", label: t("style_option.opaque") },
     { value: "transparent", label: t("style_option.transparent") },
   ]),
+  /** `scale-down`, `cover` */
+  videoFit: () => [
+    { value: "scale-down", label: t("video_fit.scale_down") },
+    { value: "cover", label: t("video_fit.cover") },
+  ] satisfies SelectOption<FeatureConfig["watchPageFullSizeVideoFit"]>[],
   /** `gradient`, `opaque`, `transparent` */
   gradientOpacity: () => ([
     { value: "gradient", label: t("style_option.gradient") },
@@ -479,6 +484,13 @@ export const featInfo = {
   },
   watchPageFullSize: {
     ...featDefaults.watchPageFullSize,
+    category: "layout",
+    group: "watchPageFullSize",
+    supportedSites: ["ytm"],
+  },
+  watchPageFullSizeVideoFit: {
+    ...featDefaults.watchPageFullSizeVideoFit,
+    options: options.videoFit,
     category: "layout",
     group: "watchPageFullSize",
     supportedSites: ["ytm"],

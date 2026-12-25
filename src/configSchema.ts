@@ -306,6 +306,7 @@ export const cfgMigrations: DataMigrationsDict = {
       "volumeSliderLabelStyle",
       "searchablePlaylistPopupsEnabled",
       "searchableSongListsEnabled",
+      "watchPageFullSizeVideoFit",
     ]);
   },
 } as const satisfies DataMigrationsDict;

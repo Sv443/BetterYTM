@@ -1,4 +1,4 @@
-import { autoPlural, clamp, type SelectorListenerOptions, SelectorObserver, type SelectorObserverOptions } from "@sv443-network/userutils";
+import { autoPlural, clamp, type SelectorListenerOptions, SelectorObserver, type SelectorObserverConstructorOptions } from "@sv443-network/userutils";
 import { getFeature } from "@/config.ts";
 import { emitInterface } from "@/core/interfaceEvents.ts";
 import { getDomain } from "@util/domain.ts";
@@ -111,7 +111,7 @@ export function initObservers(cfg: FeatureConfig) {
     enableOnAddListener: false,  // ^
     defaultDebounce: cfg.defaultObserverDebounce,
     defaultDebounceType: "immediate",
-  } satisfies Required<Pick<SelectorObserverOptions, "disableOnNoListeners" | "enableOnAddListener" | "defaultDebounce" | "defaultDebounceType">>;
+  } satisfies Required<Pick<SelectorObserverConstructorOptions, "disableOnNoListeners" | "enableOnAddListener" | "defaultDebounce" | "defaultDebounceType">>;
 
   /**
    * Hooks into the {@linkcode globservers} events `"checked"` and `"found"` to update the performance report using {@linkcode recordObserverEvent()}, and log a line to the console if the feature `verboseObservers` is on.

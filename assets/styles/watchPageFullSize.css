@@ -59,7 +59,7 @@ ytmusic-player-page > .content #side-panel {
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] {
     /* audio mode: square player that fills the panel as much as possible */
     --bytm-wpfs-player-aspect-ratio: 1 / 1;
-    /* The size is computed explicitly (instead of relying on aspect-ratio) so the children can reuse it. cqw / cqh are relative to #main-panel */
+    /* size is computed explicitly instead of relying on aspect-ratio, so the children can reuse it. cqw / cqh are relative to #main-panel */
     --bytm-ytm-watch-page-player-width: min(100cqw, 100cqh * (var(--bytm-wpfs-player-aspect-ratio)));
     --bytm-ytm-watch-page-player-height: calc(var(--bytm-ytm-watch-page-player-width) / (var(--bytm-wpfs-player-aspect-ratio)));
     box-sizing: border-box;
@@ -77,11 +77,6 @@ ytmusic-player-page > .content #side-panel {
     --bytm-wpfs-player-aspect-ratio: var(--bytm-wpfs-video-aspect-ratio);
   }
 
-  /*
-    YTM sizes these with a percentage padding-top relative to the player's width, which leads to overflowing content,
-    so they are forced to the exact size of the player instead. The BYTM thumbnail overlay is absolutely positioned
-    inside the player and follows its size automatically, but it is set explicitly here as well to be safe.
-  */
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-image,
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video,
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #error-wrapper,
@@ -95,5 +90,25 @@ ytmusic-player-page > .content #side-panel {
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #bytm-thumbnail-overlay {
     top: 0;
     left: 0;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video {
+    overflow: hidden;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video #movie_player,
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video .html5-video-container {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video video {
+    position: absolute;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: var(--bytm-global-wpfs-video-fit, scale-down);
   }
 }

@@ -194,6 +194,9 @@
   "style_option.opaque": "Undurchsichtig",
   "style_option.transparent": "Durchsichtig",
 
+  "video_fit.scale_down": "Herunterskalieren",
+  "video_fit.cover": "Zurechtstutzen",
+
   "alert_mode.never": "Nie",
   "alert_mode.all": "Alle Benachrichtigungen anzeigen",
   "alert_mode.important_only": "Nur wichtige Benachrichtigungen",
@@ -454,6 +457,7 @@
   "feature_desc.swapLikeDislikeButtons": "Tausche die Position der Like- und Dislike-Buttons",
   "feature_desc.numbersFormat": "Wie sollen Zahlen formatiert werden?",
   "feature_desc.watchPageFullSize": "Vergrößere den Hauptinhalt auf der /watch-Seite, um den gesamt verfügbaren Platz zu nutzen",
+  "feature_desc.watchPageFullSizeVideoFit": "Wie sollen Videos, die nicht zum erwarteten Seitenverhältnis passen, im vergrößerten Player angepasst werden?",
   "feature_desc.searchablePlaylistPopupsEnabled": "Füge eine Suchleiste zu Playlist-Popups hinzu",
   "feature_desc.searchableSongListsEnabled": "Füge eine Suchleiste zu generischen Song- und Video-Listen hinzu",
 
