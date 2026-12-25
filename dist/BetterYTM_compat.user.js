@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@d1fb85d8/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@acb6912ff/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 25 Dec 2026 02:47:36 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 03:35:44 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ d1fb85d8                      │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ acb6912ff                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ 37BtF7QnG1fP                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ GjQ5XebK48yN                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3134,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "d1fb85d8";
+	var buildNumber$1 = "acb6912ff";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798166856857;
+	var buildTimestamp = 1798169744e3;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -3293,8 +3293,8 @@ Has: ${checksum}`);
 		*/
 		constructor(category, options) {
 			this.category = category;
-			this.conPrefixStyled = `%c[${scriptInfo$1.name}]%c·%c[${category}]%c`;
-			this.conPrefixDbgStyled = `%c[${scriptInfo$1.name}]%c·%c[${category}]%c·%c[#DEBUG#]%c`;
+			this.conPrefixStyled = `%c[${scriptInfo$1.name}]%c %c[${category}]%c`;
+			this.conPrefixDbgStyled = `%c[${scriptInfo$1.name}]%c %c[${category}]%c %c[#DEBUG#]%c`;
 			this.conPrefix = this.conPrefixStyled.replace(/%c/gm, "");
 			this.conPrefixDbg = this.conPrefixDbgStyled.replace(/%c/gm, "");
 			this.onError = options?.onError ?? null;
@@ -3380,17 +3380,18 @@ Has: ${checksum}`);
 		* @returns Returns a tuple that always has at least one entry (the prefix), and additional CSS style strings.
 		*/
 		getPrefix(isDebug = false) {
+			const commonStyle = "color: #f2f2f2; padding: 0px 1px; border-radius: 2px;";
 			const baseStyles = [
-				"color: #f2f2f2; background: rgb(154, 31, 103); background: linear-gradient(90deg, rgb(154, 31, 103) 0%, rgb(135, 31, 31) 40%, rgb(165, 57, 36) 100%);",
-				"color: #f2f2f2; background: revert;",
-				`color: #f2f2f2; background: ${Logger.getCategoryColor(this.category)};`
+				`${commonStyle}border: 1px solid rgb(64, 145, 225); background: rgb(38, 160, 172); background: linear-gradient(90deg, rgb(38, 160, 172) 0%, rgb(33, 48, 158) 40%, rgb(72, 66, 178) 100%);`,
+				`${commonStyle}background: revert; font-size: 0.5em;`,
+				`${commonStyle}border: 1px solid ${lightenColor(Logger.getCategoryColor(this.category), 65)}; background: ${Logger.getCategoryColor(this.category)};`
 			];
-			const regularStyles = [...baseStyles, "color: #f2f2f2; background: revert;"];
+			const regularStyles = [...baseStyles, `${commonStyle}background: revert; font-size: 0.5em;`];
 			const dbgStyles = [
 				...baseStyles,
-				"color: #f2f2f2; background: revert;",
-				`color: #f2f2f2; background: ${loggerCategoryColors.Debug};`,
-				"color: #f2f2f2; background: revert;"
+				`${commonStyle}background: revert; font-size: 0.5em;`,
+				`${commonStyle}background: ${loggerCategoryColors.Debug};`,
+				`${commonStyle}background: revert;`
 			];
 			return [isDebug ? this.conPrefixDbgStyled : this.conPrefixStyled, ...isDebug ? dbgStyles : regularStyles];
 		}
@@ -3655,15 +3656,24 @@ Has: ${checksum}`);
 	}
 	/**
 	* Stores information about plugins that have been registered and have had their intents granted (thus turning them into permissions).  
-	* Maps a plugin key (see {@linkcode getPluginKey()}) to a tuple of granted permissions (index 0), at the point in time where the plugin requested the given intents (index 1).  
-	* At init time, should the plugin register itself with an intent bitset that doesn't match the requested intents (tuple index 1), the plugin permission dialog should be shown again, since permissions need to be re-granted or reconfigured.
+	* Maps a plugin key (see {@linkcode getPluginKey()}) to the requested and granted permissions, at the point in time where the plugin requested the given intents.  
+	* At init time, should the plugin register itself with an intent bitset that doesn't match the requested intents, the plugin permission dialog should be shown again, since permissions need to be re-granted or reconfigured.
 	*/
 	var pluginPermissionsStore = new DataStore({
 		id: "bytm-plugin-permissions",
 		engine: new GMStorageEngine(),
 		defaultData: {},
-		formatVersion: 0,
-		compressionFormat: null
+		formatVersion: 1,
+		compressionFormat: null,
+		migrations: { 1: (oldData) => {
+			return Object.entries(oldData).reduce((a, [key, [granted, requested]]) => ({
+				...a,
+				[key]: {
+					granted,
+					requested
+				}
+			}), {});
+		} }
 	});
 	registerStore(pluginPermissionsStore);
 	var pluginPermissionsStoreLoaded = false;
@@ -3677,7 +3687,8 @@ Has: ${checksum}`);
 	/** Returns the permission integers from the {@linkcode pluginPermissionsStore} for the given plugin. */
 	function getPermStorePerms(def) {
 		if (!pluginPermissionsStoreLoaded) throw new DatedError(`Couldn't get permissions for plugin '${getPluginKey(def)}' because the permissions store isn't loaded yet.`);
-		return pluginPermissionsStore.getData()?.[getPluginKey(def)];
+		const storeData = pluginPermissionsStore.getData()?.[getPluginKey(def)];
+		return storeData ? [storeData.granted, storeData.requested] : void 0;
 	}
 	/** Updates the given plugin to the given permissions in memory. Doesn't emit the `pluginsUpdated` broadcast event. */
 	function setRegisteredPluginPerms(plugin, perms) {
@@ -12923,25 +12934,28 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		const footerEl = createElement("div");
 		footerEl.id = "bytm-plugin-perms-footer";
 		footerEl.classList.add("bytm-dialog-footer", "align-right");
-		const requestedIntents = defToIntentsBitSet(def);
+		const requested = defToIntentsBitSet(def);
 		const confirmBtn = createElement("button");
 		confirmBtn.classList.add("bytm-btn");
 		confirmBtn.textContent = t("prompt_confirm");
 		confirmBtn.title = t("click_to_confirm_tooltip");
 		confirmBtn.autofocus = true;
 		onInteraction(confirmBtn, async () => {
-			let grantedPerms = 0;
+			let granted = 0;
 			for (const [, v] of Object.entries(PluginIntent)) {
 				if (typeof v !== "number") continue;
 				const checked = document.querySelector(`#bytm-toggle-plugin-intent-${v}`)?.checked ?? false;
-				grantedPerms = grantedPerms | (checked ? v : 0);
+				granted = granted | (checked ? v : 0);
 			}
 			const permStore = pluginPermissionsStore.getData();
-			permStore[pluginKey] = [grantedPerms, requestedIntents];
+			permStore[pluginKey] = {
+				granted,
+				requested
+			};
 			await pluginPermissionsStore.setData(permStore);
-			setRegisteredPluginPerms(def, grantedPerms);
+			setRegisteredPluginPerms(def, granted);
 			emitBroadcast({ type: "pluginsUpdated" });
-			loggers.plugin.info(`Updated permissions for plugin '${pluginKey}' - requested:`, requestedIntents, "- granted:", grantedPerms, LogLevel.Info);
+			loggers.plugin.info(`Updated permissions for plugin '${pluginKey}' - requested:`, requested, "- granted:", granted, LogLevel.Info);
 			permDlg.close();
 		});
 		footerEl.appendChild(confirmBtn);
@@ -18859,7 +18873,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "d1fb85d8",
+				buildNumber: "acb6912ff",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
