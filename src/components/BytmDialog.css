@@ -257,7 +257,6 @@
   align-items: center;
   font-size: 1.4em;
   padding: 8px 20px;
-  transition: background-color 0.15s ease-out;
 }
 
 .bytm-dialog .bytm-ftitem:hover {

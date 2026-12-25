@@ -47,6 +47,7 @@
   - Added an "enhanced compatibility" build of the script that is meant to fix import issues on Chromium-based browsers, by including all dependencies directly in the script (at the cost of installation size).
   - Made error toasts show up again after being broken when toast queueing was overhauled.
   - Song list buttons show up more consistently now, like when a playlist has more than 100 entries or when they are moved via drag & drop.
+  - Fixed selected text in the config menu blinking when a feature row is being hovered by removing background color transitions. This also makes the row highlighting feel snappier.
   - When multiple dialog windows are opened at a time, the focus locks will now be set correctly.
   - The `yesImStillThere` feature now only dispatches its events when no native modal dialog (like the "add to playlist" dialog) is open.
   - When [Return YouTube Dislike](https://returnyoutubedislike.com/) is installed, the YT Shorts dislike button will now be used for the dislike hotkey feature and internal `getLikeDislikeBtns()` function.

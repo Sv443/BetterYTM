@@ -128,7 +128,6 @@
   overflow-x: hidden;
   text-overflow: ellipsis;
   border-radius: 5rem 0 0 5rem;
-  transition: background-color 0.1s cubic-bezier(0, 0, 0, 0.6);
 }
 
 .bytm-menu-sidenav-header:hover {
@@ -473,14 +472,13 @@
   width: 32px;
   height: 32px;
   z-index: 3007;
-  background-color: rgba(15, 15, 15, 0.75);
+  background-color: rgba(15, 15, 15, 0.7);
   border-radius: 50%;
   cursor: pointer;
-  transition: background-color 0.15s ease-out;
 }
 
 #bytm-menu-scroll-indicator:active {
-  background-color: rgba(15, 15, 15, 0.95);
+  background-color: rgba(5, 5, 5, 0.9);
 }
 
 .bytm-hidden {
@@ -514,7 +512,6 @@
   align-items: center;
   font-size: 1.45rem;
   padding: 8px 16px;
-  transition: background-color 0.15s ease-out;
 }
 
 .bytm-ftitem:hover {
