@@ -92,8 +92,8 @@ import packageJson from "@root/package.json" with { type: "json" };
 Build #${buildNumber}${mode === "development" ? " (dev mode)" : ""}
 
 %c${poweredBy}`,
-    `${styleCommon} ${styleGradient} font-weight: bold; padding-left: 6px; padding-right: 6px;`,
-    `${styleCommon} background-color: ${gradientContBg}; padding-left: 8px; padding-right: 8px;`,
+    `${styleCommon} ${styleGradient} border-radius: 3px 0px 0px 3px; font-weight: bold; padding-left: 6px; padding-right: 6px;`,
+    `${styleCommon} border-radius: 0px 3px 3px 0px; background-color: ${gradientContBg}; padding-left: 8px; padding-right: 8px;`,
     "color: #fff; font-size: 1.2rem;",
     "padding: initial; font-size: 0.9rem;",
     "padding: initial; font-size: 1rem;",

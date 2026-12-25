@@ -295,7 +295,7 @@ export class Logger {
     const baseStyles = [
       mode === "production"
         ? `${commonStyle}border: 1px solid ${lightenColor("rgb(135, 31, 31)", borderLightenPercent)}; background: rgb(154, 31, 103); background: linear-gradient(90deg, rgb(154, 31, 103) 0%, rgb(135, 31, 31) 40%, rgb(165, 57, 36) 100%);`
-        : `${commonStyle}border: 1px solid rgb(64, 145, 225); background: rgb(38, 160, 172); background: linear-gradient(90deg, rgb(38, 160, 172) 0%, rgb(33, 48, 158) 40%, rgb(72, 66, 178) 100%);`,
+        : `${commonStyle}border: 1px solid rgb(64, 145, 225); background: rgb(28, 143, 154); background: linear-gradient(90deg, rgb(28, 143, 154) 0%, rgb(33, 48, 158) 40%, rgb(72, 66, 178) 100%);`,
       `${commonStyle}background: revert; font-size: 0.5em;`,
       `${commonStyle}border: 1px solid ${lightenColor(Logger.getCategoryColor(this.category), borderLightenPercent)}; background: ${Logger.getCategoryColor(this.category)};`,
     ];
