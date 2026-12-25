@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@acb6912ff/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@f1e7d6da0/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Fri, 25 Dec 2026 03:35:43 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Fri, 25 Dec 2026 04:20:08 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ acb6912ff                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ f1e7d6da0                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ N655V1mHTokY                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ XrX8gmiKJ8P0                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "acb6912ff";
+	var buildNumber$1 = "f1e7d6da0";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798169743341;
+	var buildTimestamp = 1798172408798;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -379,27 +379,27 @@
 		Uncategorized: "rgb(17, 95, 158)",
 		AutoLike: "rgb(165, 35, 105)",
 		Behavior: "rgb(75, 105, 35)",
-		Broadcast: "rgb(50, 80, 140)",
-		Command: "rgb(45, 80, 90)",
-		ConfigMenu: "rgb(90, 50, 135)",
+		Broadcast: "rgb(34, 108, 142)",
+		Command: "rgb(4, 72, 20)",
+		ConfigMenu: "rgb(98, 67, 33)",
 		Data: "rgb(123, 86, 48)",
 		Debug: "rgb(105, 105, 0)",
-		Dialog: "rgb(125, 60, 165)",
+		Dialog: "rgb(110, 47, 150)",
 		Feature: "rgb(20, 110, 85)",
-		Hotkey: "rgb(0, 85, 105)",
+		Hotkey: "rgb(0, 64, 78)",
 		Init: "rgb(35, 120, 50)",
 		Input: "rgb(0, 110, 120)",
 		Integration: "rgb(105, 55, 95)",
-		Interface: "rgb(70, 70, 170)",
-		Layout: "rgb(100, 70, 175)",
-		Lyrics: "rgb(140, 45, 150)",
+		Interface: "rgb(78, 78, 163)",
+		Layout: "rgb(104, 71, 187)",
+		Lyrics: "rgb(117, 34, 112)",
 		Misc: "rgb(80, 80, 85)",
 		Performance: "rgb(138, 119, 13)",
-		Plugin: "rgb(130, 45, 120)",
-		Observer: "rgb(65, 80, 115)",
-		SiteEvent: "rgb(85, 90, 135)",
+		Plugin: "rgb(156, 44, 128)",
+		Observer: "rgb(66, 83, 121)",
+		SiteEvent: "rgb(60, 62, 84)",
 		SongLists: "rgb(155, 50, 80)",
-		Translation: "rgb(30, 105, 140)",
+		Translation: "rgb(47, 78, 142)",
 		Volume: "rgb(177, 80, 0)",
 		XHR: "rgb(124, 53, 23)"
 	};
@@ -535,7 +535,7 @@
 		getPrefix(isDebug = false) {
 			const commonStyle = "color: #f2f2f2; padding: 0px 1px; border-radius: 2px;";
 			const baseStyles = [
-				`${commonStyle}border: 1px solid rgb(64, 145, 225); background: rgb(38, 160, 172); background: linear-gradient(90deg, rgb(38, 160, 172) 0%, rgb(33, 48, 158) 40%, rgb(72, 66, 178) 100%);`,
+				`${commonStyle}border: 1px solid rgb(64, 145, 225); background: rgb(28, 143, 154); background: linear-gradient(90deg, rgb(28, 143, 154) 0%, rgb(33, 48, 158) 40%, rgb(72, 66, 178) 100%);`,
 				`${commonStyle}background: revert; font-size: 0.5em;`,
 				`${commonStyle}border: 1px solid ${(0, _sv443_network_userutils.lightenColor)(Logger.getCategoryColor(this.category), 65)}; background: ${Logger.getCategoryColor(this.category)};`
 			];
@@ -12275,7 +12275,7 @@ Build #${buildNumber$1} (dev mode)
 ─ This markdown parser library: https://github.com/markedjs/marked
 ─ This tiny event listener library: https://github.com/ai/nanoevents
 ─ TypeScript and the tslib runtime: https://github.com/microsoft/TypeScript
-─ The Cousine font: https://fonts.google.com/specimen/Cousine`, `${styleCommon} ${styleGradient} font-weight: bold; padding-left: 6px; padding-right: 6px;`, `${styleCommon} background-color: ${gradientContBg}; padding-left: 8px; padding-right: 8px;`, "color: #fff; font-size: 1.2rem;", "padding: initial; font-size: 0.9rem;", "padding: initial; font-size: 1rem;");
+─ The Cousine font: https://fonts.google.com/specimen/Cousine`, `${styleCommon} ${styleGradient} border-radius: 3px 0px 0px 3px; font-weight: bold; padding-left: 6px; padding-right: 6px;`, `${styleCommon} border-radius: 0px 3px 3px 0px; background-color: ${gradientContBg}; padding-left: 8px; padding-right: 8px;`, "color: #fff; font-size: 1.2rem;", "padding: initial; font-size: 0.9rem;", "padding: initial; font-size: 1rem;");
 	}
 	/** Stuff that needs to be called ASAP */
 	function preInit() {
@@ -12737,7 +12737,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "acb6912ff",
+				buildNumber: "f1e7d6da0",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
