@@ -185,6 +185,10 @@
                     "yt": {
                       "type": "string",
                       "description": "Selector for YT."
+                    },
+                    "_comment": {
+                      "type": "string",
+                      "description": "Optional comment to describe this selector."
                     }
                   },
                   "additionalProperties": false

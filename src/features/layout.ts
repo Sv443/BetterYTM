@@ -1411,11 +1411,11 @@ export async function initSearchableLists() {
       addSelectorListener<0, "ytm">("popupContainer", getSelector("generic", "playlistPopup_sub_popupContainer"), {
         all: true,
         continuous: true,
-        listener(popupConts) {
-          for(const pc of popupConts) {
-            const listItemCont = pc.querySelector<HTMLElement>(getSelector("layout", "popupListItemContainer_sub_popupContainer"));
+        listener(popupContainers) {
+          for(const popupCont of popupContainers) {
+            const listItemCont = popupCont.querySelector<HTMLElement>(getSelector("layout", "popupListItemContainer_sub_popupContainer"));
             if(listItemCont && listItemCont.childElementCount > 0)
-              addPopupSearchBar(pc);
+              addPopupSearchBar(popupCont, listItemCont);
           }
         },
       });
@@ -1425,7 +1425,7 @@ export async function initSearchableLists() {
       addSelectorListener<0, "ytm">("browseResponse", getSelector("songLists", "all"), {
         all: true,
         continuous: true,
-        listener: (songListConts) => [...songListConts].map(addListSearchBar),
+        listener: (songListConts) => [...songListConts].map((cont) => addListSearchBar(cont)),
       });
     }
   }
@@ -1435,11 +1435,11 @@ export async function initSearchableLists() {
       addSelectorListener<0, "yt">("ytPopupContainer", getSelector("generic", "playlistPopup_sub_popupContainer"), {
         all: true,
         continuous: true,
-        listener(popupConts) {
-          for(const pc of popupConts) {
-            const listItemCont = pc.querySelector<HTMLElement>(getSelector("layout", "popupListItemContainer_sub_popupContainer"));
+        listener(popupContainers) {
+          for(const popupCont of popupContainers) {
+            const listItemCont = popupCont.querySelector<HTMLElement>(getSelector("layout", "popupListItemContainer_sub_popupContainer"));
             if(listItemCont && listItemCont.childElementCount > 0)
-              addPopupSearchBar(pc);
+              addPopupSearchBar(popupCont, listItemCont);
           }
         },
       });
@@ -1448,7 +1448,7 @@ export async function initSearchableLists() {
       addSelectorListener<0, "yt">("ytdBrowse", getSelector("songLists", "all"), {
         all: true,
         continuous: true,
-        listener: (songListConts) => [...songListConts].map(addListSearchBar),
+        listener: (songListConts) => [...songListConts].map((cont) => addListSearchBar(cont)),
       });
     }
   }
@@ -1456,14 +1456,82 @@ export async function initSearchableLists() {
 
 const searchBarContClass = "bytm-list-search-bar-cont";
 
+/** When encountering elements matching any of these while recursing through search bar result candidates, that recursion branch is skipped. */
+const skipRecursionElements = {
+  tag: ["dom-repeat", "dom-if", "template"],
+  class: ["byline"],
+  id: [],
+} as const satisfies Record<"tag" | "class" | "id", string[]>;
+
+/** Max amount the {@linkcode matchesSearchRecursive()} function can call itself */
+const maxRecursionDepth = 10;
+
+/** Class to use for hidden search items. */
+const hiddenSearchItemClass = "bytm-hidden-accessible";
+
 /** Applies the given search query to all items in the popup container */
-function applyPopupContSearch(popupContainer: HTMLElement, query?: string) {
-  void [popupContainer, query];
+function applySearch(popupContainer: HTMLElement, query?: string) {
+  if(!query || query?.length === 0)
+    query = undefined;
+
+  const items = popupContainer.querySelectorAll<HTMLElement>(getSelector("songLists", "item"));
+
+  try {
+    for(const item of items) {
+      if(!query) {
+        item.classList.remove(hiddenSearchItemClass);
+        continue;
+      }
+
+      const infoParentEls = item.querySelectorAll<HTMLElement>(getSelector("songLists", "itemInfoContainer_sub_item"));
+      for(const infoParent of infoParentEls) {
+        const recursiveSearchResult = matchesSearchRecursive(infoParent, query);
+        if(!recursiveSearchResult)
+          item.classList.add(hiddenSearchItemClass);
+        else
+          item.classList.remove(hiddenSearchItemClass);
+      }
+    }
+  }
+  catch(err) {
+    loggers.layout.error("Error while applying list search:", err);
+  }
+}
+
+/** Checks whether the given element matches any filter in {@linkcode skipRecursionElements} */
+function matchesSkippedRecursionElements(element: HTMLElement): boolean {
+  return Boolean(
+    skipRecursionElements.tag.find(t => element.tagName.toLowerCase() === t.toLowerCase())
+      || skipRecursionElements.class.find(c => element.classList.contains(c))
+      || skipRecursionElements.id.find(id => element.id === id)
+  );
+}
+
+/** Recursively applies the search. Called from {@linkcode applySearch()} */
+function matchesSearchRecursive(parent: HTMLElement, query: string, depth = 0) {
+  if(matchesSkippedRecursionElements(parent) || depth > maxRecursionDepth)
+    return false;
+
+  const textContainerElements = parent.querySelectorAll<HTMLElement>(getSelector("songLists", "itemInfoTextContainers_sub_itemInfoContainer"));
+  if([...textContainerElements].find(el => el.textContent.toLowerCase().includes(query?.toLowerCase()) && !matchesSkippedRecursionElements(el)))
+    return true;
+
+  for(const child of parent.children) {
+    if(child.textContent && child.textContent.toLowerCase().includes(query?.toLowerCase()) && !matchesSkippedRecursionElements(child as HTMLElement))
+      return true;
+    else if(child.childElementCount > 0) {
+      for(const grandchild of child.children) {
+        if(matchesSkippedRecursionElements(grandchild as HTMLElement))
+          continue;
+        return matchesSearchRecursive(grandchild as HTMLElement, query, depth + 1);
+      }
+    }
+  }
 }
 
 /** Creates a search bar element, a clear button, and their flex wrapper and returns it */
-function createSearchBarEl(popupContainer: HTMLElement): HTMLElement {
-  const applyPopupContSearchDebounced = debounce(applyPopupContSearch, 300);
+function createSearchBarElement(popupContainer: HTMLElement): HTMLElement {
+  const applyPopupContSearchDebounced = debounce(applySearch, 300);
 
   const searchWrapper = createElement("div");
   searchWrapper.classList.add(searchBarContClass, "bytm-flex-row-gap-s");
@@ -1499,7 +1567,7 @@ function createSearchBarEl(popupContainer: HTMLElement): HTMLElement {
 }
 
 /** Adds a search bar to the given popup container */
-function addPopupSearchBar(popupContainer: HTMLElement, searchBarParentPositioning: "afterbegin" | "afterend" | "beforebegin" | "beforeend" = "afterbegin") {
+function addPopupSearchBar(popupContainer: HTMLElement, _listItemContainer: HTMLElement, searchBarParentPositioning: "afterbegin" | "afterend" | "beforebegin" | "beforeend" = "afterbegin") {
   const isPlaylistPopup = [...(popupContainer.querySelectorAll<HTMLElement>(getSelector("layout", "popupListItemsAll_sub_popupContainer")) ?? [])].length > 0;
   const searchBarCont = popupContainer.querySelector(`.${searchBarContClass}`);
 
@@ -1513,14 +1581,28 @@ function addPopupSearchBar(popupContainer: HTMLElement, searchBarParentPositioni
   const parentEl = popupContainer.querySelector<HTMLElement>(parentSel);
 
   if(parentEl && isPlaylistPopup) {
-    const searchBar = createSearchBarEl(popupContainer);
+    const searchBar = createSearchBarElement(popupContainer);
 
     parentEl.insertAdjacentElement(searchBarParentPositioning, searchBar);
+    loggers.layout.log("Added search bar to popup container:", searchBar, popupContainer);
   }
 }
 
 /** Adds a search bar to the given popup container */
-function addListSearchBar(listContainer: HTMLElement) {
-  loggers.debug.log("TODO: add search bar for list container:", listContainer);
-  addPopupSearchBar(listContainer.closest("ytmusic-playlist-shelf-renderer, ytmusic-section-list-renderer, ytmusic-shelf-renderer") ?? listContainer, "beforebegin");
+function addListSearchBar(listContainer: HTMLElement, searchBarParentPositioning: "afterbegin" | "afterend" | "beforebegin" | "beforeend" = "afterbegin") {
+  const parentSel = getSelector("songLists", "itemSectionRenderer");
+  const parentEl = listContainer.closest<HTMLElement>(parentSel);
+
+  const searchBarCont = parentEl?.querySelector(`.${searchBarContClass}`);
+  if(searchBarCont)
+    return;
+
+  if(getDomain() === "yt" && !listContainer.classList.contains("ytd-item-section-renderer"))
+    return;
+
+  if(parentEl) {
+    const searchBar = createSearchBarElement(listContainer);
+    parentEl.insertAdjacentElement(searchBarParentPositioning, searchBar);
+    loggers.layout.log("Added search bar to list container:", searchBar, listContainer);
+  }
 }

@@ -481,10 +481,6 @@
   background-color: rgba(5, 5, 5, 0.9);
 }
 
-.bytm-hidden {
-  visibility: hidden !important;
-}
-
 .bytm-ftconf-category {
   margin-top: 10px;
 }

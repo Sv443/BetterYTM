@@ -204,8 +204,8 @@
     },
     "songLists": {
       "all": {
-        "yt": "yt-section-list-renderer #contents",
-        "ytm": "ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\"MUSIC_PAGE_TYPE_ALBUM\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\"MUSIC_PAGE_TYPE_ARTIST\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\"MUSIC_PAGE_TYPE_PLAYLIST\"] ytmusic-shelf-renderer #contents ytmusic-section-list-renderer[page-type=\"MUSIC_PAGE_TYPE_ALBUM\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\"MUSIC_PAGE_TYPE_ARTIST\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\"MUSIC_PAGE_TYPE_PLAYLIST\"] ytmusic-shelf-renderer #contents"
+        "yt": "yt-section-list-renderer #contents, ytd-playlist-video-list-renderer #contents, ytd-section-list-renderer #contents",
+        "ytm": "ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\"MUSIC_PAGE_TYPE_ALBUM\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\"MUSIC_PAGE_TYPE_ARTIST\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\"MUSIC_PAGE_TYPE_PLAYLIST\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\"MUSIC_PAGE_TYPE_ALBUM\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\"MUSIC_PAGE_TYPE_ARTIST\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\"MUSIC_PAGE_TYPE_PLAYLIST\"] ytmusic-shelf-renderer #contents"
       },
       "searchPage": {
         "ytm": "ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container"
@@ -261,6 +261,22 @@
       "allGenericListItems_sub_listContainer": {
         "yt": "div",
         "ytm": "ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer"
+      },
+      "itemSectionRenderer": {
+        "yt": "ytd-item-section-renderer[use-chip-bar-view-model-header], ytd-item-section-renderer[is-playlist-video-container]",
+        "ytm": "ytmusic-section-list-renderer.description ytmusic-playlist-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-section-list-renderer"
+      },
+      "item": {
+        "yt": "ytd-playlist-video-renderer, toggleable-list-item-view-model",
+        "ytm": "ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer"
+      },
+      "itemInfoContainer_sub_item": {
+        "yt": "#meta, .ytListItemViewModelTextWrapper",
+        "ytm": ".flex-columns, .information-container"
+      },
+      "itemInfoTextContainers_sub_itemInfoContainer": {
+        "yt": "h3 a, a.yt-formatted-string, span.ytAttributedStringHost",
+        "ytm": "yt-formatted-string > a, .title, yt-formatted-string"
       }
     },
     "volume": {

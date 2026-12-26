@@ -246,10 +246,6 @@
   cursor: pointer;
 }
 
-.bytm-hidden {
-  visibility: hidden !important;
-}
-
 .bytm-dialog .bytm-ftitem {
   display: flex;
   flex-direction: row;

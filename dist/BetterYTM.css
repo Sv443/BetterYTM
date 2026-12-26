@@ -343,10 +343,6 @@
   cursor: pointer;
 }
 
-.bytm-hidden {
-  visibility: hidden !important;
-}
-
 .bytm-dialog .bytm-ftitem {
   display: flex;
   flex-direction: row;
@@ -1977,10 +1973,6 @@ body.bytm-dom-ytm
   background-color: rgba(5, 5, 5, 0.9);
 }
 
-.bytm-hidden {
-  visibility: hidden !important;
-}
-
 .bytm-ftconf-category {
   margin-top: 10px;
 }
@@ -2291,6 +2283,22 @@ html[dark] {
 
 :root ytmusic-description-shelf-renderer[is-track-lyrics-page] {
   user-select: unset !important;
+}
+
+.bytm-hidden {
+  visibility: hidden !important;
+}
+
+.bytm-display-none {
+  display: none !important;
+}
+
+.bytm-hidden-accessible {
+  position: absolute !important;
+  left: -9999px !important;
+  max-height: 0px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
 }
 
 /* #region flex helpers */

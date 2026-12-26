@@ -35,6 +35,22 @@ html[dark] {
   user-select: unset !important;
 }
 
+.bytm-hidden {
+  visibility: hidden !important;
+}
+
+.bytm-display-none {
+  display: none !important;
+}
+
+.bytm-hidden-accessible {
+  position: absolute !important;
+  left: -9999px !important;
+  max-height: 0px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
 /* #region flex helpers */
 
 .bytm-flex-row {
