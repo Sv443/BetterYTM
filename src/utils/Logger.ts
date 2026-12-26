@@ -81,21 +81,21 @@ const loggerCategoryColors = {
   Behavior:      "rgb(75, 105, 35)",
   Broadcast:     "rgb(34, 108, 142)",
   Command:       "rgb(4, 72, 20)",
-  ConfigMenu:    "rgb(98, 67, 33)",
+  ConfigMenu:    "rgb(90, 59, 26)",
   Data:          "rgb(123, 86, 48)",
   Debug:         "rgb(105, 105, 0)",
-  Dialog:        "rgb(110, 47, 150)",
+  Dialog:        "rgb(95, 39, 130)",
   Feature:       "rgb(20, 110, 85)",
   Hotkey:        "rgb(0, 64, 78)",
   Init:          "rgb(35, 120, 50)",
   Input:         "rgb(0, 110, 120)",
-  Integration:   "rgb(105, 55, 95)",
-  Interface:     "rgb(78, 78, 163)",
+  Integration:   "rgb(112, 57, 101)",
+  Interface:     "rgb(156, 44, 128)",
   Layout:        "rgb(104, 71, 187)",
   Lyrics:        "rgb(117, 34, 112)",
   Misc:          "rgb(80, 80, 85)",
-  Performance:   "rgb(138, 119, 13)",
-  Plugin:        "rgb(156, 44, 128)",
+  Performance:   "rgb(112, 97, 11)",
+  Plugin:        "rgb(78, 78, 163)",
   Observer:      "rgb(66, 83, 121)",
   SiteEvent:     "rgb(60, 62, 84)",
   SongLists:     "rgb(155, 50, 80)",
@@ -289,7 +289,7 @@ export class Logger {
   public getPrefix(isDebug = false): [prefix: string, ...styles: string[]] {
     const gradientBg = true;
 
-    const commonStyle = "color: #f2f2f2; padding: 0px 1px; border-radius: 2px;";
+    const commonStyle = "color: #f7f7f7; padding: 0px 1px; border-radius: 2px;";
 
     const borderLightenPercent = 65;
     const baseStyles = [
