@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@919397bbd/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@d749bf4d9/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Sat, 26 Dec 2026 21:55:58 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Sat, 26 Dec 2026 22:00:21 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 919397bbd                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ d749bf4d9                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ A1oe9w7nvry8                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ DN8Vp6c9xl7v                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "919397bbd";
+	var buildNumber$1 = "d749bf4d9";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798322158967;
+	var buildTimestamp = 1798322421425;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -11280,13 +11280,14 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		}
 	}
 	/** Creates a search bar element, a clear button, and their flex wrapper and returns it */
-	function createSearchBarElement(popupContainer) {
+	function createSearchBarElement(popupContainer, autofocus = false) {
 		const applyPopupContSearchDebounced = (0, _sv443_network_userutils.debounce)(applySearch, 300);
 		const searchWrapper = createElement("div");
 		searchWrapper.classList.add(searchBarContClass, "bytm-flex-row-gap-s");
 		const searchBar = createElement("input");
 		searchBar.classList.add("bytm-list-search-bar");
 		searchBar.placeholder = searchBar.title = t("search_placeholder");
+		if (autofocus) searchBar.autofocus = true;
 		searchBar.addEventListener("input", () => applyPopupContSearchDebounced(popupContainer, searchBar.value));
 		const clearBtn = createElement("button");
 		clearBtn.classList.add("bytm-list-search-clear-btn", "bytm-btn", "no-min-width");
@@ -11308,6 +11309,10 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			if (inputElClasses.some((cl) => e.target?.classList.contains(cl))) return false;
 			return true;
 		});
+		searchBar.focus();
+		setTimeout(() => {
+			searchBar.focus();
+		}, 25);
 		return searchWrapper;
 	}
 	/** Adds a search bar to the given popup container */
@@ -11319,7 +11324,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		const parentSel = getSelector("generic", "playlistPopupMainContainer_sub_popupContainer");
 		const parentEl = popupContainer.querySelector(parentSel);
 		if (parentEl && isPlaylistPopup) {
-			const searchBar = createSearchBarElement(popupContainer);
+			const searchBar = createSearchBarElement(popupContainer, true);
 			parentEl.insertAdjacentElement(searchBarParentPositioning, searchBar);
 			loggers.layout.log("Added search bar to popup container:", searchBar, popupContainer);
 		}
@@ -12789,7 +12794,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "919397bbd",
+				buildNumber: "d749bf4d9",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),

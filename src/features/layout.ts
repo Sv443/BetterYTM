@@ -1530,7 +1530,7 @@ function matchesSearchRecursive(parent: HTMLElement, query: string, depth = 0) {
 }
 
 /** Creates a search bar element, a clear button, and their flex wrapper and returns it */
-function createSearchBarElement(popupContainer: HTMLElement): HTMLElement {
+function createSearchBarElement(popupContainer: HTMLElement, autofocus = false): HTMLElement {
   const applyPopupContSearchDebounced = debounce(applySearch, 300);
 
   const searchWrapper = createElement("div");
@@ -1539,6 +1539,8 @@ function createSearchBarElement(popupContainer: HTMLElement): HTMLElement {
   const searchBar = createElement("input");
   searchBar.classList.add("bytm-list-search-bar");
   searchBar.placeholder = searchBar.title = t("search_placeholder");
+  if(autofocus)
+    searchBar.autofocus = true;
 
   searchBar.addEventListener("input", () => applyPopupContSearchDebounced(popupContainer, searchBar.value));
 
@@ -1563,6 +1565,11 @@ function createSearchBarElement(popupContainer: HTMLElement): HTMLElement {
     return true;
   });
 
+  searchBar.focus();
+  setTimeout(() => {
+    searchBar.focus();
+  }, 25);
+
   return searchWrapper;
 }
 
@@ -1581,7 +1588,7 @@ function addPopupSearchBar(popupContainer: HTMLElement, _listItemContainer: HTML
   const parentEl = popupContainer.querySelector<HTMLElement>(parentSel);
 
   if(parentEl && isPlaylistPopup) {
-    const searchBar = createSearchBarElement(popupContainer);
+    const searchBar = createSearchBarElement(popupContainer, true);
 
     parentEl.insertAdjacentElement(searchBarParentPositioning, searchBar);
     loggers.layout.log("Added search bar to popup container:", searchBar, popupContainer);
