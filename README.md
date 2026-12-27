@@ -168,7 +168,7 @@ For development dependencies, please refer to `devDependencies` in [`package.jso
 
 ### Disclaimers
 - **The script is not affiliated with or endorsed by YouTube, Google, Alphabet, Genius, or any other legal entity.**
-- **Generative AI was sparingly used in this script** for mindless bulk tasks and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
+- **Generative AI was sparingly used in this script** for mindless bulk tasks, development pipeline tools and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
 - **This script doesn't own and has not modified any third party icons**, they are just re-hosted as they are [here](https://github.com/Sv443/BetterYTM/tree/main/assets/images/external/) for ensured availability and compatibility.
 - **No extra personal data will be collected and transferred.** Everything the script itself collects is necessary for it to function and will be stored entirely on your local device.  
   Note that **requests to external services may still collect some data about you**, to the extent that those RESTful services do (which usually boils down your IP address and the videos you're watching). After first installing the script, you are able to turn all of those features off before they have a chance to transmit any data. Refer to the [privacy section](#privacy) for more information.
