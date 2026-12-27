@@ -4,6 +4,9 @@
   "required": ["formatVersion", "domains", "alerts", "selectors"],
   "description": "Static data used by BYTM at runtime, including domain definitions, alerts, and DOM selector mappings.",
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "formatVersion": {
       "type": "integer",
       "minimum": 0,
