@@ -197,9 +197,12 @@ This guide walks you through setting up BetterYTM locally, so you can contribute
   - `build-prod-compat` & `build-dev-compat` - used for building the script in strict compatibility mode.  
     These commands just set `BYTM_COMPAT_MODE=strict` and `BYTM_SUFFIX=_compat`, and otherwise just match the `build-prod` and `build-dev` counterparts.
   - `pnpm preview` - Builds a production preview with `BYTM_BRANCH=develop`, then starts the dev server for a few seconds so the extension that's waiting for file changes can update the script and assets
+- **`post-build`**  
+  BetterYTM uses a multi-step aerobic build process that is dependent on Git commit hashes for versioning. As such, after a successful build, this script should be run to update all files that need to be regenerated from the latest data. As part of this, the scripts `housekeeping`, `tr-progress` and `gen-readme` are run. Refer to those commands below for more info.
 - **`pnpm lint`**  
   Builds the userscript with the TypeScript compiler and lints it with ESLint. Doesn't verify the functionality of the script, only checks for syntax and TypeScript errors!  
   In addition, the `check-deps` script is run, which checks for circular imports. Refer to that command's documentation below for more info.
+housekeeping
 - **`pnpm check-deps`**  
   Runs the script at `src/tools/check-deps.ts` to build a graph of all the imports in the codebase, then checks for strongly connected components (SCCs) using [Tarjan's algorithm](https://en.wikipedia.org/wiki/Tarjan's_strongly_connected_components_algorithm), and alerts and fails if there are circular dependencies.  
   The file at `src/tools/layers.json` is used to configure code layers, as well as the target number of SCCs (should approach 0 over time while the codebase is refactored, then stay there), and has a "killswitch" to temporarily bypass the layer enforcement until the code is ready for a refactor.  
@@ -207,8 +210,9 @@ This guide walks you through setting up BetterYTM locally, so you can contribute
   - `--list` or `-L` - instead of just printing a summary, also lists every cycle that was found.
   - `--graph` or `-G` - also create a graph file at `.dep-graph.ignore.json` (which is just an object mapping file path to an array of imported file paths).
   - `--write-baseline` or `-W` - writes the collected data to `layers.json` as the new baseline.
-- **`pnpm storybook`**  
-  Starts Storybook for developing and testing components. After launching, it will automatically open in your default browser.
+- **`pnpm housekeeping`**  
+  This script (at `src/tools/housekeeping.ts`) is the new home for all kinds of recurring tasks that modify parts of the codebase.  
+  For example, it keeps the `$schema` property in most JSON files up to date.
 - **`pnpm gen-readme`**  
   Updates the README files by inserting different parts of generated sections into them.
 - **`pnpm tr-changed "<keys>"`**  
@@ -238,6 +242,8 @@ This guide walks you through setting up BetterYTM locally, so you can contribute
 - **`pnpm node-ts <path>`**  
   Runs the TypeScript file at the given path using the regular node binary and [tsx.](https://tsx.is/)  
   Also enables source map support and disables experimental warnings.
+- **`pnpm storybook`**  
+  Starts Storybook for developing and testing components in an easier to work with environment. After launching, it will automatically open in your default browser.
 
 > [!NOTE]  
 > When you are using npm (as opposed to `pnpm`), read the following carefully:  

@@ -67,6 +67,7 @@
     "build-prod-compat": "cross-env BYTM_MODE=production BYTM_BRANCH=main BYTM_COMPAT_MODE=strict BYTM_SUFFIX=_compat vite build",
     "build-local-base": "cross-env BYTM_ASSET_SOURCE=local BYTM_GEN_META=false vite build",
     "build-prod-base": "cross-env BYTM_MODE=production BYTM_BRANCH=main vite build",
+    "post-build": "pnpm housekeeping && pnpm tr-progress && pnpm gen-readme",
     "preview": "cross-env BYTM_MODE=production BYTM_BRANCH=develop vite build && pnpm serve -S -L -X=10",
     "serve": "node --no-warnings=ExperimentalWarning ./src/tools/serve.ts",
     "lint": "eslint . && tsc --noEmit && pnpm check-deps",
@@ -80,14 +81,15 @@
     "gen-readme": "node --no-warnings=ExperimentalWarning ./src/tools/gen-readme.ts",
     "alias-imports": "node --no-warnings=ExperimentalWarning ./src/tools/alias-imports.ts",
     "node-ts": "node --import tsx --no-warnings=ExperimentalWarning --enable-source-maps",
-    "invisible": "node --no-warnings=ExperimentalWarning --enable-source-maps src/tools/run-invisible.mjs",
+    "invisible": "node --no-warnings=ExperimentalWarning --enable-source-maps ./src/tools/run-invisible.mjs",
     "change": "changeset",
-    "changeset-version": "node src/tools/changeset-version.mjs",
+    "changeset-version": "node ./src/tools/changeset-version.mjs",
     "knip": "knip",
     "typedoc": "typedoc",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "clean-install": "pnpm clean --lockfile && pnpm i"
+    "clean-install": "pnpm clean --lockfile && pnpm i",
+    "housekeeping": "node --no-warnings=ExperimentalWarning --enable-source-maps ./src/tools/housekeeping.ts"
   },
   "engines": {
     "node": ">=22",
