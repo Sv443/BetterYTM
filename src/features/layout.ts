@@ -1474,7 +1474,7 @@ function applySearch(popupContainer: HTMLElement, query?: string) {
   if(!query || query?.length === 0)
     query = undefined;
 
-  const items = popupContainer.querySelectorAll<HTMLElement>(getSelector("songLists", "item"));
+  const items = popupContainer.querySelectorAll<HTMLElement>(getSelector("songLists", "item_sub_listContainer"));
 
   try {
     for(const item of items) {
@@ -1530,8 +1530,8 @@ function matchesSearchRecursive(parent: HTMLElement, query: string, depth = 0) {
 }
 
 /** Creates a search bar element, a clear button, and their flex wrapper and returns it */
-function createSearchBarElement(popupContainer: HTMLElement, autofocus = false): HTMLElement {
-  const applyPopupContSearchDebounced = debounce(applySearch, 300);
+function createSearchBarElement(container: HTMLElement, autofocus = false): HTMLElement {
+  const applySearchDebounced = debounce(applySearch, 300);
 
   const searchWrapper = createElement("div");
   searchWrapper.classList.add(searchBarContClass, "bytm-flex-row-gap-s");
@@ -1542,7 +1542,7 @@ function createSearchBarElement(popupContainer: HTMLElement, autofocus = false):
   if(autofocus)
     searchBar.autofocus = true;
 
-  searchBar.addEventListener("input", () => applyPopupContSearchDebounced(popupContainer, searchBar.value));
+  searchBar.addEventListener("input", () => applySearchDebounced(container, searchBar.value));
 
   const clearBtn = createElement("button");
   clearBtn.classList.add("bytm-list-search-clear-btn", "bytm-btn", "no-min-width");
@@ -1552,7 +1552,7 @@ function createSearchBarElement(popupContainer: HTMLElement, autofocus = false):
 
   onInteraction(clearBtn, () => {
     searchBar.value = "";
-    applyPopupContSearchDebounced(popupContainer);
+    applySearchDebounced(container);
   }, { capture: true });
 
   searchWrapper.appendChild(searchBar);
