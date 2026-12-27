@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/Sv443/BetterYTM/5961dced8/assets/schemas/data.schema.json",
   "formatVersion": 0,
   "domains": [
     {
@@ -263,18 +264,22 @@
         "ytm": "ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer"
       },
       "itemSectionRenderer": {
+        "_comment": "closest ancestor container around the full song list",
         "yt": "ytd-item-section-renderer[use-chip-bar-view-model-header], ytd-item-section-renderer[is-playlist-video-container]",
         "ytm": "ytmusic-section-list-renderer.description ytmusic-playlist-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-section-list-renderer"
       },
-      "item": {
+      "item_sub_listContainer": {
+        "_comment": "song list items",
         "yt": "ytd-playlist-video-renderer, toggleable-list-item-view-model",
         "ytm": "ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer"
       },
       "itemInfoContainer_sub_item": {
+        "_comment": "closest ancestor to *all* song list item info text elements",
         "yt": "#meta, .ytListItemViewModelTextWrapper",
         "ytm": ".flex-columns, .information-container"
       },
       "itemInfoTextContainers_sub_itemInfoContainer": {
+        "_comment": "primary way of filtering song list items by search query - all elements should have a textContent relevant to searching",
         "yt": "h3 a, a.yt-formatted-string, span.ytAttributedStringHost",
         "ytm": "yt-formatted-string > a, .title, yt-formatted-string"
       }

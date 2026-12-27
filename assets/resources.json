@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/Sv443/BetterYTM/5961dced8/assets/schemas/resources.schema.json",
   "externalAssetPattern": "^(css|doc|font|icon|img|trans)-",
   "preloadAssetPattern": "^(icon|img)-",
   "resources": {
