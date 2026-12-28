@@ -15,7 +15,7 @@
 <br><br>
 
 ### Features
-All of these can be toggled and configured in the configuration menu.
+All of these can be toggled and customized in the configuration menu.
 - Layout & User Experience:
   - Show the approximate amount of likes and dislikes on songs (powered by returnyoutubedislike.com)
   - Open any song's lyrics on genius.com which generally has higher quality than YouTube's providers
@@ -38,8 +38,7 @@ All of these can be toggled and configured in the configuration menu.
 
 <br>
 
-To toggle and configure features, after installing the userscript, click the "BetterYTM" text under the logo to open the configuration menu.  
-If you disabled the watermark, you can still open it by clicking your avatar in the top right corner on YTM or through the left sidebar on YT.  
+To customize features after installing the userscript, click the "BetterYTM" text under the logo on YTM, or click the avatar in the top right corner on either page and select "BetterYTM Configuration".  
 
 <br>
 
@@ -48,12 +47,11 @@ If you disabled the watermark, you can still open it by clicking your avatar in 
 <br><br>
 
 ## Installation
-By installing BetterYTM, you agree to the [license terms](https://github.com/Sv443/BetterYTM/tree/main/LICENSE.txt), [disclaimers](#disclaimers) and [privacy notice.](#privacy)
+By obtaining a copy of BetterYTM, you confirm to acknowledge the [license terms](https://github.com/Sv443/BetterYTM/tree/main/LICENSE.txt), [disclaimers](#disclaimers) and [privacy notice.](#privacy)
 1. **Install a userscript manager browser extension - I highly recommend Violentmonkey ([Firefox](https://addons.mozilla.org/en-US/firefox/addon/violentmonkey/), [Chrome](https://chrome.google.com/webstore/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag), [Edge](https://microsoftedge.microsoft.com/addons/detail/violentmonkey/eeagobfjdenkkddmbclomhiblgggliao?hl=en-GB&gl=DE)) or Tampermonkey.**  
   <sub>Other extensions are known to not work as expected, especially in isolated contexts like with FireMonkey, Greasemonkey or the Brave browser (<a href="https://github.com/Sv443/BetterYTM/issues/115#issuecomment-2468374348" target="_blank">more info here</a>).</sub>
 
-2. **Then, [visit the Releases page](https://github.com/Sv443/BetterYTM/releases) and click the install button at the bottom of the latest stable release.**  
-  <sub>Note that the `unsafeWindow` grant is required due to limitations in some browsers (<a href="https://github.com/Sv443/BetterYTM/issues/18" target="_blank">more info here</a>).</sub>
+2. **Then, [visit the Releases page](https://github.com/Sv443/BetterYTM/releases) and click the install button at the bottom of the latest stable release.**
 
 <br>
 
