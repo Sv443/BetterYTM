@@ -249,24 +249,26 @@
 }
 
 .bytm-cfg-menu-logo.bounce {
-  animation: shrink-bounce-shake 0.4s;
+  animation: shrink-bounce-tilt 0.35s;
 }
 
 .bytm-cfg-menu-logo.somersault {
   animation: shrink-bounce-somersault 0.4s;
 }
 
-/** Shrink, bounce up, shake left and right, then bounce back and grow to original size */
-@keyframes shrink-bounce-shake {
+/** Shrink, bounce up, tilt left, then bounce back and grow to original size */
+@keyframes shrink-bounce-tilt {
   0% {
     transform: scale(1) translateY(0px) rotate(0deg);
     animation-timing-function: ease-out;
   }
   50% {
-    transform: scale(0.8) translateY(-10px) rotate(-35deg);
+    transform: scale(0.85) translateY(-10px) rotate(-40deg);
+    animation-timing-function: ease-in;
   }
   100% {
     transform: scale(1) translateY(0px) rotate(0deg);
+    animation-timing-function: ease-in;
   }
 }
 
@@ -277,10 +279,12 @@
     animation-timing-function: ease-in;
   }
   50% {
-    transform: scale(0.8) translateY(-10px) rotate(-180deg);
+    transform: scale(0.85) translateY(-10px) rotate(-180deg);
+    animation-timing-function: ease-out;
   }
   100% {
     transform: scale(1) translateY(0px) rotate(-360deg);
+    animation-timing-function: ease-out;
   }
 }
 
