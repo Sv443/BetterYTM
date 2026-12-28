@@ -91,6 +91,22 @@ ytmusic-player-page > .content #side-panel {
     left: 0;
   }
 
+  /* Compatibility with BetterLyrics: */
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"],
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-media-window,
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #movie_player {
+    box-sizing: border-box;
+    aspect-ratio: auto !important;
+    width: var(--bytm-ytm-watch-page-player-width) !important;
+    height: var(--bytm-ytm-watch-page-player-height) !important;
+    min-height: 0 !important;
+    max-height: var(--bytm-ytm-watch-page-player-height) !important;
+  }
+
+  :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-media-window {
+    overflow: hidden;
+  }
+
   :root ytmusic-app ytmusic-player-page:not([is-mweb-modernization-enabled]):not([player-fullscreened]) #player.ytmusic-player-page[player-ui-state="PLAYER_PAGE_OPEN"] #song-video {
     overflow: hidden;
   }
