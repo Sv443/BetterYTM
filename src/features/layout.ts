@@ -1533,16 +1533,23 @@ function matchesSearchRecursive(parent: HTMLElement, query: string, depth = 0) {
 function createSearchBarElement(container: HTMLElement, autofocus = false): HTMLElement {
   const applySearchDebounced = debounce(applySearch, 300);
 
-  const searchWrapper = createElement("div");
+  const searchWrapper = createElement("search");
   searchWrapper.classList.add(searchBarContClass, "bytm-flex-row-gap-s");
 
   const searchBar = createElement("input");
+  searchBar.type = "search";
   searchBar.classList.add("bytm-list-search-bar");
+  searchBar.tabIndex = 0;
   searchBar.placeholder = searchBar.title = t("search_placeholder");
   if(autofocus)
     searchBar.autofocus = true;
 
   searchBar.addEventListener("input", () => applySearchDebounced(container, searchBar.value));
+  // otherwise clicks bubble and close some popups:
+  searchBar.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  });
 
   const clearBtn = createElement("button");
   clearBtn.classList.add("bytm-list-search-clear-btn", "bytm-btn", "no-min-width");
