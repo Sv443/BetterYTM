@@ -81,7 +81,7 @@ export async function initTranslations(locale: TrLocale) {
 
     if(getFeature("localeFallback")) {
       tr.setFallbackLanguage("en-US" satisfies TrLocale);
-      fallbackTrans = await fetchTranslationResource("en-US");
+      fallbackTrans = locale === "en-US" ? transFile : await fetchTranslationResource("en-US");
     }
 
     // merge with base translations if specified
