@@ -1496,6 +1496,11 @@ function applySearch(popupContainer: HTMLElement, query?: string) {
   catch(err) {
     loggers.layout.error("Error while applying list search:", err);
   }
+  finally {
+    // makes the popup recalculate its size and position:
+    if(getDomain() === "yt")
+      popupContainer.dispatchEvent(new Event("yt-refit"));
+  }
 }
 
 /** Checks whether the given element matches any filter in {@linkcode skipRecursionElements} */
