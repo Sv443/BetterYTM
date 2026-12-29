@@ -84,16 +84,16 @@ export function getSelector<
       // @ts-expect-error can't find a way to fix the type
       const sel = staticData.selectors?.[group]?.[id];
       if(!(["string", "object"].includes(typeof sel)))
-        throw new DatedError(`Selector '${group}.${String(id)}' doesn't exist or is neither a string nor an object.`);
+        throw new DatedError(`Selector "${group}.${String(id)}" doesn't exist or is neither a string nor an object.`);
       if(typeof sel === "object" && dom !== null && !(dom in sel))
-        throw new DatedError(`Selector '${group}.${String(id)}' doesn't contain a value for the current domain '${dom}'.`);
+        throw new DatedError(`Selector "${group}.${String(id)}" doesn't contain a value for the current domain "${dom}".`);
 
       return typeof sel === "string"
         ? sel
         : sel[dom] as TThrows extends true ? string : (string | undefined);
     }
     catch(e) {
-      loggers.data.error(`Couldn't get selector '${group}.${String(id)}' due to an error:`, e);
+      loggers.data.error(`Couldn't get selector "${group}.${String(id)}" due to an error:`, e);
       throw e;
     }
   }
@@ -129,11 +129,11 @@ export function getString<
         throw new DatedError("Static data hasn't been fetched yet.");
       const str = staticData.strings?.[id];
       if(typeof str !== "string")
-        throw new DatedError(`String '${id}' doesn't exist or is not of type string.`);
+        throw new DatedError(`String "${id}" doesn't exist or is not of type string.`);
       return str;
     }
     catch(e) {
-      loggers.data.error(`Couldn't get string '${id}' due to an error:`, e);
+      loggers.data.error(`Couldn't get string "${id}" due to an error:`, e);
       throw e;
     }
   }

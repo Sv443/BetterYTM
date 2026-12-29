@@ -143,7 +143,7 @@ export function initBroadcast() {
     });
   }
   else
-    loggers.broadcast.error(`${GM_info.scriptHandler} doesn't have GM.addValueChangeListener support, inter-session communication will not work!`);
+    loggers.broadcast.errorNoToast(`${GM_info.scriptHandler} doesn't have GM.addValueChangeListener support, inter-session communication will not work!`);
 
   // broadcast DataStore data update packets:
   getSerializerStoresFull().forEach(store => {
@@ -162,7 +162,7 @@ export function initBroadcast() {
   // receive and handle broadcast packets:
   siteEvents.on("broadcast", handleBroadcastPacket);
 
-  loggers.broadcast.info(`Initialized broadcast module with TxID '${broadcastTxID}'`);
+  loggers.broadcast.info(`Initialized broadcast module with TxID "${broadcastTxID}"`);
 }
 
 
@@ -190,10 +190,10 @@ async function handleBroadcastPacket(type: BroadcastPacketType, { from, to, pack
       if(data.id === configStore.id)
         emitSiteEvent("configChanged", configStore.getData());
 
-      getFeature("logEvents") && loggers.broadcast.log(`Received "dataStoreUpdate" packet for DataStore with ID "${data.id}", reloaded data for that store`);
+      getFeature("logEvents") && loggers.data.log(`Reloading DataStore "${data.id}" due to received "dataStoreUpdate" broadcast packet`);
     }
     catch(err) {
-      loggers.broadcast.log(`Error while handling "dataStoreUpdate" packet for DataStore with ID "${data.id}":`, err);
+      loggers.data.error(`Error while handling "dataStoreUpdate" packet from session "${from}" for DataStore with ID "${data.id}":`, err);
     }
     break;
   }

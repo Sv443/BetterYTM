@@ -98,7 +98,7 @@ export async function initAutoLike() {
               onClick: () => use("getAutoLikeDialog")().then((dlg) => dlg.open()),
             }).catch(e => loggers.autoLike.error("Error while showing auto-like toast:", e));
 
-            loggers.autoLike.info(`Auto-liked ${getCurrentMediaType()} from channel '${likeChan.name}' (${likeChan.id}) - permalink: https://${getDomain() === "ytm" ? "music.youtube.com/watch?v=" : "youtu.be/"}${new URL(location.href).searchParams.get("v")}`, LogLevel.Info);
+            loggers.autoLike.info(`Auto-liked ${getCurrentMediaType()} from channel "${likeChan.name}" (${likeChan.id}) - permalink: https://${getDomain() === "ytm" ? "music.youtube.com/watch?v=" : "youtu.be/"}${new URL(location.href).searchParams.get("v")}`, LogLevel.Info);
           }
           else
             loggers.autoLike.info("Skipping auto-like, because the like state is currently set to", likeState);
@@ -193,7 +193,7 @@ export async function initAutoLike() {
                       icon: "icon-auto_like",
                       onClick: () => use("getAutoLikeDialog")().then((dlg) => dlg.open()),
                     }).catch(e => loggers.autoLike.error("Error while showing auto-like toast:", e));
-                    loggers.autoLike.log(`Auto-liked video from channel '${likeChan.name}' (${likeChan.id})`);
+                    loggers.autoLike.log(`Auto-liked video from channel "${likeChan.name}" (${likeChan.id})`);
                   }
                 }
               });
@@ -265,7 +265,7 @@ export async function initAutoLike() {
 async function addAutoLikeToggleBtn(siblingEl: HTMLElement, channelId: string, channelName: string | null, extraClasses?: string[]) {
   const chan = autoLikeStore.getData().channels.find((ch) => ch.id === channelId);
 
-  loggers.autoLike.log(`Adding auto-like toggle button for channel with ID '${channelId}' and name '${channelName}' - current state:`, chan);
+  loggers.autoLike.log(`Adding auto-like toggle button for channel with ID "${channelId}" and name "${channelName}" - current state:`, chan);
 
   siteEvents.on("autoLikeChannelsUpdated", async () => {
     const buttonEl = document.querySelector<HTMLElement>(`.bytm-auto-like-toggle-btn[data-channel-id="${channelId}"]`);
@@ -327,7 +327,7 @@ async function addAutoLikeToggleBtn(siblingEl: HTMLElement, channelId: string, c
           icon: `icon-auto_like${isToggled ? "_enabled" : ""}`,
           onClick: () => use("getAutoLikeDialog")().then((dlg) => dlg.open()),
         }).catch(e => loggers.autoLike.error("Error while showing auto-like toast:", e));
-        loggers.autoLike.log(`Toggled auto-like for channel '${channelName}' (ID: '${chanId}') to ${isToggled ? "enabled" : "disabled"}`);
+        loggers.autoLike.log(`Toggled auto-like for channel "${channelName}" (ID: "${chanId}") to ${isToggled ? "enabled" : "disabled"}`);
       }
       catch(err) {
         loggers.autoLike.error("Error while toggling auto-like channel:", err);

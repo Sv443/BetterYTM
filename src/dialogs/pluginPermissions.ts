@@ -134,7 +134,7 @@ async function renderFooter(permDlg: BytmDialog, def: PluginDef) {
     setRegisteredPluginPerms(def, granted);
     emitBroadcast({ type: "pluginsUpdated" });
 
-    loggers.plugin.info(`Updated permissions for plugin '${pluginKey}' - requested:`, requested, "- granted:", granted, LogLevel.Info);
+    loggers.plugin.info(`Updated permissions for plugin "${pluginKey}" - requested:`, requested, "- granted:", granted, LogLevel.Info);
 
     permDlg.close();
   });

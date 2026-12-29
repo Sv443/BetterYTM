@@ -79,11 +79,11 @@ export function createElement<
 
     const elem = GM_addElement(tagName, gmAttrs) as TElement;
     if(!(elem instanceof HTMLElement))
-      throw new DatedError(`Value returned by GM_addElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+      throw new DatedError(`Value returned by GM_addElement() of type "${typeof elem}" is not an instance of HTMLElement.`);
     Object.assign(elem, props);
     modifyElement?.(elem);
     if(!(elem instanceof HTMLElement))
-      throw new DatedError(`Value returned by modifyElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+      throw new DatedError(`Value returned by modifyElement() of type "${typeof elem}" is not an instance of HTMLElement.`);
     return elem;
   }
   catch(err) {

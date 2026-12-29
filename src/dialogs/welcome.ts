@@ -299,7 +299,7 @@ function retranslateWelcomeMenu() {
   for(const [selector, fn] of Object.entries(changes)) {
     const el = document.querySelector<HTMLElement>(selector);
     if(!el) {
-      loggers.dialog.warn(`Couldn't find element in welcome menu with selector '${selector}'`);
+      loggers.dialog.warn(`Couldn't find element in welcome menu with selector "${selector}"`);
       continue;
     }
 

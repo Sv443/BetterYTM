@@ -34,7 +34,7 @@ export async function initHotkeys() {
 
   results.forEach((res, i) => {
     if(res.status === "rejected")
-      loggers.hotkey.error(`Error while initializing hotkey feature '${inits[i][0]}':`, res.reason);
+      loggers.hotkey.error(`Error while initializing hotkey feature "${inits[i][0]}":`, res.reason);
   });
 
   loggers.hotkey.info("Initialized all hotkey features");
@@ -110,7 +110,7 @@ async function switchSite(newDomain: Domain, inNewTab = false) {
       subdomain = "www";
 
     if(!subdomain)
-      throw new Error(`Unrecognized domain '${newDomain}'`);
+      throw new Error(`Unrecognized domain "${newDomain}"`);
 
     !inNewTab && enableDiscardBeforeUnload();
 
@@ -134,7 +134,7 @@ async function switchSite(newDomain: Domain, inNewTab = false) {
       : cleanSearch;
     const newUrl = `https://${subdomain}.youtube.com${pathname}${newSearch}${hash}`;
 
-    loggers.hotkey.info(`Switching to domain '${newDomain}' at ${newUrl}`);
+    loggers.hotkey.info(`Switching to domain "${newDomain}" at ${newUrl}`);
     if(inNewTab)
       openInNewTab(newUrl, true);
     else

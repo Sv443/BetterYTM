@@ -77,7 +77,7 @@ export async function ensurePluginPermissionsLoaded(): Promise<void> {
 /** Returns the permission integers from the {@linkcode pluginPermissionsStore} for the given plugin. */
 export function getPermStorePerms(def: PluginDefResolvable): [grantedPerms: number, requestedIntents: number] | undefined {
   if(!pluginPermissionsStoreLoaded)
-    throw new DatedError(`Couldn't get permissions for plugin '${getPluginKey(def)}' because the permissions store isn't loaded yet.`);
+    throw new DatedError(`Couldn't get permissions for plugin "${getPluginKey(def)}" because the permissions store isn't loaded yet.`);
   const storeData = pluginPermissionsStore.getData()?.[getPluginKey(def)];
   return storeData ? [storeData.granted, storeData.requested] : undefined;
 }

@@ -88,7 +88,7 @@ export function addSelectorListener<
     globservers[observerName].addListener(selector, options);
   }
   catch(err) {
-    loggers.observer.error(`Couldn't add listener to globserver '${observerName}':`, err);
+    loggers.observer.error(`Couldn't add listener to globserver "${observerName}":`, err);
   }
 }
 
@@ -97,7 +97,7 @@ function getEnableObsFn(observerName: ObserverName): () => void {
   return () => {
     const observer = globservers[observerName];
     observer.enable();
-    loggers.observer.log(`Enabled SelectorObserver instance '${observerName}' with base element:`, observer.baseElement);
+    loggers.observer.log(`Enabled SelectorObserver instance "${observerName}" with base element:`, observer.baseElement);
   };
 }
 
@@ -118,14 +118,14 @@ export function initObservers(cfg: FeatureConfig) {
    * @param name The unique name of the instance.
    * @param obs A reference to the instance, if it hasn't already been added to {@linkcode globservers}.
    */
-  const hookObsEvents = (name: ObserverName, obs?: SelectorObserver) => {
+  const hookObserverEvents = (name: ObserverName, obs?: SelectorObserver) => {
     if(!obs)
       obs = globservers[name];
     if(!obs)
-      throw new TypeError(`Couldn't find globserver instance with the name '${name}' in initObservers():trackObserver()`);
+      throw new TypeError(`Couldn't find globserver instance with the name "${name}" in initObservers():hookObserverEvents()`);
 
     const baseElem = typeof obs.baseElement === "string"
-      ? `'${obs.baseElement}'`
+      ? `"${obs.baseElement}"`
       : Logger.serializeElement(obs.baseElement);
 
     // re-enable performance flags after initialization is done:
@@ -138,13 +138,13 @@ export function initObservers(cfg: FeatureConfig) {
 
     obs.on("checked", () => {
       if(getFeature("verboseObservers"))
-        loggers.debug.log(`SelectorObserver with name '${name}' and base element ${baseElem} is checking for elements.`, LogLevel.Info);
+        loggers.debug.log(`SelectorObserver with name "${name}" and base element ${baseElem} is checking for elements.`, LogLevel.Info);
       recordObserverEvent(name, "checked");
     });
     obs.on("found", (data) => {
       const elements = data.elements instanceof NodeList ? [...data.elements].map(e => Logger.serializeElement(e)) : [Logger.serializeElement(data.elements)];
       if(getFeature("verboseObservers"))
-        loggers.debug.info(`SelectorObserver with name '${name}' and base element ${baseElem} found ${elements.length} ${autoPlural("element", elements)}:`, elements.join(", "), LogLevel.Info);
+        loggers.debug.info(`SelectorObserver with name "${name}" and base element ${baseElem} found ${elements.length} ${autoPlural("element", elements)}:`, elements.join(", "), LogLevel.Info);
       recordObserverEvent(name, "found", elements.length);
     });
   };
@@ -161,7 +161,7 @@ export function initObservers(cfg: FeatureConfig) {
       subtree: false,
     });
 
-    hookObsEvents("body");
+    hookObserverEvents("body");
     globservers.body.enable();
 
     //#region bytmDialogContainer
@@ -174,7 +174,7 @@ export function initObservers(cfg: FeatureConfig) {
       subtree: true,
     });
 
-    hookObsEvents("bytmDialogContainer");
+    hookObserverEvents("bytmDialogContainer");
     globservers.bytmDialogContainer.enable();
 
     switch(getDomain()) {
@@ -191,7 +191,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("browseResponse");
+      hookObserverEvents("browseResponse");
       globservers.body.addListener(browseResponseSelector, {
         listener: getEnableObsFn("browseResponse"),
       });
@@ -205,7 +205,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("searchPage");
+      hookObserverEvents("searchPage");
       globservers.body.addListener(searchPageSelector, {
         listener: getEnableObsFn("searchPage"),
       });
@@ -219,7 +219,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: false,
       });
 
-      hookObsEvents("navBar");
+      hookObserverEvents("navBar");
       globservers.body.addListener(navBarSelector, {
         listener: getEnableObsFn("navBar"),
       });
@@ -233,7 +233,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("mainPanel");
+      hookObserverEvents("mainPanel");
       globservers.body.addListener(mainPanelSelector, {
         listener: getEnableObsFn("mainPanel"),
       });
@@ -249,7 +249,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("sideBar");
+      hookObserverEvents("sideBar");
       globservers.body.addListener(sidebarSelector, {
         listener: getEnableObsFn("sideBar"),
       });
@@ -263,7 +263,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("sidePanel");
+      hookObserverEvents("sidePanel");
       globservers.body.addListener(sidePanelSelector, {
         listener: getEnableObsFn("sidePanel"),
       });
@@ -276,7 +276,7 @@ export function initObservers(cfg: FeatureConfig) {
         ...defaultObserverOptions,
       });
 
-      hookObsEvents("playerBar");
+      hookObserverEvents("playerBar");
       globservers.body.addListener(playerBarSelector, {
         listener: () => {
           globservers.playerBar.enable();
@@ -293,7 +293,7 @@ export function initObservers(cfg: FeatureConfig) {
         attributeFilter: ["title"],
       });
 
-      hookObsEvents("playerBarInfo");
+      hookObserverEvents("playerBarInfo");
       globservers.playerBar.addListener(playerBarInfoSelector, {
         listener: getEnableObsFn("playerBarInfo"),
       });
@@ -307,7 +307,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("playerBarMiddleButtons");
+      hookObserverEvents("playerBarMiddleButtons");
       globservers.playerBar.addListener(playerBarMiddleButtonsSelector, {
         listener: getEnableObsFn("playerBarMiddleButtons"),
       });
@@ -321,7 +321,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("playerBarRightControls");
+      hookObserverEvents("playerBarRightControls");
       globservers.playerBar.addListener(playerBarRightControls, {
         listener: getEnableObsFn("playerBarRightControls"),
       });
@@ -335,7 +335,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("popupContainer");
+      hookObserverEvents("popupContainer");
       globservers.body.addListener(popupContainerSelector, {
         listener: getEnableObsFn("popupContainer"),
       });
@@ -354,7 +354,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytGuide");
+      hookObserverEvents("ytGuide");
       globservers.body.addListener(ytGuideSelector, {
         listener: getEnableObsFn("ytGuide"),
       });
@@ -368,7 +368,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytdBrowse");
+      hookObserverEvents("ytdBrowse");
       globservers.body.addListener(ytdBrowseSelector, {
         listener: getEnableObsFn("ytdBrowse"),
       });
@@ -383,7 +383,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytAppHeader");
+      hookObserverEvents("ytAppHeader");
       globservers.ytdBrowse.addListener(ytAppHeaderSelector, {
         listener: getEnableObsFn("ytAppHeader"),
       });
@@ -398,7 +398,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytWatchFlexy");
+      hookObserverEvents("ytWatchFlexy");
       globservers.body.addListener(ytWatchFlexySelector, {
         listener: getEnableObsFn("ytWatchFlexy"),
       });
@@ -412,7 +412,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytWatchMetadata");
+      hookObserverEvents("ytWatchMetadata");
       globservers.ytWatchFlexy.addListener(ytWatchMetadataSelector, {
         listener: getEnableObsFn("ytWatchMetadata"),
       });
@@ -426,7 +426,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytMasthead");
+      hookObserverEvents("ytMasthead");
       globservers.body.addListener(mastheadSelector, {
         listener: getEnableObsFn("ytMasthead"),
       });
@@ -440,7 +440,7 @@ export function initObservers(cfg: FeatureConfig) {
         subtree: true,
       });
 
-      hookObsEvents("ytPopupContainer");
+      hookObserverEvents("ytPopupContainer");
       globservers.body.addListener(popupContainerSelector, {
         listener: getEnableObsFn("ytPopupContainer"),
       });

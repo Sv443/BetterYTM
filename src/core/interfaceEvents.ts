@@ -133,11 +133,11 @@ export function emitInterface<
     emitOnPlugins(type, undefined, ...detail);
     if(logEventsEnabled) {
       detail.length > 0 && detail?.[0]
-        ? loggers.interface.log(`Emitted interface event '${type}' with data:`, ...detail as unknown[])
-        : loggers.interface.log(`Emitted interface event '${type}' (without data)`);
+        ? loggers.interface.log(`Emitted interface event "${type}" with data:`, ...detail as unknown[])
+        : loggers.interface.log(`Emitted interface event "${type}" (without data)`);
     }
   }
   catch(err) {
-    loggers.interface.error(`Couldn't emit interface event '${type}' due to an error:\n`, err);
+    loggers.interface.error(`Couldn't emit interface event "${type}" due to an error:\n`, err);
   }
 }

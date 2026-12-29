@@ -196,7 +196,7 @@ export class BytmDialog extends NanoEmitter<BytmDialogEvents> {
       currentDialogId = openDialogs[0] ?? null;
       this.removeBgInert();
       this.close();
-      throw new Error(`A dialog with the same ID of '${this.id}' already exists and is open!`);
+      throw new Error(`A dialog with the same ID of "${this.id}" already exists and is open!`);
     }
 
     if(!this.isMounted())
@@ -207,7 +207,7 @@ export class BytmDialog extends NanoEmitter<BytmDialogEvents> {
     const dialogBg = document.querySelector<HTMLElement>(`#bytm-${this.id}-dialog-bg`);
 
     if(!dialogBg)
-      return loggers.dialog.warn(`Couldn't find background element for dialog with ID '${this.id}'`);
+      return loggers.dialog.warn(`Couldn't find background element for dialog with ID "${this.id}"`);
 
     dialogBg.style.visibility = "visible";
     dialogBg.style.display = "block";
@@ -236,7 +236,7 @@ export class BytmDialog extends NanoEmitter<BytmDialogEvents> {
     const dialogBg = document.querySelector<HTMLElement>(`#bytm-${this.id}-dialog-bg`);
 
     if(!dialogBg)
-      return loggers.dialog.warn(`Couldn't find background element for dialog with ID '${this.id}'`);
+      return loggers.dialog.warn(`Couldn't find background element for dialog with ID "${this.id}"`);
 
     dialogBg.style.visibility = "hidden";
     dialogBg.style.display = "none";

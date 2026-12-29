@@ -1,7 +1,6 @@
-import { roundFixed, fetchAdvanced, type Prettify, type Stringifiable } from "@sv443-network/userutils";
+import { roundFixed, fetchAdvanced, type Prettify, type Stringifiable, getterifyObj } from "@sv443-network/userutils";
 import type { ITunesAlbumObj, ITunesAPIResponse, RYDVotesObj, StyleResourceKey, VideoVotesObj } from "@/types.ts";
 import { getResourceUrl } from "@util/resourceUrl.ts";
-import { getterifyObj } from "@util/pure.ts";
 import { loggers } from "@util/logging.ts";
 import { getFeature } from "@/config.ts";
 
@@ -57,12 +56,12 @@ export function constructUrl(base: string, params: Record<string, Stringifiable 
 export function sendRequest<T = any>(details: Prettify<Omit<Tampermonkey.Request<T>, "onload" | "onerror" | "ontimeout" | "onabort">>): Promise<Tampermonkey.Response<T>> {
   return new Promise<Tampermonkey.Response<T>>((resolve, reject) => {
     const success = (val: Tampermonkey.Response<T>) => {
-      getFeature("logHttp") && loggers.xhr.log(`HTTP request '${details.method ?? "GET"} ${details.url}' succeeded with status ${val.status}:`, getterifyObj(val));
+      getFeature("logHttp") && loggers.xhr.log(`HTTP request "${details.method ?? "GET"} ${details.url}" succeeded with status ${val.status}:`, getterifyObj(val));
       resolve(val);
     };
 
     const failure = (err?: any) => {
-      const errStr = `HTTP request '${details.method ?? "GET"} ${details.url}' failed:`;
+      const errStr = `HTTP request "${details.method ?? "GET"} ${details.url}" failed:`;
       getFeature("logHttp") && loggers.xhr.error(errStr, err);
       reject(new Error(errStr, { cause: err }));
     };
@@ -87,7 +86,7 @@ export async function fetchCss(key: StyleResourceKey) {
     return css ?? undefined;
   }
   catch(err) {
-    loggers.xhr.error(`Couldn't fetch CSS resource with key '${key}' due to an error:`, err);
+    loggers.xhr.error(`Couldn't fetch CSS resource with key "${key}" due to an error:`, err);
     return undefined;
   }
 }
@@ -111,7 +110,7 @@ export async function fetchVideoVotes(videoID: string | null): Promise<VideoVote
     if(voteCache.has(videoID)) {
       const cached = voteCache.get(videoID)!;
       if(Date.now() - cached.timestamp < voteCacheTTL) {
-        loggers.xhr.info(`Returning cached video votes for video ID '${videoID}':`, cached);
+        loggers.xhr.info(`Returning cached video votes for video ID "${videoID}":`, cached);
         return cached;
       }
       else
@@ -139,7 +138,7 @@ export async function fetchVideoVotes(videoID: string | null): Promise<VideoVote
     };
     voteCache.set(votesObj.id, votesObj);
 
-    loggers.xhr.info(`Fetched video votes for watch ID '${videoID}':`, votesObj);
+    loggers.xhr.info(`Fetched video votes for watch ID "${videoID}":`, votesObj);
 
     return votesObj;
   }
@@ -164,7 +163,7 @@ export async function fetchITunesAlbumInfo(artist: string, album: string): Promi
       term: `${artist} ${album}`,
     });
 
-    loggers.xhr.log(`Fetching iTunes album info for '${artist} - ${album}' with URL: ${url}`);
+    loggers.xhr.log(`Fetching iTunes album info for "${artist} - ${album}" with URL: ${url}`);
 
     const req = await sendRequest({
       method: "GET",

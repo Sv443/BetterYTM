@@ -1,4 +1,4 @@
-import { openInNewTab, pureObj, type StringGen } from "@sv443-network/userutils";
+import { openInNewTab, type StringGen } from "@sv443-network/userutils";
 
 /**
  * Dependency-free helpers.  
@@ -73,44 +73,6 @@ export function isStringGen(val: unknown): val is StringGen {
     || typeof val === "function"
     || (typeof val === "object" && val !== null && "toString" in val && !val.toString().startsWith("[object"))
     || val instanceof Promise;
-}
-
-/** Makes the {@linkcode value} over- & underflow so it is always between {@linkcode min} and {@linkcode max}, if it's outside the range */
-export function overflowVal(value: number, min: number, max: number): number;
-/** Makes the {@linkcode value} over- & underflow so it is always between `0` and {@linkcode max}, if it's outside the range */
-export function overflowVal(value: number, max: number): number;
-/** Makes the {@linkcode value} over- & underflow so it is always in a certain range */
-export function overflowVal(value: number, minOrMax: number, max?: number): number {
-  const min = typeof max === "number" ? minOrMax : 0;
-  max = typeof max === "number" ? max : minOrMax;
-
-  if(min > max)
-    throw new RangeError("Parameter \"min\" can't be bigger than \"max\"");
-
-  if(isNaN(value) || isNaN(min) || isNaN(max) || !isFinite(value) || !isFinite(min) || !isFinite(max))
-    return NaN;
-
-  if(value >= min && value <= max)
-    return value;
-
-  const range = max - min + 1;
-  const wrappedValue = ((value - min) % range + range) % range + min;
-  return wrappedValue;
-}
-
-/** Transforms an object's own properties into getters that return the original values. */
-export function getterifyObj<TObj extends object>(obj: TObj, pure = false): TObj {
-  const newObj = (pure ? pureObj() : {}) as ReturnType<typeof getterifyObj<TObj>>;
-
-  for(const key in obj) {
-    Object.defineProperty(newObj, key, {
-      get: () => obj[key],
-      enumerable: true,
-      configurable: true,
-    });
-  }
-
-  return newObj;
 }
 
 /** Slices digits off the beginning of the given number {@linkcode n} */

@@ -1,11 +1,10 @@
-import { DataStore, GMStorageEngine, fetchAdvanced } from "@sv443-network/userutils";
+import { DataStore, GMStorageEngine, fetchAdvanced, getterifyObj } from "@sv443-network/userutils";
 import { compareVersions } from "compare-versions";
 import { registerStore } from "@/core/storeRegistry.ts";
 import { branch, mode, repo, scriptInfo } from "@/constants.ts";
 import { setInnerHtml } from "@util/dom.ts";
 import { loggers } from "@util/logging.ts";
 import { resourceAsString } from "@util/misc.ts";
-import { getterifyObj } from "@util/pure.ts";
 import { getDomain } from "@util/domain.ts";
 import { getStaticDataRef, setStaticData, type StaticData } from "@util/staticData.ts";
 import { resolveTranslatable, t } from "@util/translations.ts";
@@ -92,7 +91,7 @@ export async function getStaticData(): Promise<StaticData> {
     return setStaticData(defaultStaticData as StaticData);
   }
   catch(e) {
-    loggers.data.warn(`Failed to fetch remote static data from '${remoteDataUrl}' due to a recoverable error:`, e);
+    loggers.data.warn(`Failed to fetch remote static data from "${remoteDataUrl}" due to a recoverable error:`, e);
     loggers.data.info("Falling back to the bundled static data:", getterifyObj(defaultStaticData));
     return setStaticData(defaultStaticData as StaticData);
   }

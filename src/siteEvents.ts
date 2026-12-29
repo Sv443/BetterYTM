@@ -240,8 +240,8 @@ export function emitSiteEvent<TKey extends keyof SiteEventsMap>(key: TKey, ...ar
     const logEmit = () => {
       if(siteEventLoggingEnabled) {
         args.length > 0
-          ? loggers.siteEvent.log(`Emitted site event 'bytm:siteEvent:${key}' with ${args.length} ${autoPlural("argument", args)}:`, ...args)
-          : loggers.siteEvent.log(`Emitted site event 'bytm:siteEvent:${key}' (without data)`);
+          ? loggers.siteEvent.log(`Emitted site event "bytm:siteEvent:${key}" with ${args.length} ${autoPlural("argument", args)}:`, ...args)
+          : loggers.siteEvent.log(`Emitted site event "bytm:siteEvent:${key}" (without data)`);
       }
     };
 
@@ -253,7 +253,7 @@ export function emitSiteEvent<TKey extends keyof SiteEventsMap>(key: TKey, ...ar
         forceEmitSiteEvent(key, ...args);
         logEmit();
         if(Date.now() - startTs > 500)
-          loggers.siteEvent.warn(`Slow siteEvent '${key}'! - took ${Date.now() - startTs}ms from initial emit to "bytm:ready"`);
+          loggers.siteEvent.warn(`Slow siteEvent "${key}"! - took ${Date.now() - startTs}ms from initial emit to "bytm:ready"`);
       }, { once: true });
       return;
     }

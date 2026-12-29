@@ -69,7 +69,7 @@ export async function getBestThumbnailUrl(videoID: string) {
         response = await sendRequest({ url, method: "HEAD", timeout: 6_000 });
       }
       catch(err) {
-        loggers.misc.error(`Error while sending HEAD request to thumbnail URL for video ID '${videoID}' with quality '${quality}':`, err);
+        loggers.misc.error(`Error while sending HEAD request to thumbnail URL for video ID "${videoID}" with quality "${quality}":`, err);
         void err;
       }
       if(response && response.status < 300 && response.status >= 200)
@@ -77,7 +77,7 @@ export async function getBestThumbnailUrl(videoID: string) {
     }
   }
   catch(err) {
-    throw new Error(`Couldn't get thumbnail URL for video ID '${videoID}': ${err}`, { cause: err });
+    throw new Error(`Couldn't get thumbnail URL for video ID "${videoID}": ${err}`, { cause: err });
   }
 }
 
@@ -335,7 +335,7 @@ export async function resourceAsString(resourceKey: ResourceKey | "_", options?:
 
   try {
     if(!resourceUrl)
-      throw new Error(`Couldn't find URL for resource '${resourceKey}'`);
+      throw new Error(`Couldn't find URL for resource "${resourceKey}"`);
 
     logResourceFetch(resourceKey);
     const res = await fetchAdvanced(resourceUrl, {
@@ -344,7 +344,7 @@ export async function resourceAsString(resourceKey: ResourceKey | "_", options?:
     });
 
     if(!res.ok)
-      throw new Error(`Couldn't fetch resource '${resourceKey}' at URL '${resourceUrl}' with status ${res.status} (${res.statusText})`);
+      throw new Error(`Couldn't fetch resource "${resourceKey}" at URL "${resourceUrl}" with status ${res.status} (${res.statusText})`);
 
     const str = await res.text();
 
@@ -354,7 +354,7 @@ export async function resourceAsString(resourceKey: ResourceKey | "_", options?:
     return str;
   }
   catch(err) {
-    loggers.misc.error(`Couldn't fetch resource '${resourceKey}' as string from URL '${resourceUrl}' due to an error:`, err);
+    loggers.misc.error(`Couldn't fetch resource "${resourceKey}" as string from URL "${resourceUrl}" due to an error:`, err);
     return null;
   }
 }

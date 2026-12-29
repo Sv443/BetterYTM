@@ -209,11 +209,11 @@ export async function registerPluginInternal(def: PluginDef, isDev = false): Pro
     const isDevPlugin = getPluginKey(def) === devPluginKey;
 
     if(registeredPlugins.has(plKey))
-      throw new PluginError(`Failed to register plugin '${plKey}': Plugin with the same name and namespace is already registered`);
+      throw new PluginError(`Failed to register plugin "${plKey}": Plugin with the same name and namespace is already registered`);
 
     const validationErrors = validatePluginDef(def);
     if(validationErrors)
-      throw new PluginError(`Failed to register plugin${def?.plugin?.name ? ` '${def?.plugin?.name}'` : ""} with invalid definition:\n- ${validationErrors.join("\n- ")}`);
+      throw new PluginError(`Failed to register plugin${def?.plugin?.name ? ` "${def?.plugin?.name}"` : ""} with invalid definition:\n- ${validationErrors.join("\n- ")}`);
 
     const requestedIntents = defToIntentsBitSet(def);
     const permStoreEntry = getPermStorePerms(def);
@@ -244,7 +244,7 @@ export async function registerPluginInternal(def: PluginDef, isDev = false): Pro
       array: parseBitSetEnumArray(grantedPermsInt, PluginIntent as unknown as BitSetTSEnum),
     };
 
-    loggers.plugin.info(`Registered plugin '${plKey}'`, LogLevel.Info);
+    loggers.plugin.info(`Registered plugin "${plKey}"`, LogLevel.Info);
 
     setTimeout(() => emitOnPlugins("pluginRegistered", (d) => sameDef(d, def), pluginDefToInfo(def)!), 0);
 
@@ -256,7 +256,7 @@ export async function registerPluginInternal(def: PluginDef, isDev = false): Pro
     };
   }
   catch(err) {
-    loggers.plugin.error(`Failed to register plugin '${getPluginKey(def)}':`, err instanceof PluginError ? err : new PluginError(String(err)));
+    loggers.plugin.error(`Failed to register plugin "${getPluginKey(def)}":`, err instanceof PluginError ? err : new PluginError(String(err)));
     throw err;
   }
 }
@@ -538,7 +538,7 @@ export function validatePluginDef(pluginDef: Partial<PluginDef>) {
     errors.push(t("plugin_validation_error.no_property", jsonPath, type));
 
   const addInvalidPropErr = (jsonPath: string, value: string, examples: string[]) =>
-    errors.push(tp("plugin_validation_error.invalid_property", examples, jsonPath, value, `'${examples.join("', '")}'`));
+    errors.push(tp("plugin_validation_error.invalid_property", examples, jsonPath, value, `"${examples.join("\", \"")}"`));
 
   // def.plugin and its properties:
   typeof pluginDef.plugin !== "object" && addNoPropErr("plugin", "object");

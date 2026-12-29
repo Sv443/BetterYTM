@@ -432,7 +432,7 @@ export async function mountCfgMenu() {
         return headerElem;
       }
       catch(err) {
-        loggers.configMenu.error(`Error while creating sidenav header for category '${headerId}':`, err);
+        loggers.configMenu.error(`Error while creating sidenav header for category "${headerId}":`, err);
       }
     };
 
@@ -520,7 +520,7 @@ export async function mountCfgMenu() {
 
       try {
         const fmt = (val: unknown) => typeof val === "object" ? JSON.stringify(val) : String(val);
-        loggers.configMenu.info(`Feature config changed at key '${key}'${valueHidden ? "" : `, from value '${fmt(initialVal)}' to '${fmt(newVal)}'`}`);
+        loggers.configMenu.info(`Feature config changed at key "${key}"${valueHidden ? "" : `, from value "${fmt(initialVal)}" to "${fmt(newVal)}"`}`);
 
         const featConf = structuredClone(getFeatures()) as FeatureConfig;
 
@@ -788,7 +788,7 @@ export async function mountCfgMenu() {
               });
             }
             else {
-              loggers.configMenu.error(`Couldn't create help button SVG element for feature '${featKey}'`);
+              loggers.configMenu.error(`Couldn't create help button SVG element for feature "${featKey}"`);
             }
           }
 
@@ -1301,7 +1301,7 @@ export async function mountCfgMenu() {
 
           const svgContent = await resourceAsString(resourceKey);
           if(!svgContent) {
-            loggers.configMenu.error(`Couldn't create mode display element for mode '${id}' because the resource '${resourceKey}' couldn't be loaded.`);
+            loggers.configMenu.error(`Couldn't create mode display element for mode "${id}" because the resource "${resourceKey}" couldn't be loaded.`);
             continue;
           }
           setInnerHtml(modeDisplayWrapperEl, svgContent);

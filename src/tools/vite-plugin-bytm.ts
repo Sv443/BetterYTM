@@ -437,7 +437,7 @@ async function getResourceDirectives(ref: string, options: BtymPluginOptions): P
         resourcesHashed[name] = { path: getResourceUrl(path, entryRef, options), ref: entryRef, hash: await getFileHash(path) };
       }
       catch(err) {
-        console.warn(styleText("yellow", `Couldn't add hashed resource '${name}':`), err);
+        console.warn(styleText("yellow", `Couldn't add hashed resource "${name}":`), err);
       }
     };
 
@@ -508,7 +508,7 @@ function getRequireEntry(entry: RequireObjPkg): string {
   };
 
   if(!(entry.pkgName in deps))
-    throw new Error(`Library '${entry.pkgName}' (referenced in 'assets/require.json') not found in package.json's dependencies or devDependencies`);
+    throw new Error(`Library "${entry.pkgName}" (referenced in "assets/require.json") not found in package.json's dependencies or devDependencies`);
 
   const version = deps[entry.pkgName].replace(/[^0-9.]/g, "");
   return `// @require           ${baseUrl}${entry.pkgName}@${version}${entry.path ? `${entry.path.startsWith("/") ? "" : "/"}${entry.path}` : ""}`;
@@ -533,7 +533,7 @@ async function getLinkedPkgs(): Promise<string> {
       retStr += `\n// <link ${entry.pkgName}>\n${trimmedScript}\n// </link ${entry.pkgName}>\n\n`;
     }
     catch(err) {
-      console.error(`Couldn't read linked package at '${entry.link}':`, err);
+      console.error(`Couldn't read linked package at "${entry.link}":`, err);
       process.exit(1);
     }
   }

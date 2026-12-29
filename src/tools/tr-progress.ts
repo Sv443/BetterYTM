@@ -140,7 +140,7 @@ ${lines.join("\n")}\n
     .replace(/<!--#{{TR_MISSING_KEYS}}-->/m, missingKeys.length > 0 ? missingKeys.join("\n") : "No missing keys");
   await writeFile(join(trDir, "README.md"), readmeCont);
 
-  console.log(`\n${styleText("green", "Finished updating translation progress")} - updated file at '${relative(rootDir, join(trDir, "README.md"))}'\n`);
+  console.log(`\n${styleText("green", "Finished updating translation progress")} - updated file at "${relative(rootDir, join(trDir, "README.md"))}"\n`);
 
   setImmediate(() => exit(0));
 }

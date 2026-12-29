@@ -99,10 +99,10 @@ export async function initTranslations(locale: TrLocale) {
 
     tr.addTranslations(locale, { ...meta, ...trans });
 
-    loggers.translation.info(`Loaded translations for locale '${locale}'`);
+    loggers.translation.info(`Loaded translations for locale "${locale}"`);
   }
   catch(err) {
-    const errStr = `Couldn't load translations for locale '${locale}'`;
+    const errStr = `Couldn't load translations for locale "${locale}"`;
     loggers.translation.error(errStr, err);
     throw new Error(errStr, { cause: err });
   }
@@ -114,10 +114,10 @@ export async function fetchTranslationResource(locale: TrLocale) {
   const res = await fetchAdvanced(url);
   const bodyTxt = await res.text();
 
-  getFeature("logHttp") && loggers.translation.log(`Fetched translation resource for locale '${locale}' with status ${res.status}`);
+  getFeature("logHttp") && loggers.translation.log(`Fetched translation resource for locale "${locale}" with status ${res.status}`);
 
   if(res.status < 200 || res.status >= 300)
-    throw new Error(`Failed to fetch translation resource for locale '${locale}'`);
+    throw new Error(`Failed to fetch translation resource for locale "${locale}"`);
   return JSON.parse(bodyTxt) as { base?: TrLocale } & typeof tr_enUS; // since en-US keys are merged in, this assertion is safe
 }
 
@@ -168,7 +168,7 @@ export function tp(key: TFuncKey, num: number | unknown[] | NodeList, ...args: T
 /** Returns the translated string for the given key in the specified locale, after optionally inserting positional arguments into 1-indexed `%n` placeholders. */
 export function tl(locale: TrLocale, key: TFuncKey, ...args: TrArg[]) {
   if(locale === "en-US")
-    hasKeyFor(locale, key).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key '${key}' not found for locale 'en-US' - expect random errors!`)).catch(() => void 0);
+    hasKeyFor(locale, key).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key "${key}" not found for locale "en-US" - expect random errors!`)).catch(() => void 0);
 
   devMarkTrKeyUsed(key);
 
@@ -188,7 +188,7 @@ export function tlp(locale: TrLocale, key: TFuncKey, num: number | unknown[] | N
   devMarkTrKeyUsed(tlKey);
 
   if(locale === "en-US")
-    hasKeyFor(locale, tlKey).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key '${key}' not found for locale 'en-US' - expect random errors!`)).catch(() => void 0);
+    hasKeyFor(locale, tlKey).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key "${key}" not found for locale "en-US" - expect random errors!`)).catch(() => void 0);
 
   const trans = tl(locale, tlKey, ...args);
 

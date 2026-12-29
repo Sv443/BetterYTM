@@ -30,7 +30,7 @@ async function jsonSchemas(): Promise<TaskResult> {
 
   const hash = await getLastCommitSha();
 
-  !silent && console.log(styleText("gray", `Setting JSON schemas to hash '${hash}'...`));
+  !silent && console.log(styleText("gray", `Setting JSON schemas to hash "${hash}"...`));
 
   try {
     for(const jsonRootDir of jsonRootDirs) {
@@ -55,7 +55,7 @@ async function jsonSchemas(): Promise<TaskResult> {
           }
         }
         catch(err) {
-          throw new Error(`Error while updating JSON schema at path '${relPath}':`, ...(err instanceof Error ? [{ cause: err }] as const : [] as const));
+          throw new Error(`Error while updating JSON schema at path "${relPath}":`, ...(err instanceof Error ? [{ cause: err }] as const : [] as const));
         }
       }
     }

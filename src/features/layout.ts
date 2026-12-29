@@ -1,4 +1,4 @@
-import { addParent, DataStore, autoPlural, debounce, fetchAdvanced, GMStorageEngine, isDomLoaded, preloadImages } from "@sv443-network/userutils";
+import { addParent, DataStore, autoPlural, debounce, fetchAdvanced, GMStorageEngine, isDomLoaded, preloadImages, overflowVal } from "@sv443-network/userutils";
 import { registerStore } from "@/core/storeRegistry.ts";
 import { getFeature, getFeatures } from "@/config.ts";
 import { forceEmitSiteEvent, siteEvents } from "@/siteEvents.ts";
@@ -7,7 +7,7 @@ import { featInfo } from "@feat/featInfo.ts";
 import { sanitizeArtists, sanitizeSong } from "@feat/lyricsSanitize.ts";
 import { formatNumber, getBestThumbnailUrl, resourceAsString, scrollToCurrentSongInQueue } from "@util/misc.ts";
 import { getResourceUrl } from "@util/resourceUrl.ts";
-import { getWatchId, openInTab, overflowVal } from "@util/pure.ts";
+import { getWatchId, openInTab } from "@util/pure.ts";
 import { getDomain } from "@util/domain.ts";
 import { addStyleFromResource, setGlobalCssVar, preventEvents, getCurrentMediaType, getLikeDislikeBtns, getVideoTime, setInnerHtml, waitVideoElementReady } from "@util/dom.ts";
 import { loggers } from "@util/logging.ts";
@@ -843,13 +843,13 @@ export async function initThumbnailOverlay() {
 
             if(thumbUrl) {
               loggers.layout.log(`Successfully resolved artwork${albumName
-                ? ` for '${primaryArtist} - ${albumName}'`
+                ? ` for "${primaryArtist} - ${albumName}"`
                 : ". Couldn't find album name, defaulting to best available YT thumbnail"
               }: ${thumbUrl}`);
               setThumbOverlayUrl(bestNativeThumbUrl ?? thumbUrl, thumbUrl);
             }
             else
-              loggers.layout.warn(`Couldn't get thumbnail URL for album '${primaryArtist} - ${albumName}' or video with ID '${videoID}'`);
+              loggers.layout.warn(`Couldn't get thumbnail URL for album "${primaryArtist} - ${albumName}" or video with ID "${videoID}"`);
           },
         });
       }
@@ -1017,13 +1017,13 @@ async function getBestITunesAlbumMatch(videoId: string, artistsRaw: string, albu
         created: Date.now(),
       };
       entries.push(entry);
-      loggers.layout.log(`Added album artwork template URL for '${artist} - ${albumRaw}' (or video with ID '${videoId}') to cache:`, match.artworkUrl100);
+      loggers.layout.log(`Added album artwork template URL for "${artist} - ${albumRaw}" (or video with ID "${videoId}") to cache:`, match.artworkUrl100);
       emitInterface("bytm:artworkCacheEntryAdded", { album: albumRaw, artist, entry });
       await artCacheStore.setData({ entries });
     }
   }
   else 
-    loggers.layout.warn(`The iTunes API yielded no album info for '${artist} - ${albumRaw}', defaulting to regular YT thumbnail`);
+    loggers.layout.warn(`The iTunes API yielded no album info for "${artist} - ${albumRaw}", defaulting to regular YT thumbnail`);
 
   return match;
 }

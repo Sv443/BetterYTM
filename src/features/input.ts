@@ -81,7 +81,7 @@ export async function initArrowKeySkip() {
     if(evt.code === "ArrowLeft")
       skipBy *= -1;
 
-    loggers.input.log(`Captured arrow key '${evt.code}' - skipping by ${skipBy} seconds`);
+    loggers.input.log(`Captured arrow key "${evt.code}" - skipping by ${skipBy} seconds`);
 
     const vidElem = getVideoElement();
 
@@ -115,7 +115,7 @@ function handleVolumeKeyPress(evt: KeyboardEvent) {
     sliderEl.value = String(newVol);
     sliderEl.dispatchEvent(new Event("change", { bubbles: true }));
 
-    loggers.input.log(`Captured key '${evt.code}' - changed volume to ${newVol}%`);
+    loggers.input.log(`Captured key "${evt.code}" - changed volume to ${newVol}%`);
   }
 }
 
@@ -140,7 +140,7 @@ export async function initFrameSkip() {
     const newTime = vid.currentTime + getFeature("frameSkipAmount") * (evt.code === "Comma" ? -1 : 1);
     vid.currentTime = clamp(newTime, 0, vid.duration);
 
-    loggers.input.log(`Captured key '${evt.code}' and skipped to ${Math.floor(newTime / 60)}m ${(newTime % 60).toFixed(1)}s (${Math.floor(newTime * 1000 % 1000)}ms)`);
+    loggers.input.log(`Captured key "${evt.code}" and skipped to ${Math.floor(newTime / 60)}m ${(newTime % 60).toFixed(1)}s (${Math.floor(newTime * 1000 % 1000)}ms)`);
   });
 
   loggers.input.log("Added frame skip key press listener");

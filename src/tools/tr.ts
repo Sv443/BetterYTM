@@ -37,7 +37,7 @@ async function run() {
     for(const [id, { names, run }] of Object.entries(commands)) {
       if(names.find(n => n === argp[0])) {
         foundCmd = true;
-        console.log(styleText("blue", `Running '${id}' command...`));
+        console.log(styleText("blue", `Running "${id}" command...`));
         await run(argv, argp);
       }
     }

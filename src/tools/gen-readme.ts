@@ -37,7 +37,7 @@ async function run() {
   ];
 
   for(const { path, content } of readmeFiles) {
-    console.info(`Generating '${path}'...`);
+    console.info(`Generating "${path}"...`);
 
     const result = await modifyReadme(content.split(/\r?\n/gm), changes, path);
 

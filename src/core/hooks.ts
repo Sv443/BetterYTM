@@ -30,7 +30,7 @@ const impls = new Map<keyof LateBindings, unknown>();
 /** Registers an implementation for the given key. Called once per key, from {@linkcode "@/bindings.ts"}. */
 export function provide<TKey extends keyof LateBindings>(key: TKey, impl: LateBindings[TKey]): void {
   if(impls.has(key))
-    throw new Error(`Late binding '${key}' was already provided`);
+    throw new Error(`Late binding "${key}" was already provided`);
   impls.set(key, impl);
 }
 
@@ -43,6 +43,6 @@ export function tryUse<TKey extends keyof LateBindings>(key: TKey): LateBindings
 export function use<TKey extends keyof LateBindings>(key: TKey): LateBindings[TKey] {
   const impl = impls.get(key);
   if(!impl)
-    throw new Error(`Late binding '${key}' is not available yet`);
+    throw new Error(`Late binding "${key}" is not available yet`);
   return impl as LateBindings[TKey];
 }

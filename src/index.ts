@@ -139,7 +139,7 @@ function preInit() {
       initBeforeUnloadHook();
 
 
-    // use rawConsts to make sure vite doesn't treeshake it away (no, I tried `void` already and it doesn't work):
+    // use rawConsts to make sure vite doesn't treeshake it away (yes, I tried `void` already and it doesn't work):
     if(typeof rawConsts !== "object")
       loggers.init.error("rawConsts is not an object??????? (this doesn't actually break the script, but it's still funny it happened)");
       
@@ -164,7 +164,7 @@ async function init() {
     setLogLevel(features.logLevel);
 
     const sesId = getSessionId();
-    loggers.init.info(`Session started with ID '${sesId === null ? "(Error: sessionStorage not available)" : sesId}'`);
+    loggers.init.info(`Session started with ID "${sesId === null ? "(Error: sessionStorage not available)" : sesId}"`);
 
     // resource cache:
     const endResCacheDur = measureInitDuration("initResourceCache");
