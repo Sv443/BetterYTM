@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@6f3ddbf29/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@b56f458d7/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -134,11 +134,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Mon, 28 Dec 2026 23:47:03 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Tue, 29 Dec 2026 22:32:04 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 6f3ddbf29                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ b56f458d7                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ osGK3siV2mN0                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ QmkT415rdFx6                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -200,7 +200,7 @@
 	var impls = /* @__PURE__ */ new Map();
 	/** Registers an implementation for the given key. Called once per key, from {@linkcode "@/bindings.ts"}. */
 	function provide(key, impl) {
-		if (impls.has(key)) throw new Error(`Late binding '${key}' was already provided`);
+		if (impls.has(key)) throw new Error(`Late binding "${key}" was already provided`);
 		impls.set(key, impl);
 	}
 	/** Best-effort access - returns undefined while the implementation isn't registered yet, so use it with `?.()` */
@@ -210,7 +210,7 @@
 	/** Throwing access - only safe once the init phase that registers {@linkcode key} has run */
 	function use(key) {
 		const impl = impls.get(key);
-		if (!impl) throw new Error(`Late binding '${key}' is not available yet`);
+		if (!impl) throw new Error(`Late binding "${key}" is not available yet`);
 		return impl;
 	}
 	//#endregion
@@ -287,9 +287,9 @@
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "6f3ddbf29";
+	var buildNumber$1 = "b56f458d7";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798501623291;
+	var buildTimestamp = 1798583524756;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -626,7 +626,7 @@
 	/** Sets the current log level across all Logger instances. 0 = Debug, 1 = Info */
 	function setLogLevel(level) {
 		setGlobalProp("logLevel", level);
-		if (Logger.curLogLevel !== level) loggers.misc.log(`Set the log level to '${LogLevel[level]}' (${level})`);
+		if (Logger.curLogLevel !== level) loggers.misc.log(`Set the log level to "${LogLevel[level]}" (${level})`);
 		Logger.curLogLevel = level;
 	}
 	/** Error class for errors thrown by the lyrics fetching functions - extends {@linkcode DatedError} */
@@ -771,7 +771,7 @@
 				}
 			})();
 		}
-		loggers.misc.warn(`Couldn't get blob URL nor external URL for the resource '${name}', attempting to use base64-encoded data: URI fallback`);
+		loggers.misc.warn(`Couldn't get blob URL nor external URL for the resource "${name}", attempting to use base64-encoded data: URI fallback`);
 		return await GM.getResourceUrl(name, false);
 	}
 	//#endregion
@@ -840,7 +840,7 @@
 	}
 	/** Returns the permission integers from the {@linkcode pluginPermissionsStore} for the given plugin. */
 	function getPermStorePerms(def) {
-		if (!pluginPermissionsStoreLoaded) throw new _sv443_network_userutils.DatedError(`Couldn't get permissions for plugin '${getPluginKey(def)}' because the permissions store isn't loaded yet.`);
+		if (!pluginPermissionsStoreLoaded) throw new _sv443_network_userutils.DatedError(`Couldn't get permissions for plugin "${getPluginKey(def)}" because the permissions store isn't loaded yet.`);
 		const storeData = pluginPermissionsStore.getData()?.[getPluginKey(def)];
 		return storeData ? [storeData.granted, storeData.requested] : void 0;
 	}
@@ -907,9 +907,9 @@
 		try {
 			unsafeWindow.dispatchEvent(new CustomEvent(type, { detail: detail?.[0] ?? void 0 }));
 			emitOnPlugins(type, void 0, ...detail);
-			if (logEventsEnabled) detail.length > 0 && detail?.[0] ? loggers.interface.log(`Emitted interface event '${type}' with data:`, ...detail) : loggers.interface.log(`Emitted interface event '${type}' (without data)`);
+			if (logEventsEnabled) detail.length > 0 && detail?.[0] ? loggers.interface.log(`Emitted interface event "${type}" with data:`, ...detail) : loggers.interface.log(`Emitted interface event "${type}" (without data)`);
 		} catch (err) {
-			loggers.interface.error(`Couldn't emit interface event '${type}' due to an error:\n`, err);
+			loggers.interface.error(`Couldn't emit interface event "${type}" due to an error:\n`, err);
 		}
 	}
 	//#endregion
@@ -2331,9 +2331,9 @@
 				...meta,
 				...trans
 			});
-			loggers.translation.info(`Loaded translations for locale '${locale}'`);
+			loggers.translation.info(`Loaded translations for locale "${locale}"`);
 		} catch (err) {
-			const errStr = `Couldn't load translations for locale '${locale}'`;
+			const errStr = `Couldn't load translations for locale "${locale}"`;
 			loggers.translation.error(errStr, err);
 			throw new Error(errStr, { cause: err });
 		}
@@ -2342,8 +2342,8 @@
 	async function fetchTranslationResource(locale) {
 		const res = await (0, _sv443_network_userutils.fetchAdvanced)(await getResourceUrl(`trans-${locale}`));
 		const bodyTxt = await res.text();
-		getFeature("logHttp") && loggers.translation.log(`Fetched translation resource for locale '${locale}' with status ${res.status}`);
-		if (res.status < 200 || res.status >= 300) throw new Error(`Failed to fetch translation resource for locale '${locale}'`);
+		getFeature("logHttp") && loggers.translation.log(`Fetched translation resource for locale "${locale}" with status ${res.status}`);
+		if (res.status < 200 || res.status >= 300) throw new Error(`Failed to fetch translation resource for locale "${locale}"`);
 		return JSON.parse(bodyTxt);
 	}
 	/** Sets the new locale to use in translations. */
@@ -2383,7 +2383,7 @@
 	}
 	/** Returns the translated string for the given key in the specified locale, after optionally inserting positional arguments into 1-indexed `%n` placeholders. */
 	function tl(locale, key, ...args) {
-		if (locale === "en-US") hasKeyFor(locale, key).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key '${key}' not found for locale 'en-US' - expect random errors!`)).catch(() => void 0);
+		if (locale === "en-US") hasKeyFor(locale, key).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key "${key}" not found for locale "en-US" - expect random errors!`)).catch(() => void 0);
 		devMarkTrKeyUsed(key);
 		return _sv443_network_userutils.tr.for(locale, key, ...args);
 	}
@@ -2396,7 +2396,7 @@
 		if (typeof num !== "number") num = num.length;
 		const tlKey = `${key}-${num === 1 ? "1" : "n"}`;
 		devMarkTrKeyUsed(tlKey);
-		if (locale === "en-US") hasKeyFor(locale, tlKey).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key '${key}' not found for locale 'en-US' - expect random errors!`)).catch(() => void 0);
+		if (locale === "en-US") hasKeyFor(locale, tlKey).then((hasKey) => !hasKey && loggers.translation.warn(`Translation key "${key}" not found for locale "en-US" - expect random errors!`)).catch(() => void 0);
 		const trans = tl(locale, tlKey, ...args);
 		if (trans === key) return t(key, ...args);
 		return trans;
@@ -2447,26 +2447,6 @@
 	function getOS() {
 		if (navigator.userAgent.match(/mac(\s?os|intel)/i)) return "mac";
 		return "other";
-	}
-	/** Makes the {@linkcode value} over- & underflow so it is always in a certain range */
-	function overflowVal(value, minOrMax, max) {
-		const min = typeof max === "number" ? minOrMax : 0;
-		max = typeof max === "number" ? max : minOrMax;
-		if (min > max) throw new RangeError("Parameter \"min\" can't be bigger than \"max\"");
-		if (isNaN(value) || isNaN(min) || isNaN(max) || !isFinite(value) || !isFinite(min) || !isFinite(max)) return NaN;
-		if (value >= min && value <= max) return value;
-		const range = max - min + 1;
-		return ((value - min) % range + range) % range + min;
-	}
-	/** Transforms an object's own properties into getters that return the original values. */
-	function getterifyObj(obj, pure = false) {
-		const newObj = pure ? (0, _sv443_network_userutils.pureObj)() : {};
-		for (const key in obj) Object.defineProperty(newObj, key, {
-			get: () => obj[key],
-			enumerable: true,
-			configurable: true
-		});
-		return newObj;
 	}
 	/** Slices digits off the beginning of the given number {@linkcode n} */
 	function sliceNum(n, count) {
@@ -2538,7 +2518,7 @@
 		}],
 		alerts: [],
 		strings: { "ytm_platform_logo_svg_url": "https://music.youtube.com/img/on_platform_logo_dark.svg" },
-		selectors: /* @__PURE__ */ JSON.parse("{\"generic\":{\"app\":{\"yt\":\"ytd-app\",\"ytm\":\"ytmusic-app\"},\"appHeader\":{\"ytm\":\"ytmusic-header-renderer\"},\"navBar\":{\"yt\":\"#masthead-container\",\"ytm\":\"ytmusic-nav-bar\"},\"player\":{\"ytm\":\"ytmusic-player#player\"},\"playerMedia\":{\"ytm\":\"ytmusic-player #song-media-window\"},\"video\":{\"yt\":\"ytd-player #shorts-player video, ytd-player #movie_player video\",\"ytm\":\"ytmusic-player video\"},\"pageHeaderContainer_sub_ytAppHeader\":{\"yt\":\"#channel-header-container, #page-header, #page-header-container\"},\"browseResponseHeader_sub_browseResponse\":{\"ytm\":\"ytmusic-browse-response #header.ytmusic-browse-response\"},\"playlistPopup_sub_popupContainer\":{\"yt\":\"tp-yt-iron-dropdown[prevent-autonav=true]\",\"ytm\":\"tp-yt-paper-dialog\"},\"playlistPopupMainContainer_sub_popupContainer\":{\"yt\":\"yt-contextual-sheet-layout > .ytContextualSheetLayoutContentContainer\",\"ytm\":\"#playlists, #contents\"}},\"layout\":{\"navBarLogoContent\":{\"ytm\":\"ytmusic-logo a\"},\"navBarLogoPath\":{\"ytm\":\"svg > g > path\"},\"navbarSettingsButton\":{\"yt\":\"ytd-topbar-menu-button-renderer > button\",\"ytm\":\"ytmusic-nav-bar ytmusic-settings-button button\"},\"sidebarItems_sub_sidebar\":{\"ytm\":\"ytmusic-guide-entry-renderer tp-yt-paper-item\"},\"sidebarItemRenderers_sub_sidebar\":{\"ytm\":\"#contentContainer #guide-content #items ytmusic-guide-entry-renderer\"},\"miniSidebarContainer\":{\"ytm\":\"#mini-guide ytmusic-guide-renderer ytmusic-guide-section-renderer #items ytmusic-guide-entry-renderer\"},\"listItemLeftItems_sub_listItem\":{\"ytm\":\".left-items\"},\"listItemTitle_sub_listItem\":{\"ytm\":\".title-column .title a\"},\"listItem_homePage\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-carousel-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_watchPageRelated\":{\"ytm\":\"ytmusic-tab-renderer[page-type=\\\"MUSIC_PAGE_TYPE_TRACK_RELATED\\\"] ytmusic-responsive-list-item-renderer\"},\"listItem_playlists\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_genericShelves\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"genericSongListItems\":{\"ytm\":\"ytmusic-responsive-list-item-renderer, .card-content-container\"},\"genericSongListItemPlayButton_sub_listItem\":{\"ytm\":\"ytmusic-play-button-renderer\"},\"playerBarSubtitleContainer\":{\"ytm\":\".content-info-wrapper .subtitle yt-formatted-string\"},\"playerBarSubtitleAnchors_sub_playerBarInfo\":{\"ytm\":\".subtitle > yt-formatted-string a, .subtitle > yt-formatted-string span\"},\"popupListItemContainer_sub_popupContainer\":{\"yt\":\"yt-sheet-view-model .ytContextualSheetLayoutContentContainer yt-list-view-model\",\"ytm\":\"ytmusic-add-to-playlist-renderer #playlists\"},\"popupListItemsAll_sub_popupContainer\":{\"yt\":\"yt-list-view-model > toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"queueHeaderButtons_sub_sidePanel\":{\"ytm\":\"ytmusic-tab-renderer ytmusic-queue-header-renderer #buttons\"},\"queueHeaderRenderer_sub_sidePanel\":{\"ytm\":\"ytmusic-queue-header-renderer\"},\"sharePanel\":{\"yt\":\"yt-unified-share-panel-renderer\",\"ytm\":\"tp-yt-paper-dialog ytmusic-unified-share-panel-renderer\"},\"sharePanelInput_sub_sharePanel\":\"input#share-url\",\"ytmConfigMenuOptionContainer\":{\"ytm\":\"tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container\"},\"ytConfigMenuOptionContainerChild\":{\"yt\":\"ytd-active-account-header-renderer #channel-container #account-name\"},\"ytConfigMenuOptionContainerParent\":{\"yt\":\"ytd-multi-page-menu-renderer\"},\"ytConfigMenuOptionContainerSubsection\":{\"yt\":\"#container #sections yt-multi-page-menu-section-renderer:nth-of-type(4) #items\"}},\"watchPage\":{\"channelName\":{\"yt\":\"/* regular: */ #owner ytd-channel-name yt-formatted-string a, /* collab vids: */ #owner ytd-video-owner-renderer yt-attributed-string a\",\"ytm\":\"ytmusic-player-bar .content-info-wrapper .subtitle a.yt-formatted-string[href]\"},\"votesRenderer\":{\"yt\":\"ytd-watch-metadata segmented-like-dislike-button-view-model\",\"ytm\":\".middle-controls-buttons ytmusic-like-button-renderer\"},\"votesRendererShorts\":{\"yt\":\"reel-action-bar-view-model\"},\"likeBtn\":{\"yt\":\"#actions ytd-menu-renderer like-button-view-model button\",\"ytm\":\"ytmusic-like-button-renderer #button-shape-like\"},\"likeBtnShorts\":{\"yt\":\"like-button-view-model button\"},\"likeBtnRenderer\":{\"ytm\":\"ytmusic-like-button-renderer#like-button-renderer\"},\"likeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-like\"},\"dislikeBtn\":{\"ytm\":\"ytmusic-like-button-renderer #button-shape-dislike\"},\"dislikeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-dislike\"},\"dislikeBtnShorts\":{\"yt\":\".ryd-synthetic-shorts-dislike button, dislike-button-view-model\"},\"likeBtnAlternate\":{\"yt\":\"like-button-view-model button\",\"ytm\":\"#button-shape-like button\"},\"dislikeBtnAlternate\":{\"yt\":\"dislike-button-view-model button\",\"ytm\":\"#button-shape-dislike button\"},\"progressBar\":{\"yt\":\".ytp-chrome-bottom div.ytp-progress-bar[role=\\\"slider\\\"]\",\"ytm\":\"tp-yt-paper-slider#progress-bar tp-yt-paper-progress#sliderBar\"},\"videoPlayer\":{\"yt\":\"#movie_player\"},\"songImg\":{\"ytm\":\"ytmusic-player #song-image\"}},\"songLists\":{\"all\":{\"yt\":\"yt-section-list-renderer #contents, ytd-playlist-video-list-renderer #contents, ytd-section-list-renderer #contents\",\"ytm\":\"ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents\"},\"searchPage\":{\"ytm\":\"ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container\"},\"currentQueueContainer\":{\"ytm\":\"ytmusic-player-queue #contents\"},\"currentQueueSongAndArtistNames\":{\"ytm\":\"yt-formatted-string\"},\"autoplayQueueContainer\":{\"ytm\":\"ytmusic-player-queue #automix-contents\"},\"playlistPageArtistName\":{\"ytm\":\"ytmusic-detail-header-renderer .metadata .subtitle-container yt-formatted-string a\"},\"playlistPageArtistNameAlternate\":{\"ytm\":\"ytmusic-responsive-header-renderer .strapline a.yt-formatted-string[href]\"},\"genericListArtistName\":{\"ytm\":\".secondary-flex-columns yt-formatted-string:first-child a, .secondary-flex-columns yt-formatted-string[title]\"},\"genericListSongName\":{\"ytm\":\".title-column yt-formatted-string a\"},\"queueItem\":{\"ytm\":\"ytmusic-player-queue-item\"},\"queueItemThumbnailImg\":{\"ytm\":\"yt-img-shadow img\"},\"queueItemPopoverContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container tp-yt-iron-dropdown\"},\"queueItemPopoverRemoveFromListBtn\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(3)\"},\"queueItemPopoverRemoveFromListBtnOptional\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(4)\"},\"queueItemDotsBtn\":{\"ytm\":\"ytmusic-menu-renderer yt-button-shape[id=\\\"button-shape\\\"] button\"},\"queueMultiSelect\":{\"ytm\":\"ytmusic-dialog[dialog-type=\\\"multiSelectMenuBar\\\"]\"},\"allCurrentQueueItems_global\":{\"ytm\":\"#contents.ytmusic-player-queue > ytmusic-player-queue-item\"},\"allCurrentQueueItemsSongInfo_global\":{\"ytm\":\".song-info, .flex-columns.ytmusic-responsive-list-item-renderer\"},\"allGenericListItems_sub_listContainer\":{\"yt\":\"div\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"itemSectionRenderer\":{\"_comment\":\"closest ancestor container around the full song list\",\"yt\":\"ytd-item-section-renderer[use-chip-bar-view-model-header], ytd-item-section-renderer[is-playlist-video-container]\",\"ytm\":\"ytmusic-section-list-renderer.description ytmusic-playlist-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-section-list-renderer\"},\"item_sub_listContainer\":{\"_comment\":\"song list items\",\"yt\":\"ytd-playlist-video-renderer, toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"itemInfoContainer_sub_item\":{\"_comment\":\"closest ancestor to *all* song list item info text elements\",\"yt\":\"#meta, .ytListItemViewModelTextWrapper\",\"ytm\":\".flex-columns, .information-container\"},\"itemInfoTextContainers_sub_itemInfoContainer\":{\"_comment\":\"primary way of filtering song list items by search query - all elements should have a textContent relevant to searching\",\"yt\":\"h3 a, a.yt-formatted-string, span.ytAttributedStringHost\",\"ytm\":\"yt-formatted-string > a, .title, yt-formatted-string\"}},\"volume\":{\"volSlider_sub_playerBarRightControls\":{\"ytm\":\"tp-yt-paper-slider#volume-slider\"},\"volSliderExpanded_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu tp-yt-paper-slider#expand-volume-slider\"},\"volSliderContainer_sub_playerBarRightControls\":{\"ytm\":\".bytm-vol-slider-cont\"},\"volSliderExpandedContainer_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu .bytm-vol-slider-cont\"}},\"integration\":{\"themeSongPlayerBarControls\":{\"ytm\":\"#ts-panel-container\"}},\"autoLike\":{\"titleContainer\":{\"yt\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, yt-page-header-view-model yt-dynamic-text-view-model, .ytPageHeaderViewModelHeadlineInfo > yt-dynamic-text-view-model\",\"ytm\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, ytmusic-immersive-header-renderer .ytmusic-immersive-header-renderer yt-formatted-string.title\"},\"titleContainerChannelName\":{\"yt\":\"yt-formatted-string, h1 > .yt-core-attributed-string, h1 > .ytAttributedStringHost, h1 > span\",\"ytm\":\"yt-formatted-string, span.yt-core-attributed-string\"},\"titleContainerChannelNameAlternate\":{\"ytm\":\"ytmusic-visual-header-renderer .content-container h2 yt-formatted-string\"},\"titleContainerButtonsContainer\":{\"yt\":\"#inner-header-container #buttons, yt-flexible-actions-view-model\"},\"titleContainerButtonsContainerLastButton\":{\"ytm\":\"ytmusic-subscribe-button-renderer\"},\"titleContainerButtonsContainerShareButton\":{\"ytm\":\"ytmusic-menu-renderer #top-level-buttons yt-button-renderer:last-of-type\"},\"titleContainerOtherButtons_sub_ytAppHeader\":{\"yt\":\"#channel-header-container #other-buttons, yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action, yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction\"},\"channelName_global\":{\"ytm\":\".ytmusic-immersive-header-renderer > h1 > yt-formatted-string\"},\"channelNameFallback_global\":{\"ytm\":\"ytmusic-immersive-header-renderer .content-container yt-formatted-string[role=\\\"heading\\\"]\"}},\"observer\":{\"bytmDialogContainer\":\"#bytm-dialog-container\",\"browseResponse\":{\"ytm\":\"ytmusic-browse-response\"},\"searchPage\":{\"ytm\":\"ytmusic-search-page\"},\"navBar\":{\"ytm\":\"ytmusic-nav-bar\"},\"mainPanel\":{\"ytm\":\"ytmusic-player-page #main-panel\"},\"sideBar\":{\"ytm\":\"ytmusic-app-layout tp-yt-app-drawer\"},\"sidePanel\":{\"ytm\":\"#side-panel\"},\"playerBar\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app\"},\"playerBarInfo\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app .middle-controls .content-info-wrapper\"},\"playerBarMiddleButtons\":{\"ytm\":\".middle-controls .middle-controls-buttons\"},\"playerBarRightControls\":{\"ytm\":\"#right-controls\"},\"popupContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container\"},\"ytGuide\":{\"yt\":\"#content tp-yt-app-drawer#guide #guide-inner-content\"},\"ytdBrowse\":{\"yt\":\"ytd-app ytd-page-manager ytd-browse:not([hidden])\"},\"ytAppHeader\":{\"yt\":\"#header ytd-app-header, #header ytd-tabbed-page-header\"},\"ytWatchFlexy\":{\"yt\":\"ytd-app ytd-watch-flexy\"},\"ytWatchMetadata\":{\"yt\":\"#columns #primary-inner ytd-watch-metadata\"},\"ytMasthead\":{\"yt\":\"#content ytd-masthead#masthead\"},\"ytPopupContainer\":{\"yt\":\"ytd-app > ytd-popup-container\"}}}")
+		selectors: /* @__PURE__ */ JSON.parse("{\"generic\":{\"app\":{\"yt\":\"ytd-app\",\"ytm\":\"ytmusic-app\"},\"appHeader\":{\"ytm\":\"ytmusic-header-renderer\"},\"navBar\":{\"yt\":\"#masthead-container\",\"ytm\":\"ytmusic-nav-bar\"},\"player\":{\"ytm\":\"ytmusic-player#player\"},\"playerMedia\":{\"ytm\":\"ytmusic-player #song-media-window\"},\"video\":{\"yt\":\"ytd-player #shorts-player video, ytd-player #movie_player video\",\"ytm\":\"ytmusic-player video\"},\"pageHeaderContainer_sub_ytAppHeader\":{\"yt\":\"#channel-header-container, #page-header, #page-header-container\"},\"browseResponseHeader_sub_browseResponse\":{\"ytm\":\"ytmusic-browse-response #header.ytmusic-browse-response\"},\"playlistPopup_sub_popupContainer\":{\"yt\":\"tp-yt-iron-dropdown[prevent-autonav=true]\",\"ytm\":\"tp-yt-paper-dialog\"},\"playlistPopupMainContainer_sub_popupContainer\":{\"yt\":\"yt-contextual-sheet-layout > .ytContextualSheetLayoutContentContainer\",\"ytm\":\"#playlists, #contents\"}},\"layout\":{\"navBarLogoContent\":{\"ytm\":\"ytmusic-logo a\"},\"navBarLogoPath\":{\"ytm\":\"svg > g > path\"},\"navbarSettingsButton\":{\"yt\":\"ytd-topbar-menu-button-renderer > button\",\"ytm\":\"ytmusic-nav-bar ytmusic-settings-button button\"},\"sidebarItems_sub_sidebar\":{\"ytm\":\"ytmusic-guide-entry-renderer tp-yt-paper-item\"},\"sidebarItemRenderers_sub_sidebar\":{\"ytm\":\"#contentContainer #guide-content #items ytmusic-guide-entry-renderer\"},\"miniSidebarContainer\":{\"ytm\":\"#mini-guide ytmusic-guide-renderer ytmusic-guide-section-renderer #items ytmusic-guide-entry-renderer\"},\"listItemLeftItems_sub_listItem\":{\"ytm\":\".left-items\"},\"listItemTitle_sub_listItem\":{\"ytm\":\".title-column .title a\"},\"listItem_homePage\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-carousel-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_watchPageRelated\":{\"ytm\":\"ytmusic-tab-renderer[page-type=\\\"MUSIC_PAGE_TYPE_TRACK_RELATED\\\"] ytmusic-responsive-list-item-renderer\"},\"listItem_playlists\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"listItem_genericShelves\":{\"ytm\":\"#contents.ytmusic-section-list-renderer ytmusic-shelf-renderer ytmusic-responsive-list-item-renderer\"},\"genericSongListItems\":{\"ytm\":\"ytmusic-responsive-list-item-renderer, .card-content-container\"},\"genericSongListItemPlayButton_sub_listItem\":{\"ytm\":\"ytmusic-play-button-renderer\"},\"playerBarSubtitleContainer\":{\"ytm\":\".content-info-wrapper .subtitle yt-formatted-string\"},\"playerBarSubtitleAnchors_sub_playerBarInfo\":{\"ytm\":\".subtitle > yt-formatted-string a, .subtitle > yt-formatted-string span\"},\"popupListItemContainer_sub_popupContainer\":{\"yt\":\"yt-sheet-view-model .ytContextualSheetLayoutContentContainer yt-list-view-model\",\"ytm\":\"ytmusic-add-to-playlist-renderer #playlists\"},\"popupListItemsAll_sub_popupContainer\":{\"yt\":\"yt-list-view-model > toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"queueHeaderButtons_sub_sidePanel\":{\"ytm\":\"ytmusic-tab-renderer ytmusic-queue-header-renderer #buttons\"},\"queueHeaderRenderer_sub_sidePanel\":{\"ytm\":\"ytmusic-queue-header-renderer\"},\"sharePanel\":{\"yt\":\"yt-unified-share-panel-renderer\",\"ytm\":\"tp-yt-paper-dialog ytmusic-unified-share-panel-renderer\"},\"sharePanelInput_sub_sharePanel\":\"input#share-url\",\"ytmConfigMenuOptionContainer\":{\"ytm\":\"tp-yt-iron-dropdown #contentWrapper ytmusic-multi-page-menu-renderer #container\"},\"ytConfigMenuOptionContainerChild\":{\"yt\":\"ytd-active-account-header-renderer #channel-container #account-name\"},\"ytConfigMenuOptionContainerParent\":{\"yt\":\"ytd-multi-page-menu-renderer\"},\"ytConfigMenuOptionContainerSubsection\":{\"yt\":\"#container #sections yt-multi-page-menu-section-renderer:nth-of-type(4) #items\"}},\"watchPage\":{\"channelName\":{\"yt\":\"/* regular: */ #owner ytd-channel-name yt-formatted-string a, /* collab vids: */ #owner ytd-video-owner-renderer yt-attributed-string a\",\"ytm\":\"ytmusic-player-bar .content-info-wrapper .subtitle a.yt-formatted-string[href]\"},\"votesRenderer\":{\"yt\":\"ytd-watch-metadata segmented-like-dislike-button-view-model\",\"ytm\":\".middle-controls-buttons ytmusic-like-button-renderer\"},\"votesRendererShorts\":{\"yt\":\"reel-action-bar-view-model\"},\"likeBtn\":{\"yt\":\"#actions ytd-menu-renderer like-button-view-model button\",\"ytm\":\"ytmusic-like-button-renderer #button-shape-like\"},\"likeBtnShorts\":{\"yt\":\"like-button-view-model button\"},\"likeBtnRenderer\":{\"ytm\":\"ytmusic-like-button-renderer#like-button-renderer\"},\"likeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-like\"},\"dislikeBtn\":{\"ytm\":\"ytmusic-like-button-renderer #button-shape-dislike\"},\"dislikeBtnShape_sub_votesRenderer\":{\"ytm\":\"#button-shape-dislike\"},\"dislikeBtnShorts\":{\"yt\":\".ryd-synthetic-shorts-dislike button, dislike-button-view-model\"},\"likeBtnAlternate\":{\"yt\":\"like-button-view-model button\",\"ytm\":\"#button-shape-like button\"},\"dislikeBtnAlternate\":{\"yt\":\"dislike-button-view-model button\",\"ytm\":\"#button-shape-dislike button\"},\"progressBar\":{\"yt\":\".ytp-chrome-bottom div.ytp-progress-bar[role=\\\"slider\\\"]\",\"ytm\":\"tp-yt-paper-slider#progress-bar tp-yt-paper-progress#sliderBar\"},\"videoPlayer\":{\"yt\":\"#movie_player\"},\"songImg\":{\"ytm\":\"ytmusic-player #song-image\"},\"songThumbnail\":{\"ytm\":\"#song-image yt-img-shadow#thumbnail\"}},\"songLists\":{\"all\":{\"yt\":\"yt-section-list-renderer #contents, ytd-playlist-video-list-renderer #contents, ytd-section-list-renderer #contents\",\"ytm\":\"ytmusic-playlist-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[main-page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ALBUM\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_ARTIST\\\"] ytmusic-shelf-renderer #contents, ytmusic-section-list-renderer[page-type=\\\"MUSIC_PAGE_TYPE_PLAYLIST\\\"] ytmusic-shelf-renderer #contents\"},\"searchPage\":{\"ytm\":\"ytmusic-shelf-renderer #contents, ytmusic-card-shelf-renderer .card-container\"},\"currentQueueContainer\":{\"ytm\":\"ytmusic-player-queue #contents\"},\"currentQueueSongAndArtistNames\":{\"ytm\":\"yt-formatted-string\"},\"autoplayQueueContainer\":{\"ytm\":\"ytmusic-player-queue #automix-contents\"},\"playlistPageArtistName\":{\"ytm\":\"ytmusic-detail-header-renderer .metadata .subtitle-container yt-formatted-string a\"},\"playlistPageArtistNameAlternate\":{\"ytm\":\"ytmusic-responsive-header-renderer .strapline a.yt-formatted-string[href]\"},\"genericListArtistName\":{\"ytm\":\".secondary-flex-columns yt-formatted-string:first-child a, .secondary-flex-columns yt-formatted-string[title]\"},\"genericListSongName\":{\"ytm\":\".title-column yt-formatted-string a\"},\"queueItem\":{\"ytm\":\"ytmusic-player-queue-item\"},\"queueItemThumbnailImg\":{\"ytm\":\"yt-img-shadow img\"},\"queueItemPopoverContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container tp-yt-iron-dropdown\"},\"queueItemPopoverRemoveFromListBtn\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(3)\"},\"queueItemPopoverRemoveFromListBtnOptional\":{\"ytm\":\"tp-yt-paper-listbox ytmusic-menu-service-item-renderer:nth-of-type(4)\"},\"queueItemDotsBtn\":{\"ytm\":\"ytmusic-menu-renderer yt-button-shape[id=\\\"button-shape\\\"] button\"},\"queueMultiSelect\":{\"ytm\":\"ytmusic-dialog[dialog-type=\\\"multiSelectMenuBar\\\"]\"},\"allCurrentQueueItems_global\":{\"ytm\":\"#contents.ytmusic-player-queue > ytmusic-player-queue-item\"},\"allCurrentQueueItemsSongInfo_global\":{\"ytm\":\".song-info, .flex-columns.ytmusic-responsive-list-item-renderer\"},\"allGenericListItems_sub_listContainer\":{\"yt\":\"div\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"itemSectionRenderer\":{\"_comment\":\"closest ancestor container around the full song list\",\"yt\":\"ytd-item-section-renderer[use-chip-bar-view-model-header], ytd-item-section-renderer[is-playlist-video-container]\",\"ytm\":\"ytmusic-section-list-renderer.description ytmusic-playlist-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-shelf-renderer, ytmusic-section-list-renderer.description ytmusic-section-list-renderer\"},\"item_sub_listContainer\":{\"_comment\":\"song list items\",\"yt\":\"ytd-playlist-video-renderer, toggleable-list-item-view-model\",\"ytm\":\"ytmusic-responsive-list-item-renderer, ytmusic-playlist-add-to-option-renderer\"},\"itemInfoContainer_sub_item\":{\"_comment\":\"closest ancestor to *all* song list item info text elements\",\"yt\":\"#meta, .ytListItemViewModelTextWrapper\",\"ytm\":\".flex-columns, .information-container\"},\"itemInfoTextContainers_sub_itemInfoContainer\":{\"_comment\":\"primary way of filtering song list items by search query - all elements should have a textContent relevant to searching\",\"yt\":\"h3 a, a.yt-formatted-string, span.ytAttributedStringHost\",\"ytm\":\"yt-formatted-string > a, .title, yt-formatted-string\"}},\"volume\":{\"volSlider_sub_playerBarRightControls\":{\"ytm\":\"tp-yt-paper-slider#volume-slider\"},\"volSliderExpanded_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu tp-yt-paper-slider#expand-volume-slider\"},\"volSliderContainer_sub_playerBarRightControls\":{\"ytm\":\".bytm-vol-slider-cont\"},\"volSliderExpandedContainer_sub_playerBarRightControls\":{\"ytm\":\"ytmusic-player-expanding-menu .bytm-vol-slider-cont\"}},\"integration\":{\"themeSongPlayerBarControls\":{\"ytm\":\"#ts-panel-container\"}},\"autoLike\":{\"titleContainer\":{\"yt\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, yt-page-header-view-model yt-dynamic-text-view-model, .ytPageHeaderViewModelHeadlineInfo > yt-dynamic-text-view-model\",\"ytm\":\"ytd-channel-name #container, yt-dynamic-text-view-model.page-header-view-model-wiz__page-header-title, ytmusic-immersive-header-renderer .ytmusic-immersive-header-renderer yt-formatted-string.title\"},\"titleContainerChannelName\":{\"yt\":\"yt-formatted-string, h1 > .yt-core-attributed-string, h1 > .ytAttributedStringHost, h1 > span\",\"ytm\":\"yt-formatted-string, span.yt-core-attributed-string\"},\"titleContainerChannelNameAlternate\":{\"ytm\":\"ytmusic-visual-header-renderer .content-container h2 yt-formatted-string\"},\"titleContainerButtonsContainer\":{\"yt\":\"#inner-header-container #buttons, yt-flexible-actions-view-model\"},\"titleContainerButtonsContainerLastButton\":{\"ytm\":\"ytmusic-subscribe-button-renderer\"},\"titleContainerButtonsContainerShareButton\":{\"ytm\":\"ytmusic-menu-renderer #top-level-buttons yt-button-renderer:last-of-type\"},\"titleContainerOtherButtons_sub_ytAppHeader\":{\"yt\":\"#channel-header-container #other-buttons, yt-flexible-actions-view-model .yt-flexible-actions-view-model-wiz__action, yt-flexible-actions-view-model .ytFlexibleActionsViewModelAction\"},\"channelName_global\":{\"ytm\":\".ytmusic-immersive-header-renderer > h1 > yt-formatted-string\"},\"channelNameFallback_global\":{\"ytm\":\"ytmusic-immersive-header-renderer .content-container yt-formatted-string[role=\\\"heading\\\"]\"}},\"observer\":{\"bytmDialogContainer\":\"#bytm-dialog-container\",\"browseResponse\":{\"ytm\":\"ytmusic-browse-response\"},\"searchPage\":{\"ytm\":\"ytmusic-search-page\"},\"navBar\":{\"ytm\":\"ytmusic-nav-bar\"},\"mainPanel\":{\"ytm\":\"ytmusic-player-page #main-panel\"},\"sideBar\":{\"ytm\":\"ytmusic-app-layout tp-yt-app-drawer\"},\"sidePanel\":{\"ytm\":\"#side-panel\"},\"playerBar\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app\"},\"playerBarInfo\":{\"ytm\":\"ytmusic-app-layout ytmusic-player-bar.ytmusic-app .middle-controls .content-info-wrapper\"},\"playerBarMiddleButtons\":{\"ytm\":\".middle-controls .middle-controls-buttons\"},\"playerBarRightControls\":{\"ytm\":\"#right-controls\"},\"popupContainer\":{\"ytm\":\"ytmusic-app ytmusic-popup-container\"},\"ytGuide\":{\"yt\":\"#content tp-yt-app-drawer#guide #guide-inner-content\"},\"ytdBrowse\":{\"yt\":\"ytd-app ytd-page-manager ytd-browse:not([hidden])\"},\"ytAppHeader\":{\"yt\":\"#header ytd-app-header, #header ytd-tabbed-page-header\"},\"ytWatchFlexy\":{\"yt\":\"ytd-app ytd-watch-flexy\"},\"ytWatchMetadata\":{\"yt\":\"#columns #primary-inner ytd-watch-metadata\"},\"ytMasthead\":{\"yt\":\"#content ytd-masthead#masthead\"},\"ytPopupContainer\":{\"yt\":\"ytd-app > ytd-popup-container\"}}}")
 	};
 	//#endregion
 	//#region src/utils/domain.ts
@@ -2609,11 +2589,11 @@
 		if (throws !== false) try {
 			if (typeof staticData?.selectors !== "object") throw new _sv443_network_userutils.DatedError("Static data hasn't been fetched yet.");
 			const sel = staticData.selectors?.[group]?.[id];
-			if (!["string", "object"].includes(typeof sel)) throw new _sv443_network_userutils.DatedError(`Selector '${group}.${String(id)}' doesn't exist or is neither a string nor an object.`);
-			if (typeof sel === "object" && dom !== null && !(dom in sel)) throw new _sv443_network_userutils.DatedError(`Selector '${group}.${String(id)}' doesn't contain a value for the current domain '${dom}'.`);
+			if (!["string", "object"].includes(typeof sel)) throw new _sv443_network_userutils.DatedError(`Selector "${group}.${String(id)}" doesn't exist or is neither a string nor an object.`);
+			if (typeof sel === "object" && dom !== null && !(dom in sel)) throw new _sv443_network_userutils.DatedError(`Selector "${group}.${String(id)}" doesn't contain a value for the current domain "${dom}".`);
 			return typeof sel === "string" ? sel : sel[dom];
 		} catch (e) {
-			loggers.data.error(`Couldn't get selector '${group}.${String(id)}' due to an error:`, e);
+			loggers.data.error(`Couldn't get selector "${group}.${String(id)}" due to an error:`, e);
 			throw e;
 		}
 		const sel = staticData?.selectors?.[group]?.[id];
@@ -2627,10 +2607,10 @@
 		if (throws !== false) try {
 			if (typeof staticData?.strings !== "object") throw new _sv443_network_userutils.DatedError("Static data hasn't been fetched yet.");
 			const str = staticData.strings?.[id];
-			if (typeof str !== "string") throw new _sv443_network_userutils.DatedError(`String '${id}' doesn't exist or is not of type string.`);
+			if (typeof str !== "string") throw new _sv443_network_userutils.DatedError(`String "${id}" doesn't exist or is not of type string.`);
 			return str;
 		} catch (e) {
-			loggers.data.error(`Couldn't get string '${id}' due to an error:`, e);
+			loggers.data.error(`Couldn't get string "${id}" due to an error:`, e);
 			throw e;
 		}
 		return staticData?.strings?.[id];
@@ -2881,7 +2861,7 @@
 			}
 			globservers[observerName].addListener(selector, options);
 		} catch (err) {
-			loggers.observer.error(`Couldn't add listener to globserver '${observerName}':`, err);
+			loggers.observer.error(`Couldn't add listener to globserver "${observerName}":`, err);
 		}
 	}
 	/** Returns a proxy function that enables and bootstraps the SelectorObserver instance. */
@@ -2889,7 +2869,7 @@
 		return () => {
 			const observer = globservers[observerName];
 			observer.enable();
-			loggers.observer.log(`Enabled SelectorObserver instance '${observerName}' with base element:`, observer.baseElement);
+			loggers.observer.log(`Enabled SelectorObserver instance "${observerName}" with base element:`, observer.baseElement);
 		};
 	}
 	/** Call after DOM load to initialize all SelectorObserver instances */
@@ -2906,21 +2886,21 @@
 		* @param name The unique name of the instance.
 		* @param obs A reference to the instance, if it hasn't already been added to {@linkcode globservers}.
 		*/
-		const hookObsEvents = (name, obs) => {
+		const hookObserverEvents = (name, obs) => {
 			if (!obs) obs = globservers[name];
-			if (!obs) throw new TypeError(`Couldn't find globserver instance with the name '${name}' in initObservers():trackObserver()`);
-			const baseElem = typeof obs.baseElement === "string" ? `'${obs.baseElement}'` : Logger.serializeElement(obs.baseElement);
+			if (!obs) throw new TypeError(`Couldn't find globserver instance with the name "${name}" in initObservers():hookObserverEvents()`);
+			const baseElem = typeof obs.baseElement === "string" ? `"${obs.baseElement}"` : Logger.serializeElement(obs.baseElement);
 			if (!obs.isEnabled()) obs.once("enabled", () => {
 				obs.setOption("disableOnNoListeners", true);
 				obs.setOption("enableOnAddListener", true);
 			});
 			obs.on("checked", () => {
-				if (getFeature("verboseObservers")) loggers.debug.log(`SelectorObserver with name '${name}' and base element ${baseElem} is checking for elements.`, LogLevel.Info);
+				if (getFeature("verboseObservers")) loggers.debug.log(`SelectorObserver with name "${name}" and base element ${baseElem} is checking for elements.`, LogLevel.Info);
 				recordObserverEvent(name, "checked");
 			});
 			obs.on("found", (data) => {
 				const elements = data.elements instanceof NodeList ? [...data.elements].map((e) => Logger.serializeElement(e)) : [Logger.serializeElement(data.elements)];
-				if (getFeature("verboseObservers")) loggers.debug.info(`SelectorObserver with name '${name}' and base element ${baseElem} found ${elements.length} ${(0, _sv443_network_userutils.autoPlural)("element", elements)}:`, elements.join(", "), LogLevel.Info);
+				if (getFeature("verboseObservers")) loggers.debug.info(`SelectorObserver with name "${name}" and base element ${baseElem} found ${elements.length} ${(0, _sv443_network_userutils.autoPlural)("element", elements)}:`, elements.join(", "), LogLevel.Info);
 				recordObserverEvent(name, "found", elements.length);
 			});
 		};
@@ -2930,14 +2910,14 @@
 				defaultDebounce: (0, _sv443_network_userutils.clamp)(defaultObserverOptions.defaultDebounce, 100, 500),
 				subtree: false
 			});
-			hookObsEvents("body");
+			hookObserverEvents("body");
 			globservers.body.enable();
 			globservers.bytmDialogContainer = new _sv443_network_userutils.SelectorObserver(getSelector("observer", "bytmDialogContainer"), {
 				...defaultObserverOptions,
 				defaultDebounce: Math.floor(defaultObserverOptions.defaultDebounce / 1.5),
 				subtree: true
 			});
-			hookObsEvents("bytmDialogContainer");
+			hookObserverEvents("bytmDialogContainer");
 			globservers.bytmDialogContainer.enable();
 			switch (getDomain()) {
 				case "ytm": {
@@ -2947,28 +2927,28 @@
 						defaultDebounce: (0, _sv443_network_userutils.clamp)(Math.floor(defaultObserverOptions.defaultDebounce / 2), 50, 1e3),
 						subtree: true
 					});
-					hookObsEvents("browseResponse");
+					hookObserverEvents("browseResponse");
 					globservers.body.addListener(browseResponseSelector, { listener: getEnableObsFn("browseResponse") });
 					const searchPageSelector = getSelector("observer", "searchPage");
 					globservers.searchPage = new _sv443_network_userutils.SelectorObserver(searchPageSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("searchPage");
+					hookObserverEvents("searchPage");
 					globservers.body.addListener(searchPageSelector, { listener: getEnableObsFn("searchPage") });
 					const navBarSelector = getSelector("observer", "navBar");
 					globservers.navBar = new _sv443_network_userutils.SelectorObserver(navBarSelector, {
 						...defaultObserverOptions,
 						subtree: false
 					});
-					hookObsEvents("navBar");
+					hookObserverEvents("navBar");
 					globservers.body.addListener(navBarSelector, { listener: getEnableObsFn("navBar") });
 					const mainPanelSelector = getSelector("observer", "mainPanel");
 					globservers.mainPanel = new _sv443_network_userutils.SelectorObserver(mainPanelSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("mainPanel");
+					hookObserverEvents("mainPanel");
 					globservers.body.addListener(mainPanelSelector, { listener: getEnableObsFn("mainPanel") });
 					const sidebarSelector = getSelector("observer", "sideBar");
 					globservers.sideBar = new _sv443_network_userutils.SelectorObserver(sidebarSelector, {
@@ -2977,18 +2957,18 @@
 						childList: true,
 						subtree: true
 					});
-					hookObsEvents("sideBar");
+					hookObserverEvents("sideBar");
 					globservers.body.addListener(sidebarSelector, { listener: getEnableObsFn("sideBar") });
 					const sidePanelSelector = getSelector("observer", "sidePanel");
 					globservers.sidePanel = new _sv443_network_userutils.SelectorObserver(sidePanelSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("sidePanel");
+					hookObserverEvents("sidePanel");
 					globservers.body.addListener(sidePanelSelector, { listener: getEnableObsFn("sidePanel") });
 					const playerBarSelector = getSelector("observer", "playerBar");
 					globservers.playerBar = new _sv443_network_userutils.SelectorObserver(playerBarSelector, { ...defaultObserverOptions });
-					hookObsEvents("playerBar");
+					hookObserverEvents("playerBar");
 					globservers.body.addListener(playerBarSelector, { listener: () => {
 						globservers.playerBar.enable();
 					} });
@@ -2998,28 +2978,28 @@
 						attributes: true,
 						attributeFilter: ["title"]
 					});
-					hookObsEvents("playerBarInfo");
+					hookObserverEvents("playerBarInfo");
 					globservers.playerBar.addListener(playerBarInfoSelector, { listener: getEnableObsFn("playerBarInfo") });
 					const playerBarMiddleButtonsSelector = getSelector("observer", "playerBarMiddleButtons");
 					globservers.playerBarMiddleButtons = new _sv443_network_userutils.SelectorObserver(playerBarMiddleButtonsSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("playerBarMiddleButtons");
+					hookObserverEvents("playerBarMiddleButtons");
 					globservers.playerBar.addListener(playerBarMiddleButtonsSelector, { listener: getEnableObsFn("playerBarMiddleButtons") });
 					const playerBarRightControls = getSelector("observer", "playerBarRightControls");
 					globservers.playerBarRightControls = new _sv443_network_userutils.SelectorObserver(playerBarRightControls, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("playerBarRightControls");
+					hookObserverEvents("playerBarRightControls");
 					globservers.playerBar.addListener(playerBarRightControls, { listener: getEnableObsFn("playerBarRightControls") });
 					const popupContainerSelector = getSelector("observer", "popupContainer");
 					globservers.popupContainer = new _sv443_network_userutils.SelectorObserver(popupContainerSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("popupContainer");
+					hookObserverEvents("popupContainer");
 					globservers.body.addListener(popupContainerSelector, { listener: getEnableObsFn("popupContainer") });
 					break;
 				}
@@ -3029,14 +3009,14 @@
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("ytGuide");
+					hookObserverEvents("ytGuide");
 					globservers.body.addListener(ytGuideSelector, { listener: getEnableObsFn("ytGuide") });
 					const ytdBrowseSelector = getSelector("observer", "ytdBrowse");
 					globservers.ytdBrowse = new _sv443_network_userutils.SelectorObserver(ytdBrowseSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("ytdBrowse");
+					hookObserverEvents("ytdBrowse");
 					globservers.body.addListener(ytdBrowseSelector, { listener: getEnableObsFn("ytdBrowse") });
 					const ytAppHeaderSelector = getSelector("observer", "ytAppHeader");
 					globservers.ytAppHeader = new _sv443_network_userutils.SelectorObserver(ytAppHeaderSelector, {
@@ -3044,7 +3024,7 @@
 						defaultDebounce: Math.floor(defaultObserverOptions.defaultDebounce / 2),
 						subtree: true
 					});
-					hookObsEvents("ytAppHeader");
+					hookObserverEvents("ytAppHeader");
 					globservers.ytdBrowse.addListener(ytAppHeaderSelector, { listener: getEnableObsFn("ytAppHeader") });
 					const ytWatchFlexySelector = getSelector("observer", "ytWatchFlexy");
 					globservers.ytWatchFlexy = new _sv443_network_userutils.SelectorObserver(ytWatchFlexySelector, {
@@ -3052,28 +3032,28 @@
 						defaultDebounce: (0, _sv443_network_userutils.clamp)(Math.floor(defaultObserverOptions.defaultDebounce * 3), 100, 300),
 						subtree: true
 					});
-					hookObsEvents("ytWatchFlexy");
+					hookObserverEvents("ytWatchFlexy");
 					globservers.body.addListener(ytWatchFlexySelector, { listener: getEnableObsFn("ytWatchFlexy") });
 					const ytWatchMetadataSelector = getSelector("observer", "ytWatchMetadata");
 					globservers.ytWatchMetadata = new _sv443_network_userutils.SelectorObserver(ytWatchMetadataSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("ytWatchMetadata");
+					hookObserverEvents("ytWatchMetadata");
 					globservers.ytWatchFlexy.addListener(ytWatchMetadataSelector, { listener: getEnableObsFn("ytWatchMetadata") });
 					const mastheadSelector = getSelector("observer", "ytMasthead");
 					globservers.ytMasthead = new _sv443_network_userutils.SelectorObserver(mastheadSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("ytMasthead");
+					hookObserverEvents("ytMasthead");
 					globservers.body.addListener(mastheadSelector, { listener: getEnableObsFn("ytMasthead") });
 					const popupContainerSelector = getSelector("observer", "ytPopupContainer");
 					globservers.ytPopupContainer = new _sv443_network_userutils.SelectorObserver(popupContainerSelector, {
 						...defaultObserverOptions,
 						subtree: true
 					});
-					hookObsEvents("ytPopupContainer");
+					hookObserverEvents("ytPopupContainer");
 					globservers.body.addListener(popupContainerSelector, { listener: getEnableObsFn("ytPopupContainer") });
 				}
 			}
@@ -3121,11 +3101,11 @@
 	function sendRequest(details) {
 		return new Promise((resolve, reject) => {
 			const success = (val) => {
-				getFeature("logHttp") && loggers.xhr.log(`HTTP request '${details.method ?? "GET"} ${details.url}' succeeded with status ${val.status}:`, getterifyObj(val));
+				getFeature("logHttp") && loggers.xhr.log(`HTTP request "${details.method ?? "GET"} ${details.url}" succeeded with status ${val.status}:`, (0, _sv443_network_userutils.getterifyObj)(val));
 				resolve(val);
 			};
 			const failure = (err) => {
-				const errStr = `HTTP request '${details.method ?? "GET"} ${details.url}' failed:`;
+				const errStr = `HTTP request "${details.method ?? "GET"} ${details.url}" failed:`;
 				getFeature("logHttp") && loggers.xhr.error(errStr, err);
 				reject(new Error(errStr, { cause: err }));
 			};
@@ -3144,7 +3124,7 @@
 		try {
 			return await (await (0, _sv443_network_userutils.fetchAdvanced)(await getResourceUrl(key))).text() ?? void 0;
 		} catch (err) {
-			loggers.xhr.error(`Couldn't fetch CSS resource with key '${key}' due to an error:`, err);
+			loggers.xhr.error(`Couldn't fetch CSS resource with key "${key}" due to an error:`, err);
 			return;
 		}
 	}
@@ -3162,7 +3142,7 @@
 			if (voteCache.has(videoID)) {
 				const cached = voteCache.get(videoID);
 				if (Date.now() - cached.timestamp < voteCacheTTL) {
-					loggers.xhr.info(`Returning cached video votes for video ID '${videoID}':`, cached);
+					loggers.xhr.info(`Returning cached video votes for video ID "${videoID}":`, cached);
 					return cached;
 				} else voteCache.delete(videoID);
 			}
@@ -3182,7 +3162,7 @@
 				timestamp: Date.now()
 			};
 			voteCache.set(votesObj.id, votesObj);
-			loggers.xhr.info(`Fetched video votes for watch ID '${videoID}':`, votesObj);
+			loggers.xhr.info(`Fetched video votes for watch ID "${videoID}":`, votesObj);
 			return votesObj;
 		} catch (err) {
 			loggers.xhr.error("Couldn't fetch video votes due to an error:", err);
@@ -3201,7 +3181,7 @@
 				entity: "album",
 				term: `${artist} ${album}`
 			});
-			loggers.xhr.log(`Fetching iTunes album info for '${artist} - ${album}' with URL: ${url}`);
+			loggers.xhr.log(`Fetching iTunes album info for "${artist} - ${album}" with URL: ${url}`);
 			const req = await sendRequest({
 				method: "GET",
 				url
@@ -3260,10 +3240,10 @@
 			const props = {};
 			for (const [key, val] of Object.entries(attributes ?? {})) (gmAddElementKeys.has(key) ? gmAttrs : props)[key] = val;
 			const elem = GM_addElement(tagName, gmAttrs);
-			if (!(elem instanceof HTMLElement)) throw new _sv443_network_userutils.DatedError(`Value returned by GM_addElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+			if (!(elem instanceof HTMLElement)) throw new _sv443_network_userutils.DatedError(`Value returned by GM_addElement() of type "${typeof elem}" is not an instance of HTMLElement.`);
 			Object.assign(elem, props);
 			modifyElement?.(elem);
-			if (!(elem instanceof HTMLElement)) throw new _sv443_network_userutils.DatedError(`Value returned by modifyElement() of type '${typeof elem}' is not an instance of HTMLElement.`);
+			if (!(elem instanceof HTMLElement)) throw new _sv443_network_userutils.DatedError(`Value returned by modifyElement() of type "${typeof elem}" is not an instance of HTMLElement.`);
 			return elem;
 		} catch (err) {
 			loggers.misc.warn("Couldn't create element using GM_addElement(), defaulting to document.createElement() at the cost of potential CSP-related issues...", { cause: err });
@@ -3356,7 +3336,7 @@
 	function emitSiteEvent(key, ...args) {
 		try {
 			const logEmit = () => {
-				if (siteEventLoggingEnabled) args.length > 0 ? loggers.siteEvent.log(`Emitted site event 'bytm:siteEvent:${key}' with ${args.length} ${(0, _sv443_network_userutils.autoPlural)("argument", args)}:`, ...args) : loggers.siteEvent.log(`Emitted site event 'bytm:siteEvent:${key}' (without data)`);
+				if (siteEventLoggingEnabled) args.length > 0 ? loggers.siteEvent.log(`Emitted site event "bytm:siteEvent:${key}" with ${args.length} ${(0, _sv443_network_userutils.autoPlural)("argument", args)}:`, ...args) : loggers.siteEvent.log(`Emitted site event "bytm:siteEvent:${key}" (without data)`);
 			};
 			if (!bytmReady) {
 				const startTs = Date.now();
@@ -3364,7 +3344,7 @@
 					bytmReady = true;
 					forceEmitSiteEvent(key, ...args);
 					logEmit();
-					if (Date.now() - startTs > 500) loggers.siteEvent.warn(`Slow siteEvent '${key}'! - took ${Date.now() - startTs}ms from initial emit to "bytm:ready"`);
+					if (Date.now() - startTs > 500) loggers.siteEvent.warn(`Slow siteEvent "${key}"! - took ${Date.now() - startTs}ms from initial emit to "bytm:ready"`);
 				}, { once: true });
 				return;
 			} else {
@@ -3739,12 +3719,12 @@
 						timeout: 6e3
 					});
 				} catch (err) {
-					loggers.misc.error(`Error while sending HEAD request to thumbnail URL for video ID '${videoID}' with quality '${quality}':`, err);
+					loggers.misc.error(`Error while sending HEAD request to thumbnail URL for video ID "${videoID}" with quality "${quality}":`, err);
 				}
 				if (response && response.status < 300 && response.status >= 200) return url;
 			}
 		} catch (err) {
-			throw new Error(`Couldn't get thumbnail URL for video ID '${videoID}': ${err}`, { cause: err });
+			throw new Error(`Couldn't get thumbnail URL for video ID "${videoID}": ${err}`, { cause: err });
 		}
 	}
 	/** Tries to parse an uncompressed or compressed input string as a JSON object */
@@ -3912,18 +3892,18 @@
 		else if (await resourceCacheHas(resourceKey)) return resourceCacheGet(resourceKey);
 		const resourceUrl = await getResourceUrl(resourceKey);
 		try {
-			if (!resourceUrl) throw new Error(`Couldn't find URL for resource '${resourceKey}'`);
+			if (!resourceUrl) throw new Error(`Couldn't find URL for resource "${resourceKey}"`);
 			logResourceFetch(resourceKey);
 			const res = await (0, _sv443_network_userutils.fetchAdvanced)(resourceUrl, {
 				timeout: 5e3,
 				...options?.fetchAdvancedOpts
 			});
-			if (!res.ok) throw new Error(`Couldn't fetch resource '${resourceKey}' at URL '${resourceUrl}' with status ${res.status} (${res.statusText})`);
+			if (!res.ok) throw new Error(`Couldn't fetch resource "${resourceKey}" at URL "${resourceUrl}" with status ${res.status} (${res.statusText})`);
 			const str = await res.text();
 			if (cachedResourcePrefixes.some((prefix) => resourceKey.startsWith(prefix)) && !await resourceCacheHas(resourceKey)) await resourceCacheSet(resourceKey, str);
 			return str;
 		} catch (err) {
-			loggers.misc.error(`Couldn't fetch resource '${resourceKey}' as string from URL '${resourceUrl}' due to an error:`, err);
+			loggers.misc.error(`Couldn't fetch resource "${resourceKey}" as string from URL "${resourceUrl}" due to an error:`, err);
 			return null;
 		}
 	}
@@ -4218,12 +4198,12 @@
 				currentDialogId = openDialogs[0] ?? null;
 				this.removeBgInert();
 				this.close();
-				throw new Error(`A dialog with the same ID of '${this.id}' already exists and is open!`);
+				throw new Error(`A dialog with the same ID of "${this.id}" already exists and is open!`);
 			}
 			if (!this.isMounted()) await this.mount();
 			this.setBgInert();
 			const dialogBg = document.querySelector(`#bytm-${this.id}-dialog-bg`);
-			if (!dialogBg) return loggers.dialog.warn(`Couldn't find background element for dialog with ID '${this.id}'`);
+			if (!dialogBg) return loggers.dialog.warn(`Couldn't find background element for dialog with ID "${this.id}"`);
 			dialogBg.style.visibility = "visible";
 			dialogBg.style.display = "block";
 			currentDialogId = this.id;
@@ -4240,7 +4220,7 @@
 			if (!this.isOpen()) return;
 			this.dialogOpen = false;
 			const dialogBg = document.querySelector(`#bytm-${this.id}-dialog-bg`);
-			if (!dialogBg) return loggers.dialog.warn(`Couldn't find background element for dialog with ID '${this.id}'`);
+			if (!dialogBg) return loggers.dialog.warn(`Couldn't find background element for dialog with ID "${this.id}"`);
 			dialogBg.style.visibility = "hidden";
 			dialogBg.style.display = "none";
 			const oidx = openDialogs.indexOf(this.id);
@@ -5537,7 +5517,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 								icon: "icon-auto_like",
 								onClick: () => use("getAutoLikeDialog")().then((dlg) => dlg.open())
 							}).catch((e) => loggers.autoLike.error("Error while showing auto-like toast:", e));
-							loggers.autoLike.info(`Auto-liked ${getCurrentMediaType()} from channel '${likeChan.name}' (${likeChan.id}) - permalink: https://${getDomain() === "ytm" ? "music.youtube.com/watch?v=" : "youtu.be/"}${new URL(location.href).searchParams.get("v")}`, LogLevel.Info);
+							loggers.autoLike.info(`Auto-liked ${getCurrentMediaType()} from channel "${likeChan.name}" (${likeChan.id}) - permalink: https://${getDomain() === "ytm" ? "music.youtube.com/watch?v=" : "youtu.be/"}${new URL(location.href).searchParams.get("v")}`, LogLevel.Info);
 						} else loggers.autoLike.info("Skipping auto-like, because the like state is currently set to", likeState);
 					};
 					timeout = setTimeout(() => ytmTryAutoLike(), autoLikeTimeoutMs);
@@ -5600,7 +5580,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 										icon: "icon-auto_like",
 										onClick: () => use("getAutoLikeDialog")().then((dlg) => dlg.open())
 									}).catch((e) => loggers.autoLike.error("Error while showing auto-like toast:", e));
-									loggers.autoLike.log(`Auto-liked video from channel '${likeChan.name}' (${likeChan.id})`);
+									loggers.autoLike.log(`Auto-liked video from channel "${likeChan.name}" (${likeChan.id})`);
 								}
 							} });
 						} });
@@ -5643,7 +5623,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 	/** Adds a toggle button to enable or disable auto-liking videos from a channel */
 	async function addAutoLikeToggleBtn(siblingEl, channelId, channelName, extraClasses) {
 		const chan = autoLikeStore.getData().channels.find((ch) => ch.id === channelId);
-		loggers.autoLike.log(`Adding auto-like toggle button for channel with ID '${channelId}' and name '${channelName}' - current state:`, chan);
+		loggers.autoLike.log(`Adding auto-like toggle button for channel with ID "${channelId}" and name "${channelName}" - current state:`, chan);
 		siteEvents.on("autoLikeChannelsUpdated", async () => {
 			const buttonEl = document.querySelector(`.bytm-auto-like-toggle-btn[data-channel-id="${channelId}"]`);
 			if (!buttonEl) return loggers.autoLike.warn("Couldn't find auto-like toggle button for channel ID:", channelId);
@@ -5687,7 +5667,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 						icon: `icon-auto_like${isToggled ? "_enabled" : ""}`,
 						onClick: () => use("getAutoLikeDialog")().then((dlg) => dlg.open())
 					}).catch((e) => loggers.autoLike.error("Error while showing auto-like toast:", e));
-					loggers.autoLike.log(`Toggled auto-like for channel '${channelName}' (ID: '${chanId}') to ${isToggled ? "enabled" : "disabled"}`);
+					loggers.autoLike.log(`Toggled auto-like for channel "${channelName}" (ID: "${chanId}") to ${isToggled ? "enabled" : "disabled"}`);
 				} catch (err) {
 					loggers.autoLike.error("Error while toggling auto-like channel:", err);
 				}
@@ -6170,7 +6150,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			}
 			if (isRemote && typeof newData === "object" && newData !== null && "packet" in newData && newData.packet !== null) relayBroadcastPacket(newData.packet);
 		});
-		else loggers.broadcast.error(`${GM_info.scriptHandler} doesn't have GM.addValueChangeListener support, inter-session communication will not work!`);
+		else loggers.broadcast.errorNoToast(`${GM_info.scriptHandler} doesn't have GM.addValueChangeListener support, inter-session communication will not work!`);
 		getSerializerStoresFull().forEach((store) => {
 			store.on("updateData", (0, _sv443_network_userutils.debounce)(() => {
 				emitBroadcast({
@@ -6181,7 +6161,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			}, 100));
 		});
 		siteEvents.on("broadcast", handleBroadcastPacket);
-		loggers.broadcast.info(`Initialized broadcast module with TxID '${broadcastTxID}'`);
+		loggers.broadcast.info(`Initialized broadcast module with TxID "${broadcastTxID}"`);
 	}
 	/** Called to parse and handle received broadcast packets. */
 	async function handleBroadcastPacket(type, { from, to, packet }) {
@@ -6193,9 +6173,9 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				try {
 					await getSerializerStoresFull().find((s) => s.id === data.id)?.loadData();
 					if (data.id === configStore.id) emitSiteEvent("configChanged", configStore.getData());
-					getFeature("logEvents") && loggers.broadcast.log(`Received "dataStoreUpdate" packet for DataStore with ID "${data.id}", reloaded data for that store`);
+					getFeature("logEvents") && loggers.data.log(`Reloading DataStore "${data.id}" due to received "dataStoreUpdate" broadcast packet`);
 				} catch (err) {
-					loggers.broadcast.log(`Error while handling "dataStoreUpdate" packet for DataStore with ID "${data.id}":`, err);
+					loggers.data.error(`Error while handling "dataStoreUpdate" packet from session "${from}" for DataStore with ID "${data.id}":`, err);
 				}
 				break;
 			}
@@ -6274,8 +6254,8 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			loggers.data.info("Development mode is active. Initializing with static data.json:", data_default, LogLevel.Info);
 			return setStaticData(data_default);
 		} catch (e) {
-			loggers.data.warn(`Failed to fetch remote static data from '${remoteDataUrl}' due to a recoverable error:`, e);
-			loggers.data.info("Falling back to the bundled static data:", getterifyObj(data_default));
+			loggers.data.warn(`Failed to fetch remote static data from "${remoteDataUrl}" due to a recoverable error:`, e);
+			loggers.data.info("Falling back to the bundled static data:", (0, _sv443_network_userutils.getterifyObj)(data_default));
 			return setStaticData(data_default);
 		}
 	}
@@ -6655,7 +6635,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			evt.stopImmediatePropagation();
 			let skipBy = getFeature("arrowKeySkipBy", featDefaults.arrowKeySkipBy.default);
 			if (evt.code === "ArrowLeft") skipBy *= -1;
-			loggers.input.log(`Captured arrow key '${evt.code}' - skipping by ${skipBy} seconds`);
+			loggers.input.log(`Captured arrow key "${evt.code}" - skipping by ${skipBy} seconds`);
 			const vidElem = getVideoElement();
 			if (vidElem && vidElem.readyState > 0) vidElem.currentTime = (0, _sv443_network_userutils.clamp)(vidElem.currentTime + skipBy, 0, vidElem.duration);
 		});
@@ -6671,7 +6651,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		if (newVol !== Number(sliderEl.value)) {
 			sliderEl.value = String(newVol);
 			sliderEl.dispatchEvent(new Event("change", { bubbles: true }));
-			loggers.input.log(`Captured key '${evt.code}' - changed volume to ${newVol}%`);
+			loggers.input.log(`Captured key "${evt.code}" - changed volume to ${newVol}%`);
 		}
 	}
 	/** Initializes the feature that lets users skip by a frame with the period and comma keys while the video is paused */
@@ -6685,7 +6665,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			evt.stopImmediatePropagation();
 			const newTime = vid.currentTime + getFeature("frameSkipAmount") * (evt.code === "Comma" ? -1 : 1);
 			vid.currentTime = (0, _sv443_network_userutils.clamp)(newTime, 0, vid.duration);
-			loggers.input.log(`Captured key '${evt.code}' and skipped to ${Math.floor(newTime / 60)}m ${(newTime % 60).toFixed(1)}s (${Math.floor(newTime * 1e3 % 1e3)}ms)`);
+			loggers.input.log(`Captured key "${evt.code}" and skipped to ${Math.floor(newTime / 60)}m ${(newTime % 60).toFixed(1)}s (${Math.floor(newTime * 1e3 % 1e3)}ms)`);
 		});
 		loggers.input.log("Added frame skip key press listener");
 	}
@@ -6823,7 +6803,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			await pluginPermissionsStore.setData(permStore);
 			setRegisteredPluginPerms(def, granted);
 			emitBroadcast({ type: "pluginsUpdated" });
-			loggers.plugin.info(`Updated permissions for plugin '${pluginKey}' - requested:`, requested, "- granted:", granted, LogLevel.Info);
+			loggers.plugin.info(`Updated permissions for plugin "${pluginKey}" - requested:`, requested, "- granted:", granted, LogLevel.Info);
 			permDlg.close();
 		});
 		footerEl.appendChild(confirmBtn);
@@ -7129,9 +7109,9 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		try {
 			const plKey = getPluginKey(def);
 			const isDevPlugin = getPluginKey(def) === devPluginKey;
-			if (registeredPlugins.has(plKey)) throw new PluginError(`Failed to register plugin '${plKey}': Plugin with the same name and namespace is already registered`);
+			if (registeredPlugins.has(plKey)) throw new PluginError(`Failed to register plugin "${plKey}": Plugin with the same name and namespace is already registered`);
 			const validationErrors = validatePluginDef(def);
-			if (validationErrors) throw new PluginError(`Failed to register plugin${def?.plugin?.name ? ` '${def?.plugin?.name}'` : ""} with invalid definition:\n- ${validationErrors.join("\n- ")}`);
+			if (validationErrors) throw new PluginError(`Failed to register plugin${def?.plugin?.name ? ` "${def?.plugin?.name}"` : ""} with invalid definition:\n- ${validationErrors.join("\n- ")}`);
 			const requestedIntents = defToIntentsBitSet(def);
 			const permStoreEntry = getPermStorePerms(def);
 			if (!isDevPlugin && (!permStoreEntry || permStoreEntry[1] !== requestedIntents)) {
@@ -7154,7 +7134,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				int: grantedPermsInt,
 				array: parseBitSetEnumArray(grantedPermsInt, PluginIntent)
 			};
-			loggers.plugin.info(`Registered plugin '${plKey}'`, LogLevel.Info);
+			loggers.plugin.info(`Registered plugin "${plKey}"`, LogLevel.Info);
 			setTimeout(() => emitOnPlugins("pluginRegistered", (d) => sameDef(d, def), pluginDefToInfo(def)), 0);
 			return {
 				info: getPluginInfo(token, def),
@@ -7163,7 +7143,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				permissions
 			};
 		} catch (err) {
-			loggers.plugin.error(`Failed to register plugin '${getPluginKey(def)}':`, err instanceof PluginError ? err : new PluginError(String(err)));
+			loggers.plugin.error(`Failed to register plugin "${getPluginKey(def)}":`, err instanceof PluginError ? err : new PluginError(String(err)));
 			throw err;
 		}
 	}
@@ -7319,7 +7299,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 	function validatePluginDef(pluginDef) {
 		const errors = [];
 		const addNoPropErr = (jsonPath, type) => errors.push(t("plugin_validation_error.no_property", jsonPath, type));
-		const addInvalidPropErr = (jsonPath, value, examples) => errors.push(tp("plugin_validation_error.invalid_property", examples, jsonPath, value, `'${examples.join("', '")}'`));
+		const addInvalidPropErr = (jsonPath, value, examples) => errors.push(tp("plugin_validation_error.invalid_property", examples, jsonPath, value, `"${examples.join("\", \"")}"`));
 		typeof pluginDef.plugin !== "object" && addNoPropErr("plugin", "object");
 		const { plugin } = pluginDef;
 		!plugin?.name && addNoPropErr("plugin.name", "string");
@@ -7832,7 +7812,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		for (const [selector, fn] of Object.entries(changes)) {
 			const el = document.querySelector(selector);
 			if (!el) {
-				loggers.dialog.warn(`Couldn't find element in welcome menu with selector '${selector}'`);
+				loggers.dialog.warn(`Couldn't find element in welcome menu with selector "${selector}"`);
 				continue;
 			}
 			fn(el);
@@ -9529,7 +9509,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 					});
 					return headerElem;
 				} catch (err) {
-					loggers.configMenu.error(`Error while creating sidenav header for category '${headerId}':`, err);
+					loggers.configMenu.error(`Error while creating sidenav header for category "${headerId}":`, err);
 				}
 			};
 			const sidenavTopSectionCont = createElement("section");
@@ -9580,7 +9560,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				}
 				try {
 					const fmt = (val) => typeof val === "object" ? JSON.stringify(val) : String(val);
-					loggers.configMenu.info(`Feature config changed at key '${key}'${valueHidden ? "" : `, from value '${fmt(initialVal)}' to '${fmt(newVal)}'`}`);
+					loggers.configMenu.info(`Feature config changed at key "${key}"${valueHidden ? "" : `, from value "${fmt(initialVal)}" to "${fmt(newVal)}"`}`);
 					const featConf = structuredClone(getFeatures());
 					featConf[key] = newVal;
 					const changedKeys = initConfig$1 ? Object.keys(featConf).filter((k) => typeof featConf[k] !== "object" && featConf[k] !== initConfig$1[k]) : [];
@@ -9771,7 +9751,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 									e.stopPropagation();
 									await (await getFeatHelpDialog({ featKey })).open();
 								});
-							} else loggers.configMenu.error(`Couldn't create help button SVG element for feature '${featKey}'`);
+							} else loggers.configMenu.error(`Couldn't create help button SVG element for feature "${featKey}"`);
 						}
 						adornmentElem && featLeftSideElem.appendChild(adornmentElem);
 						featLeftSideElem.appendChild(textElem);
@@ -10130,7 +10110,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 						modeDisplayWrapperEl.title = modeDisplayWrapperEl.ariaLabel = modeElTooltip;
 						const svgContent = await resourceAsString(resourceKey);
 						if (!svgContent) {
-							loggers.configMenu.error(`Couldn't create mode display element for mode '${id}' because the resource '${resourceKey}' couldn't be loaded.`);
+							loggers.configMenu.error(`Couldn't create mode display element for mode "${id}" because the resource "${resourceKey}" couldn't be loaded.`);
 							continue;
 						}
 						setInnerHtml(modeDisplayWrapperEl, svgContent);
@@ -10828,9 +10808,9 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 						iTunesUrl && !ac.signal.aborted && ac.abort();
 						const thumbUrl = iTunesUrl?.replace(/(100x100|60x60)/, `${imgRes}x${imgRes}`) ?? bestNativeThumbUrl ?? await getBestThumbnailUrl(videoID);
 						if (thumbUrl) {
-							loggers.layout.log(`Successfully resolved artwork${albumName ? ` for '${primaryArtist} - ${albumName}'` : ". Couldn't find album name, defaulting to best available YT thumbnail"}: ${thumbUrl}`);
+							loggers.layout.log(`Successfully resolved artwork${albumName ? ` for "${primaryArtist} - ${albumName}"` : ". Couldn't find album name, defaulting to best available YT thumbnail"}: ${thumbUrl}`);
 							setThumbOverlayUrl(bestNativeThumbUrl ?? thumbUrl, thumbUrl);
-						} else loggers.layout.warn(`Couldn't get thumbnail URL for album '${primaryArtist} - ${albumName}' or video with ID '${videoID}'`);
+						} else loggers.layout.warn(`Couldn't get thumbnail URL for album "${primaryArtist} - ${albumName}" or video with ID "${videoID}"`);
 					} });
 				} catch (err) {
 					loggers.layout.error("Couldn't apply thumbnail URL to overlay due to an error:", err);
@@ -10881,7 +10861,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 						onInteraction(toggleBtnElem, (e) => {
 							if (e.shiftKey) return openInTab(toggleBtnElem.href, false);
 							const ovlMax = Object.keys(ThumbOvlState).length / 2 - 1;
-							overlayState = overflowVal(overlayState + (e.ctrlKey || e.altKey ? -1 : 1), 0, ovlMax);
+							overlayState = (0, _sv443_network_userutils.overflowVal)(overlayState + (e.ctrlKey || e.altKey ? -1 : 1), 0, ovlMax);
 							if (getCurrentMediaType() === "video" && overlayState === ThumbOvlState.AM) overlayState = ThumbOvlState.Off;
 							toggleBtnElem.dataset.state = ThumbOvlState[overlayState];
 							applyThumbUrl(new URL(location.href).searchParams.get("v"));
@@ -10942,7 +10922,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 					created: Date.now()
 				};
 				entries.push(entry);
-				loggers.layout.log(`Added album artwork template URL for '${artist} - ${albumRaw}' (or video with ID '${videoId}') to cache:`, match.artworkUrl100);
+				loggers.layout.log(`Added album artwork template URL for "${artist} - ${albumRaw}" (or video with ID "${videoId}") to cache:`, match.artworkUrl100);
 				emitInterface("bytm:artworkCacheEntryAdded", {
 					album: albumRaw,
 					artist,
@@ -10950,7 +10930,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				});
 				await artCacheStore.setData({ entries });
 			}
-		} else loggers.layout.warn(`The iTunes API yielded no album info for '${artist} - ${albumRaw}', defaulting to regular YT thumbnail`);
+		} else loggers.layout.warn(`The iTunes API yielded no album info for "${artist} - ${albumRaw}", defaulting to regular YT thumbnail`);
 		return match;
 	}
 	async function initHideCursorOnIdle() {
@@ -11169,6 +11149,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			err(e);
 		}
 	}
+	var initialThumbnailFit;
 	/** Makes the watch page full size */
 	async function initWatchPageFullSize() {
 		if (!await addStyleFromResource("css-watch_page_full_size")) {
@@ -11193,6 +11174,11 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			new ResizeObserver(updateContentHeight).observe(contentEl);
 			updateContentHeight();
 			loggers.layout.log("Initialized watch page full size", contentEl);
+		});
+		siteEvents.on("fullscreenToggled", (isFullscreen) => {
+			const thumbElem = document.querySelector(getSelector("watchPage", "songThumbnail"));
+			if (!initialThumbnailFit) initialThumbnailFit = thumbElem?.getAttribute("object-fit") ?? void 0;
+			thumbElem?.setAttribute("object-fit", isFullscreen ? "CONTAIN" : initialThumbnailFit ?? "CONTAIN");
 		});
 	}
 	/** Truncates long subtitles in the player bar with an ellipsis */
@@ -12061,7 +12047,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		inits.push(["initSearchLyricsPromptHotkey", initSearchLyricsPromptHotkey()], ["initLikeDislikeHotkeys", initLikeDislikeHotkeys()], ["initSiteSwitchHotkey", initSiteSwitchHotkey()], ["initProxyHotkeys", initProxyHotkeys()], ["initSkipToRemTimeHotkey", initSkipToRemTimeHotkey()], ["initSearchBarHotkeys", initSearchBarHotkeys()]);
 		const results = await Promise.allSettled(inits.map(([, promise]) => promise));
 		results.forEach((res, i) => {
-			if (res.status === "rejected") loggers.hotkey.error(`Error while initializing hotkey feature '${inits[i][0]}':`, res.reason);
+			if (res.status === "rejected") loggers.hotkey.error(`Error while initializing hotkey feature "${inits[i][0]}":`, res.reason);
 		});
 		loggers.hotkey.info("Initialized all hotkey features");
 		return results;
@@ -12115,7 +12101,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			let subdomain;
 			if (newDomain === "ytm") subdomain = "music";
 			else if (newDomain === "yt") subdomain = "www";
-			if (!subdomain) throw new Error(`Unrecognized domain '${newDomain}'`);
+			if (!subdomain) throw new Error(`Unrecognized domain "${newDomain}"`);
 			!inNewTab && enableDiscardBeforeUnload();
 			const { pathname, search, hash } = new URL(location.href);
 			const time = isWatchPage ? await getVideoTime(0) : null;
@@ -12123,7 +12109,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			const cleanSearch = search.split("&").filter((param) => !param.match(/^\??(t|time_continue)=/)).join("&");
 			const newSearch = typeof time === "number" && time > videoTimeThreshold ? cleanSearch.includes("?") ? `${cleanSearch.startsWith("?") ? cleanSearch : "?" + cleanSearch}&time_continue=${time}` : `?time_continue=${time}` : cleanSearch;
 			const newUrl = `https://${subdomain}.youtube.com${pathname}${newSearch}${hash}`;
-			loggers.hotkey.info(`Switching to domain '${newDomain}' at ${newUrl}`);
+			loggers.hotkey.info(`Switching to domain "${newDomain}" at ${newUrl}`);
 			if (inNewTab) (0, _sv443_network_userutils.openInNewTab)(newUrl, true);
 			else location.assign(newUrl);
 		} catch (err) {
@@ -12378,7 +12364,7 @@ Build #${buildNumber$1} (dev mode)
 			endCfgDur();
 			setLogLevel(features.logLevel);
 			const sesId = getSessionId();
-			loggers.init.info(`Session started with ID '${sesId === null ? "(Error: sessionStorage not available)" : sesId}'`);
+			loggers.init.info(`Session started with ID "${sesId === null ? "(Error: sessionStorage not available)" : sesId}"`);
 			const endResCacheDur = measureInitDuration("initResourceCache");
 			await initResourceCache();
 			endResCacheDur();
@@ -12806,7 +12792,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "6f3ddbf29",
+				buildNumber: "b56f458d7",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
