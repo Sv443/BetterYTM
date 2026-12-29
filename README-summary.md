@@ -65,11 +65,12 @@ By obtaining a copy of BetterYTM, you confirm to acknowledge the [license terms]
 ## Integrations
 BetterYTM integrates with other extensions and tools to adjust their behavior and provide a smoother experience:
 - [Apple Music](https://music.apple.com/) (album artworks for thumbnail overlay)
-- [Dark Reader](https://darkreader.org/) (disabled fully or partially)
-- [Enhancer for YouTube](https://www.mrfdev.com/enhancer-for-youtube) (BYTM respects the set theme)
+- [Better Lyrics](https://betterlyrics.org/) (various compatibility adjustments)
+- [Dark Reader](https://darkreader.org/) (extension will be disabled on YTM)
+- [Enhancer for YouTube](https://www.mrfdev.com/enhancer-for-youtube) (BYTM's styling respects the set theme)
 - [Return YouTube Dislike](https://returnyoutubedislike.com/) (shows approx. like and dislike counts)
-- [SponsorBlock](https://sponsor.ajay.app/) (compatibility adjustments)
-- [ThemeSong](https://github.com/KristofferTroncoso/ThemeSong) (BYTM respects the set theme)
+- [SponsorBlock](https://sponsor.ajay.app/) (various compatibility adjustments)
+- [ThemeSong](https://github.com/KristofferTroncoso/ThemeSong) (BYTM's styling respects the set theme)
 - [Thumbnail Rating Bar for YouTube](https://github.com/elliotwaite/thumbnail-rating-bar-for-youtube) (rating bars can be removed on YTM)
   
 To find out more about these integrations, [click here](https://github.com/Sv443/BetterYTM/blob/main/src/dev/integrations.md)
