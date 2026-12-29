@@ -1356,6 +1356,8 @@ export async function initSwapLikeDislikeBtns() {
 
 //#region watch page full size
 
+let initialThumbnailFit: string | undefined;
+
 /** Makes the watch page full size */
 export async function initWatchPageFullSize() {
   if(!await addStyleFromResource("css-watch_page_full_size")) {
@@ -1388,6 +1390,14 @@ export async function initWatchPageFullSize() {
     updateContentHeight();
 
     loggers.layout.log("Initialized watch page full size", contentEl);
+  });
+
+  siteEvents.on("fullscreenToggled", (isFullscreen) => {
+    const thumbElem = document.querySelector<HTMLElement>(getSelector("watchPage", "songThumbnail"));
+    if(!initialThumbnailFit)
+      initialThumbnailFit = thumbElem?.getAttribute("object-fit") ?? undefined;
+
+    thumbElem?.setAttribute("object-fit", isFullscreen ? "CONTAIN" : initialThumbnailFit ?? "CONTAIN");
   });
 }
 

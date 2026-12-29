@@ -201,6 +201,9 @@
       },
       "songImg": {
         "ytm": "ytmusic-player #song-image"
+      },
+      "songThumbnail": {
+        "ytm": "#song-image yt-img-shadow#thumbnail"
       }
     },
     "songLists": {
