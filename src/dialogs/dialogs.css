@@ -100,7 +100,7 @@
 
 /* #region cfg menu adornments */
 
-@keyframes svgPathFadeInOut {
+@keyframes svg-path-fade-in-out {
   0%,
   100% {
     opacity: 1;
@@ -129,12 +129,12 @@
 
 .bytm-warning-icon svg path.circle {
   fill: var(--bytm-error-col, #fff);
-  animation: svgPathFadeInOut 1.5s infinite;
+  animation: svg-path-fade-in-out 1.5s infinite;
 }
 
 .bytm-warning-icon svg path.bang {
   fill: var(--bytm-error-col, #fff);
-  animation: svgPathFadeInOut 1.5s infinite;
+  animation: svg-path-fade-in-out 1.5s infinite;
 }
 
 .bytm-reload-icon svg path {
