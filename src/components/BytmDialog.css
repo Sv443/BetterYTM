@@ -246,66 +246,6 @@
   cursor: pointer;
 }
 
-.bytm-dialog .bytm-ftitem {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 1.4em;
-  padding: 8px 20px;
-}
-
-.bytm-dialog .bytm-ftitem:hover {
-  background-color: var(--bytm-dialog-bg-highlight);
-}
-
-.bytm-ftitem-leftside {
-  display: flex;
-  align-items: center;
-  min-height: 24px;
-}
-
-.bytm-ftconf-ctrl {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  margin-left: 10px;
-}
-
-.bytm-ftconf-label {
-  user-select: none;
-}
-
-.bytm-slider-label {
-  margin-right: 10px;
-}
-
-.bytm-ftconf-input.bytm-hotkey-input {
-  cursor: pointer;
-  min-width: 80px;
-}
-
-.bytm-ftconf-input[type="number"] {
-  width: 75px;
-}
-
-.bytm-ftconf-input[type="range"] {
-  width: 200px;
-}
-
-.bytm-ftconf-input[type="text"] {
-  width: 200px;
-}
-
-.bytm-ftconf-input[type="checkbox"] {
-  margin-left: 5px;
-}
-
-select.bytm-ftconf-input {
-  min-width: 180px;
-  cursor: revert;
-}
-
 #bytm-export-dialog-text,
 #bytm-import-dialog-text {
   font-size: 1.6em;
@@ -446,20 +386,6 @@ select.bytm-ftconf-input {
 #bytm-feat-help-dialog-desc {
   font-size: 1.7rem;
   padding-bottom: 10px;
-}
-
-.bytm-ftitem-help-btn {
-  width: 24px !important;
-  height: 24px !important;
-}
-
-.bytm-ftitem-help-btn svg {
-  width: 18px !important;
-  height: 18px !important;
-}
-
-.bytm-ftitem-help-btn svg > path {
-  fill: #b3bec7 !important;
 }
 
 hr {
