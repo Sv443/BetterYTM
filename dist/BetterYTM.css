@@ -2534,8 +2534,12 @@ button.bytm-btn:not(.no-min-width) {
 .bytm-cfg-menu-option-item:hover {
   background-color: var(
     --ts-overlay-highlighted-color,
-    var(--yt-spec-badge-chip-background, #3e3e3e)
+    var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.2))
   );
+}
+
+.bytm-cfg-menu-option-item:active {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .bytm-cfg-menu-option-icon {
