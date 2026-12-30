@@ -5,6 +5,7 @@ import { getOS } from "@util/pure.ts";
 import { hasKey, t } from "@util/translations.ts";
 import { createElement } from "@util/element.ts";
 import type { HotkeyObj } from "@/types.ts";
+import type { BytmDialog } from "@comp/BytmDialog.ts";
 import "@comp/hotkeyInput.css";
 
 type HotkeyInputProps = {
@@ -14,7 +15,11 @@ type HotkeyInputProps = {
   createTitle?: (value: string) => string;
 };
 
-let otherHotkeyInputActive = false;
+/**
+ * Identifies the hotkey input that is currently in the "active" state, if any.  
+ * Uses `Symbol` to ensure the different hotkey input element instances can toggle this off independently.
+ */
+let activeHkInput: symbol | undefined;
 
 const reservedKeys = ["ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight", "Meta", "Tab", "Space", " "];
 
@@ -51,11 +56,15 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
   resetElem.textContent = `(${t("reset")})`;
   resetElem.ariaLabel = resetElem.title = t("hotkey_input_click_to_reset_tooltip");
 
-  const deactivate = (force = false) => {
-    if(!otherHotkeyInputActive && !force)
+  const instanceId = Symbol();
+
+  const deactivate = () => {
+    if(activeHkInput === instanceId) {
+      activeHkInput = undefined;
+      emitSiteEvent("hotkeyInputActive", false);
+    }
+    if(inputElem.dataset.state !== "active")
       return;
-    emitSiteEvent("hotkeyInputActive", false);
-    otherHotkeyInputActive = false;
     const curHk = currentHotkey ?? initialValue;
     if(typeof curHk?.code === "string") {
       getHkInputContent(curHk).then(content => {
@@ -70,20 +79,35 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
   };
 
   const activate = () => {
-    if(otherHotkeyInputActive)
+    if(activeHkInput)
       return;
+    activeHkInput = instanceId;
     emitSiteEvent("hotkeyInputActive", true);
-    otherHotkeyInputActive = true;
     inputElem.innerText = "< ... >";
     inputElem.dataset.state = infoElem.dataset.state = "active";
     inputElem.ariaLabel = inputElem.title = t("click_to_cancel_tooltip");
   };
 
-  // bandaid fix for the legacy config menu
+  // bandaid fix for the legacy config menu:
   const remountAC = new AbortController();
   siteEvents.once("recreateCfgMenu", () => remountAC.abort());
 
-  window.addEventListener("bytm:dialogClosed:cfg-menu", () => inputElem.dataset.state === "active" && deactivate(true), { signal: remountAC.signal });
+  // deactivate after closing the legacy config menu:
+  window.addEventListener("bytm:dialogClosed:cfg-menu", () => {
+    if(inputElem.closest(".bytm-menu"))
+      deactivate();
+  }, { signal: remountAC.signal });
+
+  // deactivate after closing generic BytmDialogs:
+  window.addEventListener("bytm:dialogClosed", (event) => {
+    if(!("detail" in event) || typeof event.detail !== "object")
+      return;
+
+    const dialog = (event as CustomEvent<BytmDialog | undefined>).detail!;
+
+    if(inputElem.closest(`bytm-${dialog.id}-dialog`))
+      deactivate();
+  }, { signal: remountAC.signal });
 
   onInteraction(resetElem, async (e: MouseEvent | KeyboardEvent) => {
     e.preventDefault();
@@ -101,41 +125,15 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
   if(initialValue)
     setInnerHtml(infoElem, getHotkeyModifiersHtml(initialValue));
 
-  let lastKeyDown: HotkeyObj | undefined;
-
-  document.addEventListener("keypress", async (e) => {
-    if(inputElem.dataset.state === "inactive")
-      return;
-    if(lastKeyDown?.code === e.code && lastKeyDown?.shift === e.shiftKey && lastKeyDown?.ctrl === e.ctrlKey && lastKeyDown?.alt === e.altKey)
-      return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    const hotkey = {
-      code: e.code,
-      shift: e.shiftKey,
-      ctrl: e.ctrlKey,
-      alt: e.altKey,
-    } satisfies HotkeyObj;
-
-    inputElem.innerText = await getHkInputContent(hotkey);
-    inputElem.dataset.state = infoElem.dataset.state = "inactive";
-    setInnerHtml(infoElem, getHotkeyModifiersHtml(hotkey));
-    inputElem.ariaLabel = inputElem.title = t("click_to_cancel_tooltip");
-
-    onChange(hotkey);
-    currentHotkey = hotkey;
-  }, { signal: remountAC.signal });
-
-  document.addEventListener("keydown", async (e) => {
-    if(reservedKeys.filter(k => k !== "Tab").includes(e.code))
-      return;
+  document.addEventListener("keydown", (e) => {
     if(inputElem.dataset.state !== "active")
       return;
-    if(e.code === "Tab" || e.code === "Escape" || interactionKeys.includes(e.code)) {
+    if(e.code === "Tab" || e.code === "Escape") {
       deactivate();
       return;
     }
+    if(reservedKeys.includes(e.code) || interactionKeys.includes(e.code))
+      return;
     if(["ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight"].includes(e.code))
       return;
 
@@ -150,21 +148,11 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
     } satisfies HotkeyObj;
 
     const keyChanged = initialHotkey?.code !== hotkey.code || initialHotkey?.shift !== hotkey.shift || initialHotkey?.ctrl !== hotkey.ctrl || initialHotkey?.alt !== hotkey.alt;
-    lastKeyDown = hotkey;
 
     onChange(hotkey);
     currentHotkey = hotkey;
-
-    if(keyChanged) {
-      deactivate();
-      resetElem.classList.remove("bytm-hidden");
-    }
-    else
-      resetElem.classList.add("bytm-hidden");
-
-    inputElem.innerText = await getHkInputContent(hotkey);
-    inputElem.dataset.state = infoElem.dataset.state = "inactive";
-    setInnerHtml(infoElem, getHotkeyModifiersHtml(hotkey));
+    resetElem.classList.toggle("bytm-hidden", !keyChanged);
+    deactivate();
   }, { signal: remountAC.signal });
 
   const unsub = siteEvents.on("cfgMenuClosed", deactivate);
@@ -177,7 +165,7 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
       deactivate();
   }, { signal: remountAC.signal });
   inputElem.addEventListener("keydown", (e) => {
-    if(reservedKeys.includes(e.code))
+    if(reservedKeys.includes(e.code) || interactionKeys.includes(e.code))
       return;
     if(inputElem.dataset.state === "inactive")
       activate();
