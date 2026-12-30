@@ -191,7 +191,7 @@ export async function fetchLyricsUrls(artist: string, song: string): Promise<Omi
 
     const fetchUrl = String(constructUrl(`${getFeature("geniUrlBase")}/search`, {
       disableFuzzy: null, // value-less param
-      source: `${scriptInfo.name} v${scriptInfo.version}${mode === "development" ? "-dev" : ""}`,
+      source: `${scriptInfo.name} v${scriptInfo.version}${mode === "development" ? "-dev" : ""}`, // for optimizing traffic on geniURL's side
       q: `${artist} ${song}`,
     }));
 

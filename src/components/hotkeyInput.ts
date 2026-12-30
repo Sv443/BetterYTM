@@ -100,7 +100,7 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
 
   // deactivate after closing generic BytmDialogs:
   window.addEventListener("bytm:dialogClosed", (event) => {
-    if(!("detail" in event) || typeof event.detail !== "object")
+    if(!("detail" in event) || typeof event.detail !== "object" || event.detail === null)
       return;
 
     const dialog = (event as CustomEvent<BytmDialog | undefined>).detail!;
