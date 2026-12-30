@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@40083f9d5/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@d30dfc1ba/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Wed, 30 Dec 2026 14:27:42 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Wed, 30 Dec 2026 15:23:00 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ 40083f9d5                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ d30dfc1ba                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ JHzeKKwSqLa2                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ 9CE283YWs2Lb                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3134,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "40083f9d5";
+	var buildNumber$1 = "d30dfc1ba";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798640862780;
+	var buildTimestamp = 1798644180130;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -13024,7 +13024,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			if (inputElem.closest(".bytm-menu")) deactivate();
 		}, { signal: remountAC.signal });
 		window.addEventListener("bytm:dialogClosed", (event) => {
-			if (!("detail" in event) || typeof event.detail !== "object") return;
+			if (!("detail" in event) || typeof event.detail !== "object" || event.detail === null) return;
 			const dialog = event.detail;
 			if (inputElem.closest(`bytm-${dialog.id}-dialog`)) deactivate();
 		}, { signal: remountAC.signal });
@@ -18917,7 +18917,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "40083f9d5",
+				buildNumber: "d30dfc1ba",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
