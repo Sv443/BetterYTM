@@ -895,13 +895,15 @@ function registerDevCommands() {
       const columns = ["#", "Self?", "Domain:", "Initialized:", "Session ID:", "TxID:", "Version:", "Build Number:", "Session Title:"];
       const columnAlign: TableColumnAlign[] = ["right", "left", "left", "right", "left", "left", "left", "left", "left"];
 
-      const styles = columns.reduce((a) => ([
+      const tableStyles = columns.reduce((a) => ([
         ...a,
         "color: #db3; font-weight: bold;",
-        "color: inherit; font-weight: inherit;",
+        "color: revert; font-weight: revert;",
       ]), [] as string[]);
 
-      console.log(`${loggers.command.conPrefix} Collected information from ${sessions.length} open ${autoPlural("tab", sessions)}:\n${
+      const [prefix, ...prefixStyles] = loggers.command.getPrefix();
+
+      console.log(`${prefix} Collected information from ${sessions.length} open ${autoPlural("tab", sessions)}:\n${
         createTable([
           columns,
           ...sessions.map(([txID, { sessionId, version, buildNumber, title, domain, initTime }], i) => {
@@ -925,7 +927,7 @@ function registerDevCommands() {
               return ["%c", "%c"];
           },
         })
-      }`, ...styles);
+      }`, ...prefixStyles, ...tableStyles);
       unsub();
     }, 300);
 

@@ -302,7 +302,7 @@ export class Logger {
 
     const regularStyles = [
       ...baseStyles,
-      `${commonStyle}background: revert; font-size: 0.5em;`,
+      `${commonStyle}background: revert;`,
     ];
 
     const dbgStyles = [
