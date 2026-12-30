@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@b56f458d7/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@40083f9d5/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Tue, 29 Dec 2026 22:32:05 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Wed, 30 Dec 2026 14:27:42 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ b56f458d7                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ 40083f9d5                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ ZRQOWOEIJ3tu                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ JHzeKKwSqLa2                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3134,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "b56f458d7";
+	var buildNumber$1 = "40083f9d5";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798583525346;
+	var buildTimestamp = 1798640862780;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -3386,7 +3386,7 @@ Has: ${checksum}`);
 				`${commonStyle}background: revert; font-size: 0.5em;`,
 				`${commonStyle}border: 1px solid ${lightenColor(Logger.getCategoryColor(this.category), 65)}; background: ${Logger.getCategoryColor(this.category)};`
 			];
-			const regularStyles = [...baseStyles, `${commonStyle}background: revert; font-size: 0.5em;`];
+			const regularStyles = [...baseStyles, `${commonStyle}background: revert;`];
 			const dbgStyles = [
 				...baseStyles,
 				`${commonStyle}background: revert; font-size: 0.5em;`,
@@ -12953,7 +12953,11 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 	}
 	//#endregion
 	//#region src/components/hotkeyInput.ts
-	var otherHotkeyInputActive = false;
+	/**
+	* Identifies the hotkey input that is currently in the "active" state, if any.  
+	* Uses `Symbol` to ensure the different hotkey input element instances can toggle this off independently.
+	*/
+	var activeHkInput;
 	var reservedKeys = [
 		"ShiftLeft",
 		"ShiftRight",
@@ -12990,10 +12994,13 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		resetElem.tabIndex = 0;
 		resetElem.textContent = `(${t("reset")})`;
 		resetElem.ariaLabel = resetElem.title = t("hotkey_input_click_to_reset_tooltip");
-		const deactivate = (force = false) => {
-			if (!otherHotkeyInputActive && !force) return;
-			emitSiteEvent("hotkeyInputActive", false);
-			otherHotkeyInputActive = false;
+		const instanceId = Symbol();
+		const deactivate = () => {
+			if (activeHkInput === instanceId) {
+				activeHkInput = void 0;
+				emitSiteEvent("hotkeyInputActive", false);
+			}
+			if (inputElem.dataset.state !== "active") return;
 			const curHk = currentHotkey ?? initialValue;
 			if (typeof curHk?.code === "string") getHkInputContent(curHk).then((content) => {
 				inputElem.innerText = content;
@@ -13004,16 +13011,23 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			setInnerHtml(infoElem, curHk ? getHotkeyModifiersHtml(curHk) : "");
 		};
 		const activate = () => {
-			if (otherHotkeyInputActive) return;
+			if (activeHkInput) return;
+			activeHkInput = instanceId;
 			emitSiteEvent("hotkeyInputActive", true);
-			otherHotkeyInputActive = true;
 			inputElem.innerText = "< ... >";
 			inputElem.dataset.state = infoElem.dataset.state = "active";
 			inputElem.ariaLabel = inputElem.title = t("click_to_cancel_tooltip");
 		};
 		const remountAC = new AbortController();
 		siteEvents.once("recreateCfgMenu", () => remountAC.abort());
-		window.addEventListener("bytm:dialogClosed:cfg-menu", () => inputElem.dataset.state === "active" && deactivate(true), { signal: remountAC.signal });
+		window.addEventListener("bytm:dialogClosed:cfg-menu", () => {
+			if (inputElem.closest(".bytm-menu")) deactivate();
+		}, { signal: remountAC.signal });
+		window.addEventListener("bytm:dialogClosed", (event) => {
+			if (!("detail" in event) || typeof event.detail !== "object") return;
+			const dialog = event.detail;
+			if (inputElem.closest(`bytm-${dialog.id}-dialog`)) deactivate();
+		}, { signal: remountAC.signal });
 		onInteraction(resetElem, async (e) => {
 			e.preventDefault();
 			e.stopImmediatePropagation();
@@ -13026,32 +13040,13 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			inputElem.ariaLabel = inputElem.title = createTitle(hotkeyToString(initialValue));
 		});
 		if (initialValue) setInnerHtml(infoElem, getHotkeyModifiersHtml(initialValue));
-		let lastKeyDown;
-		document.addEventListener("keypress", async (e) => {
-			if (inputElem.dataset.state === "inactive") return;
-			if (lastKeyDown?.code === e.code && lastKeyDown?.shift === e.shiftKey && lastKeyDown?.ctrl === e.ctrlKey && lastKeyDown?.alt === e.altKey) return;
-			e.preventDefault();
-			e.stopImmediatePropagation();
-			const hotkey = {
-				code: e.code,
-				shift: e.shiftKey,
-				ctrl: e.ctrlKey,
-				alt: e.altKey
-			};
-			inputElem.innerText = await getHkInputContent(hotkey);
-			inputElem.dataset.state = infoElem.dataset.state = "inactive";
-			setInnerHtml(infoElem, getHotkeyModifiersHtml(hotkey));
-			inputElem.ariaLabel = inputElem.title = t("click_to_cancel_tooltip");
-			onChange(hotkey);
-			currentHotkey = hotkey;
-		}, { signal: remountAC.signal });
-		document.addEventListener("keydown", async (e) => {
-			if (reservedKeys.filter((k) => k !== "Tab").includes(e.code)) return;
+		document.addEventListener("keydown", (e) => {
 			if (inputElem.dataset.state !== "active") return;
-			if (e.code === "Tab" || e.code === "Escape" || interactionKeys.includes(e.code)) {
+			if (e.code === "Tab" || e.code === "Escape") {
 				deactivate();
 				return;
 			}
+			if (reservedKeys.includes(e.code) || interactionKeys.includes(e.code)) return;
 			if ([
 				"ShiftLeft",
 				"ShiftRight",
@@ -13069,16 +13064,10 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				alt: e.altKey
 			};
 			const keyChanged = initialHotkey?.code !== hotkey.code || initialHotkey?.shift !== hotkey.shift || initialHotkey?.ctrl !== hotkey.ctrl || initialHotkey?.alt !== hotkey.alt;
-			lastKeyDown = hotkey;
 			onChange(hotkey);
 			currentHotkey = hotkey;
-			if (keyChanged) {
-				deactivate();
-				resetElem.classList.remove("bytm-hidden");
-			} else resetElem.classList.add("bytm-hidden");
-			inputElem.innerText = await getHkInputContent(hotkey);
-			inputElem.dataset.state = infoElem.dataset.state = "inactive";
-			setInnerHtml(infoElem, getHotkeyModifiersHtml(hotkey));
+			resetElem.classList.toggle("bytm-hidden", !keyChanged);
+			deactivate();
 		}, { signal: remountAC.signal });
 		const unsub = siteEvents.on("cfgMenuClosed", deactivate);
 		remountAC.signal.addEventListener("abort", () => unsub());
@@ -13087,7 +13076,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			else deactivate();
 		}, { signal: remountAC.signal });
 		inputElem.addEventListener("keydown", (e) => {
-			if (reservedKeys.includes(e.code)) return;
+			if (reservedKeys.includes(e.code) || interactionKeys.includes(e.code)) return;
 			if (inputElem.dataset.state === "inactive") activate();
 		}, { signal: remountAC.signal });
 		wrapperElem.appendChild(resetElem);
@@ -18928,7 +18917,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "b56f458d7",
+				buildNumber: "40083f9d5",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
@@ -18961,12 +18950,13 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 					"left",
 					"left"
 				];
-				const styles = columns.reduce((a) => [
+				const tableStyles = columns.reduce((a) => [
 					...a,
 					"color: #db3; font-weight: bold;",
-					"color: inherit; font-weight: inherit;"
+					"color: revert; font-weight: revert;"
 				], []);
-				console.log(`${loggers.command.conPrefix} Collected information from ${sessions.length} open ${autoPlural$1("tab", sessions)}:\n${createTable([columns, ...sessions.map(([txID, { sessionId, version, buildNumber, title, domain, initTime }], i) => {
+				const [prefix, ...prefixStyles] = loggers.command.getPrefix();
+				console.log(`${prefix} Collected information from ${sessions.length} open ${autoPlural$1("tab", sessions)}:\n${createTable([columns, ...sessions.map(([txID, { sessionId, version, buildNumber, title, domain, initTime }], i) => {
 					const initSince = secsToTimeStr(Math.floor((Date.now() - initTime) / 1e3)).padStart(4, "0");
 					return [
 						i + 1,
@@ -18984,7 +18974,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 					applyCellStyle(i) {
 						if (i === 0) return ["%c", "%c"];
 					}
-				})}`, ...styles);
+				})}`, ...prefixStyles, ...tableStyles);
 				unsub();
 			}, 300);
 			emitBroadcast({ type: "discoverSessions" });
