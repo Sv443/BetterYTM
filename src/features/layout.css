@@ -370,7 +370,7 @@ button.bytm-btn:not(.no-min-width) {
 .bytm-cfg-menu-option-item:hover {
   background-color: var(
     --ts-overlay-highlighted-color,
-    var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.2))
+    var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1))
   );
 }
 

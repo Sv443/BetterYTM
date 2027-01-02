@@ -722,6 +722,7 @@ export async function mountCfgMenu() {
 
         const ftConfElem = createElement("div");
         ftConfElem.classList.add("bytm-ftitem");
+        ftConfElem.dataset.featureKey = featKey;
 
         {
           const featLeftSideElem = createElement("div");
@@ -735,11 +736,13 @@ export async function mountCfgMenu() {
             "min" in ftInfo && extraTxts.push(`min: ${ftInfo.min}`);
             "max" in ftInfo && extraTxts.push(`max: ${ftInfo.max}`);
             "step" in ftInfo && extraTxts.push(`step: ${ftInfo.step}`);
+            "tags" in ftInfo && extraTxts.push(`tags: ${ftInfo.tags?.join(", ")}`);
+            "since" in ftInfo && extraTxts.push(`since: ${ftInfo.since}`);
 
-            const rel = "reloadRequired" in ftInfo && ftInfo.reloadRequired !== false ? "reload required - " : "";
-            const adv = ftInfo.advanced ? "advanced feature - " : "";
+            "reloadRequired" in ftInfo && ftInfo.reloadRequired !== false && extraTxts.push("reload required");
+            ftInfo.advanced && extraTxts.push("advanced feature");
 
-            ftConfElem.title = `[Dev] ${ftInfo.category} > ${ftInfo.group} > ${featKey}${extraTxts.length > 0 ? `\n${extraTxts.join(" - ")}` : ""}\n(${rel}${adv}since v${ftInfo.since})`;
+            ftConfElem.title = `[Dev] ${ftInfo.category} > ${ftInfo.group} > ${featKey}${extraTxts.length > 0 ? `\n${extraTxts.join(" - ")}` : ""}`;
           }
 
           if(!await hasKeyFor("en-US", `feature_desc.${featKey}`)) {
