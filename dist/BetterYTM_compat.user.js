@@ -7,7 +7,7 @@
 // @license           AGPL-3.0-or-later
 // @author            Sv443
 // @copyright         Sv443 (https://github.com/Sv443)
-// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@c1b121c48/assets/images/logo/logo_dev_48.png
+// @icon              https://cdn.jsdelivr.net/gh/Sv443/BetterYTM@a3df9337d/assets/images/logo/logo_dev_48.png
 // @match             https://music.youtube.com/*
 // @match             https://www.youtube.com/*
 // @match             https://m.youtube.com/*
@@ -130,11 +130,11 @@
   ┌────────────────┬───────────────────────────────┬────────────────────────────────────────────────────────────────────────────┐
   │ Build Mode:    │ development                   │ (Affects default config values, GM menu commands, and dev tooltips)        │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Time:    │ Wed, 30 Dec 2026 15:58:28 GMT │ (UTC timestamp of when the script was built)                               │
+  │ Build Time:    │ Sat, 02 Jan 2027 17:47:43 GMT │ (UTC timestamp of when the script was built)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build Number:  │ c1b121c48                     │ (8-character SHA of the previous Git commit)                               │
+  │ Build Number:  │ a3df9337d                     │ (8-character SHA of the previous Git commit)                               │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
-  │ Build UID:     │ 95baDlHT11bp                  │ (Random string appended to URLs to force-refresh cached assets)            │
+  │ Build UID:     │ kZy86cypK107                  │ (Random string appended to URLs to force-refresh cached assets)            │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
   │ Asset Source:  │ jsdelivr                      │ (Where all assets like image files, styles, JSONs, etc. are loaded from)   │
   ├────────────────┼───────────────────────────────┼────────────────────────────────────────────────────────────────────────────┤
@@ -3134,9 +3134,9 @@ Has: ${checksum}`);
 	/** Which host the userscript was installed from - github, greasyfork or openuserjs. */
 	var host$1 = "github";
 	/** The build number of the userscript. This is the 8 character SHA1 hash of the commit that was made prior to building. */
-	var buildNumber$1 = "c1b121c48";
+	var buildNumber$1 = "a3df9337d";
 	/** When the script was built, as a 13 digit UNIX timestamp. */
-	var buildTimestamp = 1798646308025;
+	var buildTimestamp = 1798912063210;
 	/** The source of the assets - github, jsdelivr or local. */
 	var assetSource = "jsdelivr";
 	/** The port of the dev server. Only used in dev builds when `assetSource` is set to `local`. */
@@ -6827,6 +6827,11 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 	*/
 	function sanitizeUnicode(str) {
 		return str.replace(singleQuotesRegex, "'").replace(doubleQuotesRegex, "\"").replace(commaRegex, ",").replace(periodRegex, ".").replace(unicodeSpaceRegex, " ").replace(invisCharRegex, "").trim();
+	}
+	/** Checks whether the given keyboard event matches the given hotkey object. */
+	function hotkeyMatches(evt, hk) {
+		if (typeof hk !== "object" || typeof hk.code !== "string") return false;
+		return evt.code === hk.code && evt.shiftKey === hk.shift && evt.ctrlKey === hk.ctrl && evt.altKey === hk.alt;
 	}
 	//#endregion
 	//#region src/utils/unloadGuard.ts
@@ -10984,7 +10989,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				destroyOnClose: true,
 				small: true,
 				renderHeader: renderHeader$5,
-				renderBody: () => renderBody$5({
+				renderBody: () => renderBody$6({
 					latestTag,
 					changelogHtml
 				})
@@ -11000,7 +11005,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		return logoEl;
 	}
 	var disableUpdateCheck = false;
-	async function renderBody$5({ latestTag, changelogHtml }) {
+	async function renderBody$6({ latestTag, changelogHtml }) {
 		disableUpdateCheck = false;
 		const wrapperEl = createElement("div");
 		const pEl = createElement("p");
@@ -11489,6 +11494,8 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 	* that store volatile-ish data.
 	*/
 	var getSerializerStoresFull = () => wrapStores(getStores(true));
+	/** Array of IDs of all stores included in the DataStoreSerializer instance obtained via {@linkcode getSerializerStores()} or {@linkcode getSerializerStores()}, depending on if {@linkcode full} is set to true or false (default). */
+	var getSerializerStoresIds = (full = false) => (full ? getSerializerStoresFull : getSerializerStores)().map((store) => store.id);
 	/** Returns the DataStoreSerializer instance for all DataStore instances that manage crucial data. Doesn't include the full list of stores (caches, etc.) by default. */
 	function getDSSerializer(full = false) {
 		const dsOpts = {
@@ -11958,7 +11965,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				small: true,
 				verticalAlign: "top",
 				renderHeader: renderHeader$4,
-				renderBody: renderBody$4,
+				renderBody: renderBody$5,
 				renderFooter: renderFooter$2
 			});
 			siteEvents.on("autoLikeChannelsUpdated", async () => {
@@ -12017,7 +12024,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		headerEl.textContent = headerEl.ariaLabel = t("auto_like_channels_dialog_title");
 		return headerEl;
 	}
-	async function renderBody$4() {
+	async function renderBody$5() {
 		const contElem = createElement("div");
 		const descriptionEl = createElement("p");
 		descriptionEl.classList.add("bytm-auto-like-channels-desc");
@@ -12857,7 +12864,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			destroyOnClose: true,
 			small: true,
 			renderHeader: renderHeader$3,
-			renderBody: (dlg) => renderBody$3(dlg, def),
+			renderBody: (dlg) => renderBody$4(dlg, def),
 			renderFooter: (dlg) => renderFooter$1(dlg, def)
 		});
 	}
@@ -12871,7 +12878,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		titleElem.textContent = t("plugin_permissions_dialog.title");
 		return titleElem;
 	}
-	async function renderBody$3(permDlg, def) {
+	async function renderBody$4(permDlg, def) {
 		const pluginKey = getPluginKey(def);
 		const permsListCont = createElement("div");
 		permsListCont.id = "bytm-plugin-perms-container";
@@ -13559,7 +13566,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 			destroyOnClose: true,
 			small: true,
 			renderHeader: renderHeader$2,
-			renderBody: renderBody$2
+			renderBody: renderBody$3
 		});
 	}
 	async function renderHeader$2() {
@@ -13572,7 +13579,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		titleElem.textContent = t("plugin_list.title");
 		return titleElem;
 	}
-	async function renderBody$2(dlg) {
+	async function renderBody$3(dlg) {
 		const listContainerEl = createElement("div");
 		listContainerEl.id = "bytm-plugin-list-container";
 		const registeredPlugins = getRegisteredPlugins();
@@ -13743,7 +13750,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				closeOnEscPress: true,
 				destroyOnClose: true,
 				renderHeader: renderHeader$1,
-				renderBody: renderBody$1,
+				renderBody: renderBody$2,
 				renderFooter
 			});
 			welcomeDialog.on("render", retranslateWelcomeMenu);
@@ -13768,7 +13775,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		titleWrapperElem.appendChild(titleElem);
 		return titleWrapperElem;
 	}
-	async function renderBody$1() {
+	async function renderBody$2() {
 		const contentWrapper = createElement("div");
 		contentWrapper.id = "bytm-welcome-menu-content-wrapper";
 		const horSegmentCont = createElement("div");
@@ -15261,7 +15268,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 				closeOnEscPress: true,
 				small: true,
 				renderHeader,
-				renderBody
+				renderBody: renderBody$1
 			});
 			featHelpDialog.on("open", () => document.querySelector("#bytm-cfg-menu")?.setAttribute("inert", "true"));
 			featHelpDialog.on("close", () => document.querySelector("#bytm-cfg-menu")?.removeAttribute("inert"));
@@ -15275,7 +15282,7 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		setInnerHtml(headerEl, await resourceAsString("icon-help"));
 		return headerEl;
 	}
-	async function renderBody() {
+	async function renderBody$1() {
 		const contElem = createElement("div");
 		const localeObj = locales_default?.[getLocale()];
 		let featText = t(`feature_desc.${curFeatKey}`);
@@ -17987,7 +17994,9 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 							const vidRestoreTime = entry.time - getFeature("rememberSongTimeReduction", 0);
 							vidElem.currentTime = clamp(Math.max(vidRestoreTime, 0), 0, vidElem.duration);
 							await remTimeDeleteEntry(entry.id);
-							loggers.behavior.info(`Restored ${getDomain() === "ytm" ? getCurrentMediaType() : "video"} time to ${Math.floor(vidRestoreTime / 60)}m, ${(vidRestoreTime % 60).toFixed(1)}s`, LogLevel.Info);
+							const timeStr = secsToTimeStr(Math.floor(vidRestoreTime));
+							const msStr = String(Math.round(vidRestoreTime % 1 * 1e3) / 1e3).substring(2);
+							loggers.behavior.info(`Restored ${getDomain() === "ytm" ? getCurrentMediaType() : "video"} time to ${timeStr}.${msStr}`, LogLevel.Info);
 							return resolve(true);
 						};
 						if (!isDomLoaded()) document.addEventListener("DOMContentLoaded", doRestoreTime, { once: true });
@@ -18176,11 +18185,6 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 		});
 		loggers.hotkey.info("Initialized all hotkey features");
 		return results;
-	}
-	/** Checks whether the given keyboard event matches the given hotkey object. */
-	function hotkeyMatches(evt, hk) {
-		if (typeof hk !== "object" || typeof hk.code !== "string") return false;
-		return evt.code === hk.code && evt.shiftKey === hk.shift && evt.ctrlKey === hk.ctrl && evt.altKey === hk.alt;
 	}
 	/** Prevents bubbling and the default action of the given event. */
 	function preventBubble(evt) {
@@ -18428,6 +18432,169 @@ ${t("generic_error_dialog_open_console_note", package_default.bugs.url)}`
 	async function setThemeSongVisualizerOpacity() {
 		if (!await addStyleFromResource("css-themesong_visualizer_opacity", (css) => css.replace("_INSERT_OPACITY_VALUE_", (getFeature("themeSongVisualizerOpacity") / 100).toFixed(2)))) loggers.integration.error("Couldn't add ThemeSong visualizer opacity style");
 		else loggers.integration.log(`Set ThemeSong visualizer opacity to ${getFeature("themeSongVisualizerOpacity")}%`);
+	}
+	//#endregion
+	//#region src/dialogs/allDataExIm.ts
+	var allDataExImDialog;
+	/** Creates and/or returns the AllDataExIm dialog */
+	async function getAllDataExImDialog() {
+		if (!allDataExImDialog) {
+			const eximOpts = {
+				id: "all-data-exim",
+				width: 800,
+				height: 1e3,
+				closeBtnEnabled: true,
+				closeOnBgClick: true,
+				closeOnEscPress: true,
+				destroyOnClose: true,
+				removeListenersOnDestroy: false,
+				small: true,
+				verticalAlign: "top",
+				title: () => t("all_data_exim.title"),
+				descExport: () => t("all_data_exim.export_desc"),
+				descImport: () => t("all_data_exim.import_desc"),
+				exportData: async () => await getDSSerializer(true).serialize(),
+				onImport
+			};
+			allDataExImDialog = new ExImDialog({
+				...eximOpts,
+				renderBody: async () => await renderBody(eximOpts)
+			});
+		}
+		return allDataExImDialog;
+	}
+	/** Called when data is imported */
+	async function onImport(data) {
+		try {
+			await getDSSerializer(true).deserialize(data);
+			showToast(t("import_success"));
+		} catch (err) {
+			loggers.dialog.error(err);
+			showToast(t("import_error"));
+		}
+	}
+	async function renderBody(opts) {
+		const panesCont = createElement("div");
+		panesCont.classList.add("bytm-all-data-exim-dialog-panes-cont");
+		const exportPane = createElement("div");
+		exportPane.classList.add("bytm-all-data-exim-dialog-pane", "export");
+		{
+			const descEl = createElement("p");
+			descEl.classList.add("bytm-all-data-exim-dialog-desc");
+			descEl.role = "note";
+			descEl.tabIndex = 0;
+			descEl.textContent = descEl.ariaLabel = await consumeStringGen(opts.descExport);
+			const exportPartsCont = createElement("div");
+			exportPartsCont.classList.add("bytm-all-data-exim-dialog-export-parts-cont");
+			const exportPartsContWrapper = createElement("div");
+			exportPartsContWrapper.classList.add("bytm-all-data-exim-dialog-export-parts-cont-wrapper");
+			exportPartsCont.appendChild(exportPartsContWrapper);
+			const dataEl = createElement("textarea");
+			dataEl.classList.add("bytm-all-data-exim-dialog-data");
+			dataEl.readOnly = true;
+			dataEl.tabIndex = 0;
+			dataEl.value = t("click_to_reveal");
+			for (const id of getSerializerStoresIds(true)) {
+				const itemName = t(`all_data_exim.data_store.${id}.name`);
+				const itemDesc = t(`all_data_exim.data_store.${id}.description`);
+				const rowEl = createElement("div");
+				rowEl.classList.add("bytm-all-data-exim-dialog-export-part-row");
+				rowEl.title = itemName;
+				const chkEl = createElement("input");
+				chkEl.type = "checkbox";
+				chkEl.classList.add("bytm-all-data-exim-dialog-export-part-toggle");
+				chkEl.id = `bytm-all-data-exim-dialog-export-part-${id}`;
+				chkEl.dataset.storeId = id;
+				chkEl.checked = true;
+				chkEl.title = itemDesc;
+				chkEl.addEventListener("change", async () => {
+					if (dataEl.classList.contains("revealed")) dataEl.value = filter(await consumeStringGen(opts.exportData));
+				});
+				const lblEl = createElement("label");
+				lblEl.classList.add("bytm-all-data-exim-dialog-export-datastore-item-label", "bytm-ellipsis-nowrap", "bytm-abbr");
+				lblEl.htmlFor = chkEl.id;
+				lblEl.textContent = itemName;
+				lblEl.title = itemDesc;
+				rowEl.append(chkEl, lblEl);
+				exportPartsContWrapper.appendChild(rowEl);
+			}
+			/** Filters out all data stores that are not checked */
+			const filter = (data) => {
+				const exportIds = [];
+				for (const chkEl of exportPartsCont.querySelectorAll(".bytm-all-data-exim-dialog-export-part-toggle")) chkEl.checked && chkEl.dataset.storeId && exportIds.push(chkEl.dataset.storeId);
+				return JSON.stringify(JSON.parse(data).filter(({ id }) => exportIds.includes(id)), void 0, 2);
+			};
+			onInteraction(dataEl, async () => {
+				dataEl.classList.add("revealed");
+				dataEl.value = filter(await consumeStringGen(opts.exportData));
+				dataEl.setSelectionRange(0, dataEl.value.length);
+			});
+			const exportCenterBtnCont = createElement("div");
+			exportCenterBtnCont.classList.add("bytm-all-data-exim-dialog-center-btn-cont");
+			const cpBtn = await createLongBtn({
+				title: t("copy_to_clipboard"),
+				text: t("copy"),
+				resourceName: "icon-copy",
+				ripple: true,
+				async onClick({ shiftKey }) {
+					copyToClipboard(filter(await consumeStringGen(shiftKey && opts.exportDataSpecial ? opts.exportDataSpecial : opts.exportData)));
+					await showToast({ message: t("copied_to_clipboard") });
+				}
+			});
+			const dlBtn = await createLongBtn({
+				title: t("download_file"),
+				text: t("download"),
+				resourceName: "icon-arrow_down",
+				ripple: true,
+				async onClick({ shiftKey }) {
+					const dlData = filter(await consumeStringGen(shiftKey && opts.exportDataSpecial ? opts.exportDataSpecial : opts.exportData));
+					copyToClipboard(dlData);
+					const pad = (num, len = 2) => String(num).padStart(len, "0");
+					const d = /* @__PURE__ */ new Date();
+					const dateStr = `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}`;
+					downloadFile(`BetterYTM ${package_default.version} data export ${dateStr}.json`, dlData, "application/json");
+					await showToast({ message: t("downloaded_file_hint") });
+				}
+			});
+			const btnContWrapper = createElement("div", { className: "bytm-all-data-exim-dialog-center-btn-cont-wrapper" });
+			btnContWrapper.append(cpBtn, dlBtn);
+			const paneContentWrapperEl = createElement("div", { className: "bytm-all-data-exim-dialog-pane-content-wrapper" });
+			paneContentWrapperEl.append(descEl, dataEl, exportPartsCont);
+			const hrEl = createElement("hr", { className: "bytm-hr" });
+			exportCenterBtnCont.append(hrEl, btnContWrapper);
+			exportPane.append(paneContentWrapperEl, exportCenterBtnCont);
+		}
+		const importPane = createElement("div");
+		importPane.classList.add("bytm-all-data-exim-dialog-pane", "import");
+		{
+			const descEl = createElement("p");
+			descEl.classList.add("bytm-all-data-exim-dialog-desc");
+			descEl.role = "note";
+			descEl.tabIndex = 0;
+			descEl.textContent = descEl.ariaLabel = await consumeStringGen(opts.descImport);
+			const dataEl = createElement("textarea");
+			dataEl.classList.add("bytm-all-data-exim-dialog-data");
+			dataEl.tabIndex = 0;
+			dataEl.placeholder = t("paste_data_here");
+			const importCenterBtnCont = createElement("div");
+			importCenterBtnCont.classList.add("bytm-all-data-exim-dialog-center-btn-cont");
+			const importBtn = await createLongBtn({
+				title: t("start_import_tooltip"),
+				text: t("import"),
+				resourceName: "icon-upload",
+				ripple: true,
+				onClick: () => opts.onImport(dataEl.value)
+			});
+			const btnContWrapper = createElement("div", { className: "bytm-all-data-exim-dialog-center-btn-cont-wrapper" });
+			btnContWrapper.append(importBtn);
+			const paneContentWrapperEl = createElement("div", { className: "bytm-all-data-exim-dialog-pane-content-wrapper" });
+			paneContentWrapperEl.append(descEl, dataEl);
+			const hrEl = createElement("hr", { className: "bytm-hr" });
+			importCenterBtnCont.append(hrEl, btnContWrapper);
+			importPane.append(paneContentWrapperEl, importCenterBtnCont);
+		}
+		panesCont.append(exportPane, importPane);
+		return panesCont;
 	}
 	//#endregion
 	//#region src/index.ts
@@ -18917,7 +19084,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 		isAny && registerCmd("🗂️", "https://github.githubassets.com/images/icons/emoji/unicode/1f5c2.png?v8", "menu_command.collect_sessions", () => {
 			const sessions = [[broadcastTxID, {
 				sessionId: getSessionId(),
-				buildNumber: "c1b121c48",
+				buildNumber: "a3df9337d",
 				version: scriptInfo$1.version,
 				title: document.title,
 				domain: getDomain(),
@@ -19013,6 +19180,7 @@ ${`Please report this bug using the issue tracker on GitHub:\n${package_default.
 	async function runDevTreatments() {
 		if (!await GM.getValue("bytm-dev-treatments", false)) return;
 		loggers.init.log("Running dev treatments.");
+		(await getAllDataExImDialog()).open();
 	}
 	preInit();
 	//#endregion
