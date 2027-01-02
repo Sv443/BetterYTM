@@ -1,4 +1,5 @@
 import { openInNewTab, type StringGen } from "@sv443-network/userutils";
+import type { HotkeyObj } from "@/types.ts";
 
 /**
  * Dependency-free helpers.  
@@ -115,4 +116,15 @@ export function sanitizeUnicode(str: string) {
     .replace(unicodeSpaceRegex, " ")
     .replace(invisCharRegex, "")
     .trim();
+}
+
+/** Checks whether the given keyboard event matches the given hotkey object. */
+export function hotkeyMatches(evt: KeyboardEvent, hk: HotkeyObj) {
+  if(typeof hk !== "object" || typeof hk.code !== "string")
+    return false;
+
+  return evt.code === hk.code
+    && evt.shiftKey === hk.shift
+    && evt.ctrlKey === hk.ctrl
+    && evt.altKey === hk.alt;
 }

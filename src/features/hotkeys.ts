@@ -7,6 +7,7 @@ import { siteEvents } from "@/siteEvents.ts";
 import { getLikeDislikeBtns, getVideoTime } from "@util/dom.ts";
 import { getDomain } from "@util/domain.ts";
 import { loggers } from "@util/logging.ts";
+import { hotkeyMatches } from "@util/pure.ts";
 import { promptLyricsSearch } from "@feat/lyrics.ts";
 import type { Domain, FeatKeysOfType, HotkeyObj } from "@/types.ts";
 import "./hotkeys.css";
@@ -43,17 +44,6 @@ export async function initHotkeys() {
 }
 
 //#region utils
-
-/** Checks whether the given keyboard event matches the given hotkey object. */
-function hotkeyMatches(evt: KeyboardEvent, hk: HotkeyObj) {
-  if(typeof hk !== "object" || typeof hk.code !== "string")
-    return false;
-
-  return evt.code === hk.code
-    && evt.shiftKey === hk.shift
-    && evt.ctrlKey === hk.ctrl
-    && evt.altKey === hk.alt;
-}
 
 /** Prevents bubbling and the default action of the given event. */
 function preventBubble(evt: Event) {
