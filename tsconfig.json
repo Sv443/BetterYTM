@@ -11,9 +11,7 @@
     ],
     "allowImportingTsExtensions": true,
     "allowJs": true,
-    "allowSyntheticDefaultImports": true,
     "allowUnusedLabels": false,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true,
     "isolatedModules": true,
@@ -40,11 +38,13 @@
       "@util/*": ["./src/utils/*"],
       "@/*": ["./src/*"],
       "@root/*": ["./*"],
-    },
+    }
   },
   "include": [
     "src/**/*.ts",
     "src/**/*.d.ts",
+    "vite.config.ts",
+    "test.ts",
   ],
   "exclude": [
     "**/*.js",

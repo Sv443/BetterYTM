@@ -8,6 +8,6 @@
 
 > **FeatUnit** = `string` \| (`val`) => `string`
 
-Defined in: [src/types.ts:616](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L616)
+Defined in: [src/types.ts:891](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L891)
 
 A unit string or a function that returns a unit string for the provided value.

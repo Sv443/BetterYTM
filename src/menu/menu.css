@@ -128,7 +128,6 @@
   overflow-x: hidden;
   text-overflow: ellipsis;
   border-radius: 5rem 0 0 5rem;
-  transition: background-color 0.1s cubic-bezier(0, 0, 0, 0.6);
 }
 
 .bytm-menu-sidenav-header:hover {
@@ -224,6 +223,16 @@
   border-style: none none solid none !important;
 }
 
+#bytm-menu-focus-content {
+  margin-left: 16px;
+}
+
+#bytm-menu-header-right-side {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
 .bytm-menu-title-logo-header-cont {
   display: flex;
 }
@@ -240,24 +249,26 @@
 }
 
 .bytm-cfg-menu-logo.bounce {
-  animation: shrink-bounce-shake 0.4s;
+  animation: shrink-bounce-tilt 0.35s;
 }
 
 .bytm-cfg-menu-logo.somersault {
   animation: shrink-bounce-somersault 0.4s;
 }
 
-/** Shrink, bounce up, shake left and right, then bounce back and grow to original size */
-@keyframes shrink-bounce-shake {
+/** Shrink, bounce up, tilt left, then bounce back and grow to original size */
+@keyframes shrink-bounce-tilt {
   0% {
     transform: scale(1) translateY(0px) rotate(0deg);
     animation-timing-function: ease-out;
   }
   50% {
-    transform: scale(0.8) translateY(-10px) rotate(-35deg);
+    transform: scale(0.85) translateY(-10px) rotate(-40deg);
+    animation-timing-function: ease-in;
   }
   100% {
     transform: scale(1) translateY(0px) rotate(0deg);
+    animation-timing-function: ease-in;
   }
 }
 
@@ -268,10 +279,12 @@
     animation-timing-function: ease-in;
   }
   50% {
-    transform: scale(0.8) translateY(-10px) rotate(-180deg);
+    transform: scale(0.85) translateY(-10px) rotate(-180deg);
+    animation-timing-function: ease-out;
   }
   100% {
     transform: scale(1) translateY(0px) rotate(-360deg);
+    animation-timing-function: ease-out;
   }
 }
 
@@ -302,7 +315,7 @@
 #bytm-menu-linkscont {
   display: flex;
   align-items: center;
-  margin-left: 48px;
+  gap: 14px;
 }
 
 .bytm-menu-link {
@@ -315,10 +328,6 @@
   cursor: pointer;
 }
 
-.bytm-menu-link:not(:last-of-type) {
-  margin-right: 14px;
-}
-
 .bytm-menu-link .bytm-menu-img {
   width: 32px;
   height: 32px;
@@ -328,7 +337,8 @@
   transition: transform 0.15s ease-out, padding 0.15s ease-out;
 }
 
-.bytm-menu-link:hover .bytm-menu-img {
+.bytm-menu-link:hover .bytm-menu-img,
+.bytm-menu-link:focus-within .bytm-menu-img {
   padding: 7px;
   transform: translateY(-14px);
 }
@@ -343,11 +353,13 @@
   text-decoration: none;
   color: var(--bytm-menu-subtitle-color) !important;
   white-space: pre;
+  text-wrap: nowrap;
   font-size: 1.1rem;
   transition: visibility 0.15s ease-out, opacity 0.15s ease-out;
 }
 
-.bytm-menu-link:hover .extended-link {
+.bytm-menu-link:hover .extended-link,
+.bytm-menu-link:focus-within .extended-link {
   visibility: visible;
   opacity: 1;
 }
@@ -464,18 +476,13 @@
   width: 32px;
   height: 32px;
   z-index: 3007;
-  background-color: rgba(15, 15, 15, 0.75);
+  background-color: rgba(15, 15, 15, 0.7);
   border-radius: 50%;
   cursor: pointer;
-  transition: background-color 0.15s ease-out;
 }
 
 #bytm-menu-scroll-indicator:active {
-  background-color: rgba(15, 15, 15, 0.95);
-}
-
-.bytm-hidden {
-  visibility: hidden !important;
+  background-color: rgba(5, 5, 5, 0.9);
 }
 
 .bytm-ftconf-category {
@@ -504,8 +511,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 1.45rem;
-  padding: 8px 16px;
-  transition: background-color 0.15s ease-out;
+  padding: 11px 16px;
 }
 
 .bytm-ftitem:hover {
@@ -638,14 +644,19 @@ select.bytm-ftconf-input {
     box-shadow 0.1s var(--bytm-kbd-easing);
 }
 
-.bytm-markdown-container kbd:active,
-.bytm-kbd:active {
+.bytm-markdown-container kbd.unclickable,
+.bytm-kbd.unclickable {
+  cursor: initial;
+}
+
+.bytm-markdown-container kbd:not(.unclickable):active,
+.bytm-kbd:not(.unclickable):active {
   padding-bottom: 1px;
   box-shadow: inset 0 0 0 initial;
 }
 
-.bytm-markdown-container kbd::selection,
-.bytm-kbd::selection {
+.bytm-markdown-container kbd:not(.unclickable)::selection,
+.bytm-kbd:not(.unclickable)::selection {
   background: rgba(0, 0, 0, 0);
 }
 

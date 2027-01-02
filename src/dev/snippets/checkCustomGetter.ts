@@ -3,7 +3,7 @@ function checkForCustomGetter(obj: unknown, prop: string | number) {
   while (proto) {
     const descriptor = Object.getOwnPropertyDescriptor(proto, prop);
     if (descriptor && (descriptor.get || descriptor.set)) {
-      console.log(`Custom getter/setter found for '${prop}'`);
+      console.log(`Custom getter/setter found for "${prop}"`);
       return descriptor;
     }
     proto = Object.getPrototypeOf(proto);

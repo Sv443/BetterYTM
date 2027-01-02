@@ -4,6 +4,9 @@
   "required": ["externalAssetPattern", "preloadAssetPattern", "resources"],
   "description": "Contains all resources (images, fonts, stylesheets, etc.) used by BYTM.",
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "externalAssetPattern": {
       "type": "string",
       "description": "Pattern passed to `new RegExp()` that identifies an external asset that will be loaded via fetching from the CDN instead of a locally cached @resource.",

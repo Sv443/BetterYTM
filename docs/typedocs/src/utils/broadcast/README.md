@@ -23,3 +23,4 @@
 
 - [emitBroadcast](functions/emitBroadcast.md)
 - [initBroadcast](functions/initBroadcast.md)
+- [reloadAllTabs](functions/reloadAllTabs.md)

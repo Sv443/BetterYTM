@@ -1,6 +1,11 @@
 import { emitSiteEvent, siteEvents } from "@/siteEvents.ts";
-import { getOS, hasKey, onInteraction, setInnerHtml, t } from "@util/index.ts";
+import { setInnerHtml } from "@util/dom.ts";
+import { interactionKeys, onInteraction } from "@util/input.ts";
+import { getOS } from "@util/pure.ts";
+import { hasKey, t } from "@util/translations.ts";
+import { createElement } from "@util/element.ts";
 import type { HotkeyObj } from "@/types.ts";
+import type { BytmDialog } from "@comp/BytmDialog.ts";
 import "@comp/hotkeyInput.css";
 
 type HotkeyInputProps = {
@@ -10,7 +15,11 @@ type HotkeyInputProps = {
   createTitle?: (value: string) => string;
 };
 
-let otherHotkeyInputActive = false;
+/**
+ * Identifies the hotkey input that is currently in the "active" state, if any.  
+ * Uses `Symbol` to ensure the different hotkey input element instances can toggle this off independently.
+ */
+let activeHkInput: symbol | undefined;
 
 const reservedKeys = ["ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight", "Meta", "Tab", "Space", " "];
 
@@ -22,13 +31,13 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
   if(!createTitle)
     createTitle = (value) => value;
 
-  const wrapperElem = document.createElement("div");
+  const wrapperElem = createElement("div");
   wrapperElem.classList.add("bytm-hotkey-wrapper");
 
-  const infoElem = document.createElement("span");
+  const infoElem = createElement("span");
   infoElem.classList.add("bytm-hotkey-info");
 
-  const inputElem = document.createElement("button");
+  const inputElem = createElement("button");
   inputElem.role = "button";
   inputElem.classList.add("bytm-ftconf-input", "bytm-hotkey-input", "bytm-btn");
   inputElem.dataset.state = infoElem.dataset.state = "inactive";
@@ -40,18 +49,22 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
     inputElem.innerText = t("hotkey_input_click_to_change");
   inputElem.ariaLabel = inputElem.title = createTitle(hotkeyToString(initialValue));
 
-  const resetElem = document.createElement("span");
+  const resetElem = createElement("span");
   resetElem.classList.add("bytm-hotkey-reset", "bytm-link", "bytm-hidden");
   resetElem.role = "button";
   resetElem.tabIndex = 0;
   resetElem.textContent = `(${t("reset")})`;
   resetElem.ariaLabel = resetElem.title = t("hotkey_input_click_to_reset_tooltip");
 
-  const deactivate = (force = false) => {
-    if(!otherHotkeyInputActive && !force)
+  const instanceId = Symbol();
+
+  const deactivate = () => {
+    if(activeHkInput === instanceId) {
+      activeHkInput = undefined;
+      emitSiteEvent("hotkeyInputActive", false);
+    }
+    if(inputElem.dataset.state !== "active")
       return;
-    emitSiteEvent("hotkeyInputActive", false);
-    otherHotkeyInputActive = false;
     const curHk = currentHotkey ?? initialValue;
     if(typeof curHk?.code === "string") {
       getHkInputContent(curHk).then(content => {
@@ -66,20 +79,35 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
   };
 
   const activate = () => {
-    if(otherHotkeyInputActive)
+    if(activeHkInput)
       return;
+    activeHkInput = instanceId;
     emitSiteEvent("hotkeyInputActive", true);
-    otherHotkeyInputActive = true;
     inputElem.innerText = "< ... >";
     inputElem.dataset.state = infoElem.dataset.state = "active";
     inputElem.ariaLabel = inputElem.title = t("click_to_cancel_tooltip");
   };
 
-  // bandaid fix for the legacy config menu
+  // bandaid fix for the legacy config menu:
   const remountAC = new AbortController();
   siteEvents.once("recreateCfgMenu", () => remountAC.abort());
 
-  window.addEventListener("bytm:dialogClosed:cfg-menu", () => inputElem.dataset.state === "active" && deactivate(true), { signal: remountAC.signal });
+  // deactivate after closing the legacy config menu:
+  window.addEventListener("bytm:dialogClosed:cfg-menu", () => {
+    if(inputElem.closest(".bytm-menu"))
+      deactivate();
+  }, { signal: remountAC.signal });
+
+  // deactivate after closing generic BytmDialogs:
+  window.addEventListener("bytm:dialogClosed", (event) => {
+    if(!("detail" in event) || typeof event.detail !== "object" || event.detail === null)
+      return;
+
+    const dialog = (event as CustomEvent<BytmDialog | undefined>).detail!;
+
+    if(inputElem.closest(`bytm-${dialog.id}-dialog`))
+      deactivate();
+  }, { signal: remountAC.signal });
 
   onInteraction(resetElem, async (e: MouseEvent | KeyboardEvent) => {
     e.preventDefault();
@@ -97,41 +125,15 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
   if(initialValue)
     setInnerHtml(infoElem, getHotkeyModifiersHtml(initialValue));
 
-  let lastKeyDown: HotkeyObj | undefined;
-
-  document.addEventListener("keypress", async (e) => {
-    if(inputElem.dataset.state === "inactive")
-      return;
-    if(lastKeyDown?.code === e.code && lastKeyDown?.shift === e.shiftKey && lastKeyDown?.ctrl === e.ctrlKey && lastKeyDown?.alt === e.altKey)
-      return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    const hotkey = {
-      code: e.code,
-      shift: e.shiftKey,
-      ctrl: e.ctrlKey,
-      alt: e.altKey,
-    } satisfies HotkeyObj;
-
-    inputElem.innerText = await getHkInputContent(hotkey);
-    inputElem.dataset.state = infoElem.dataset.state = "inactive";
-    setInnerHtml(infoElem, getHotkeyModifiersHtml(hotkey));
-    inputElem.ariaLabel = inputElem.title = t("click_to_cancel_tooltip");
-
-    onChange(hotkey);
-    currentHotkey = hotkey;
-  }, { signal: remountAC.signal });
-
-  document.addEventListener("keydown", async (e) => {
-    if(reservedKeys.filter(k => k !== "Tab").includes(e.code))
-      return;
+  document.addEventListener("keydown", (e) => {
     if(inputElem.dataset.state !== "active")
       return;
-    if(e.code === "Tab" || e.code === " " || e.code === "Space" || e.code === "Escape" || e.code === "Enter") {
+    if(e.code === "Tab" || e.code === "Escape") {
       deactivate();
       return;
     }
+    if(reservedKeys.includes(e.code) || interactionKeys.includes(e.code))
+      return;
     if(["ShiftLeft", "ShiftRight", "ControlLeft", "ControlRight", "AltLeft", "AltRight"].includes(e.code))
       return;
 
@@ -146,21 +148,11 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
     } satisfies HotkeyObj;
 
     const keyChanged = initialHotkey?.code !== hotkey.code || initialHotkey?.shift !== hotkey.shift || initialHotkey?.ctrl !== hotkey.ctrl || initialHotkey?.alt !== hotkey.alt;
-    lastKeyDown = hotkey;
 
     onChange(hotkey);
     currentHotkey = hotkey;
-
-    if(keyChanged) {
-      deactivate();
-      resetElem.classList.remove("bytm-hidden");
-    }
-    else
-      resetElem.classList.add("bytm-hidden");
-
-    inputElem.innerText = await getHkInputContent(hotkey);
-    inputElem.dataset.state = infoElem.dataset.state = "inactive";
-    setInnerHtml(infoElem, getHotkeyModifiersHtml(hotkey));
+    resetElem.classList.toggle("bytm-hidden", !keyChanged);
+    deactivate();
   }, { signal: remountAC.signal });
 
   const unsub = siteEvents.on("cfgMenuClosed", deactivate);
@@ -173,7 +165,7 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
       deactivate();
   }, { signal: remountAC.signal });
   inputElem.addEventListener("keydown", (e) => {
-    if(reservedKeys.includes(e.code))
+    if(reservedKeys.includes(e.code) || interactionKeys.includes(e.code))
       return;
     if(inputElem.dataset.state === "inactive")
       activate();
@@ -189,15 +181,15 @@ export function createHotkeyInput({ initialValue, onChange, createTitle }: Hotke
 /** Returns HTML for the hotkey modifier keys info element */
 function getHotkeyModifiersHtml(hotkey: HotkeyObj) {
   const modifiers = [] as string[];
-  hotkey.ctrl && modifiers.push(`<kbd class="bytm-kbd">${t("hotkey_modifier_ctrl")}</kbd>`);
-  hotkey.shift && modifiers.push(`<kbd class="bytm-kbd">${t("hotkey_modifier_shift")}</kbd>`);
-  hotkey.alt && modifiers.push(`<kbd class="bytm-kbd">${getOS() === "mac" ? t("hotkey_modifier_mac_option") : t("hotkey_modifier_alt")}</kbd>`);
+  hotkey.ctrl && modifiers.push(`<kbd class="bytm-kbd unclickable">${t("hotkey_modifier.ctrl")}</kbd>`);
+  hotkey.shift && modifiers.push(`<kbd class="bytm-kbd unclickable">${t("hotkey_modifier.shift")}</kbd>`);
+  hotkey.alt && modifiers.push(`<kbd class="bytm-kbd unclickable">${getOS() === "mac" ? t("hotkey_modifier.mac_option") : t("hotkey_modifier.alt")}</kbd>`);
   return `\
-<div class="bytm-hotkey-input-modifier-container" style="display: flex; align-items: center;">
+<div class="bytm-hotkey-input-modifier-container">
   <span>
     ${modifiers.reduce((a, c) => `${a ? a + " " : ""}${c}`, "")}
   </span>
-  <span style="padding: 0px 5px; height: 20px;">
+  <span class="bytm-hotkey-input-modifier-plus">
     ${modifiers.length > 0 ? "+" : ""}
   </span>
 </div>`;
@@ -221,17 +213,17 @@ async function getHkInputContent(hotkey: HotkeyObj) {
 }
 
 /** Converts a hotkey object to a string, with optional whitespace padding between symbols */
-function hotkeyToString(hotkey: HotkeyObj | undefined, padding = false) {
+export function hotkeyToString(hotkey: HotkeyObj | undefined, padding = false) {
   if(!hotkey)
     return t("hotkey_input_none_selected");
   let str = "";
   const p = padding ? " " : "";
   if(hotkey.ctrl)
-    str += `${t("hotkey_modifier_ctrl")}${p}+${p}`;
+    str += `${t("hotkey_modifier.ctrl")}${p}+${p}`;
   if(hotkey.shift)
-    str += `${t("hotkey_modifier_shift")}${p}+${p}`;
+    str += `${t("hotkey_modifier.shift")}${p}+${p}`;
   if(hotkey.alt)
-    str += `${getOS() === "mac" ? t("hotkey_modifier_mac_option") : t("hotkey_modifier_alt")}${p}+${p}`;
+    str += `${getOS() === "mac" ? t("hotkey_modifier.mac_option") : t("hotkey_modifier.alt")}${p}+${p}`;
   str += hotkey.code;
   return str;
 }

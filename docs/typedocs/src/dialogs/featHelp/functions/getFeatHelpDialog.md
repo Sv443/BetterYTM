@@ -8,7 +8,7 @@
 
 > **getFeatHelpDialog**(`__namedParameters`): `Promise`\<[`BytmDialog`](../../../components/BytmDialog/classes/BytmDialog.md)\>
 
-Defined in: [src/dialogs/featHelp.ts:15](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/featHelp.ts#L15)
+Defined in: [src/dialogs/featHelp.ts:18](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/featHelp.ts#L18)
 
 Creates or modifies the help dialog for a specific feature and returns it
 

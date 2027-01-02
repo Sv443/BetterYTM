@@ -8,7 +8,7 @@
 
 > **removeAllObservers**(): `void`
 
-Defined in: [src/siteEvents.ts:115](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/siteEvents.ts#L115)
+Defined in: [src/siteEvents.ts:100](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/siteEvents.ts#L100)
 
 Disconnects and deletes all observers. Run `initSiteEvents()` again to create new ones.
 

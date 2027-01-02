@@ -8,7 +8,7 @@
 
 > **BroadcastStorageData** = `object`
 
-Defined in: [src/utils/broadcast.ts:79](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L79)
+Defined in: [src/utils/broadcast.ts:95](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L95)
 
 Data structure stored by [`broadcastEng`](../variables/broadcastEng.md)
 
@@ -18,6 +18,6 @@ Data structure stored by [`broadcastEng`](../variables/broadcastEng.md)
 
 > **packet**: [`BroadcastTransitPacket`](BroadcastTransitPacket.md)\<[`BroadcastPacketType`](BroadcastPacketType.md)\>
 
-Defined in: [src/utils/broadcast.ts:81](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L81)
+Defined in: [src/utils/broadcast.ts:97](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L97)
 
 Last emitted packet.

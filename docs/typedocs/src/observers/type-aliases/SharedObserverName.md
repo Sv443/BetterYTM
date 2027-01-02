@@ -8,6 +8,6 @@
 
 > **SharedObserverName** = `"body"` \| `"bytmDialogContainer"`
 
-Defined in: [src/observers.ts:21](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/observers.ts#L21)
+Defined in: [src/observers.ts:26](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/observers.ts#L26)
 
 Union of observer names that are available on both sites.

@@ -8,7 +8,7 @@
 
 > **BaseRenderProps** = `object`
 
-Defined in: [src/dialogs/prompt.ts:50](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L50)
+Defined in: [src/dialogs/prompt.ts:56](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L56)
 
 Base props for rendering any type of prompt dialog - see [`()`](../functions/showPrompt.md)
 
@@ -18,7 +18,7 @@ Base props for rendering any type of prompt dialog - see [`()`](../functions/sho
 
 > `optional` **denyBtnEnabled**: `boolean`
 
-Defined in: [src/dialogs/prompt.ts:58](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L58)
+Defined in: [src/dialogs/prompt.ts:64](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L64)
 
 Whether to show the close/cancel button - defaults to true if not provided.
 
@@ -28,7 +28,7 @@ Whether to show the close/cancel button - defaults to true if not provided.
 
 > `optional` **denyBtnText**: [`PromptStringGen`](PromptStringGen.md)
 
-Defined in: [src/dialogs/prompt.ts:54](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L54)
+Defined in: [src/dialogs/prompt.ts:60](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L60)
 
 Text for the close/cancel button. Defaults to the tr key "prompt_close" for type "alert" and "prompt_cancel" for type "confirm" and "prompt" if not provided.
 
@@ -38,7 +38,7 @@ Text for the close/cancel button. Defaults to the tr key "prompt_close" for type
 
 > `optional` **denyBtnTooltip**: [`PromptStringGen`](PromptStringGen.md)
 
-Defined in: [src/dialogs/prompt.ts:56](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L56)
+Defined in: [src/dialogs/prompt.ts:62](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L62)
 
 Tooltip for the close/cancel button. Defaults to the tr key "click_to_close_tooltip" for type "alert" and "click_to_cancel_tooltip" for type "confirm" and "prompt" if not provided.
 
@@ -48,7 +48,7 @@ Tooltip for the close/cancel button. Defaults to the tr key "click_to_close_tool
 
 > `optional` **dialogOptions**: `Partial`\<`Omit`\<[`BytmDialogOptions`](../../../components/BytmDialog/type-aliases/BytmDialogOptions.md), `"id"` \| `"renderBody"` \| `"renderHeader"` \| `"renderFooter"`\>\>
 
-Defined in: [src/dialogs/prompt.ts:69](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L69)
+Defined in: [src/dialogs/prompt.ts:75](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L75)
 
 Partial override of the underlying [`BytmDialog`](../../../components/BytmDialog/classes/BytmDialog.md) options (except `id` and render functions)
 
@@ -58,7 +58,7 @@ Partial override of the underlying [`BytmDialog`](../../../components/BytmDialog
 
 > `optional` **extraButtons**: (`dialog`) => `Promise`\<`HTMLButtonElement`\> \| `HTMLButtonElement`[]
 
-Defined in: [src/dialogs/prompt.ts:65](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L65)
+Defined in: [src/dialogs/prompt.ts:71](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L71)
 
 Array of functions that create extra button elements appended to the footer row - placement controlled by [`extraButtonsPosition`](#extrabuttonsposition)  
 The function gets passed the dialog instance as a parameter.  
@@ -81,7 +81,7 @@ Note: these are completely unmanaged by the prompt dialog, so they won't make it
 
 > `optional` **extraButtonsPosition**: [`ExtraButtonsPosition`](ExtraButtonsPosition.md)
 
-Defined in: [src/dialogs/prompt.ts:67](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L67)
+Defined in: [src/dialogs/prompt.ts:73](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L73)
 
 Where to place [`extraButtons`](#extrabuttons) relative to the built-in confirm/close buttons - defaults to `"between"`
 
@@ -91,6 +91,6 @@ Where to place [`extraButtons`](#extrabuttons) relative to the built-in confirm/
 
 > **message**: [`PromptStringGen`](PromptStringGen.md)
 
-Defined in: [src/dialogs/prompt.ts:52](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L52)
+Defined in: [src/dialogs/prompt.ts:58](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L58)
 
 Message to show in the dialog body.

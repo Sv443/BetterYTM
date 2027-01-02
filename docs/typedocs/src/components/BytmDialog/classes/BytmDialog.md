@@ -6,7 +6,7 @@
 
 # Class: BytmDialog
 
-Defined in: [src/components/BytmDialog.ts:73](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L73)
+Defined in: [src/components/BytmDialog.ts:75](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L75)
 
 Creates and manages a modal dialog element
 
@@ -26,7 +26,7 @@ Creates and manages a modal dialog element
 
 > **new BytmDialog**(`options`): `BytmDialog`
 
-Defined in: [src/components/BytmDialog.ts:82](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L82)
+Defined in: [src/components/BytmDialog.ts:87](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L87)
 
 #### Parameters
 
@@ -44,11 +44,35 @@ Defined in: [src/components/BytmDialog.ts:82](https://github.com/Sv443/BetterYTM
 
 ## Properties
 
+### \[toStringTag\]
+
+> `readonly` **\[toStringTag\]**: `"BytmDialog"` = `"BytmDialog"`
+
+Defined in: [src/components/BytmDialog.ts:77](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L77)
+
+Lets low-level modules like the Logger recognize a dialog without having to import this class
+
+***
+
+### catchUpMemory
+
+> `protected` **catchUpMemory**: `Map`\<`PropertyKey`, `unknown`[]\>
+
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:23
+
+Stores the last arguments for each event listed in `catchUpEvents`
+
+#### Inherited from
+
+[`ExImDialog`](../../ExImDialog/classes/ExImDialog.md).[`catchUpMemory`](../../ExImDialog/classes/ExImDialog.md#catchupmemory)
+
+***
+
 ### dialogMounted
 
 > `protected` **dialogMounted**: `boolean` = `false`
 
-Defined in: [src/components/BytmDialog.ts:78](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L78)
+Defined in: [src/components/BytmDialog.ts:83](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L83)
 
 ***
 
@@ -56,19 +80,34 @@ Defined in: [src/components/BytmDialog.ts:78](https://github.com/Sv443/BetterYTM
 
 > `protected` **dialogOpen**: `boolean` = `false`
 
-Defined in: [src/components/BytmDialog.ts:77](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L77)
+Defined in: [src/components/BytmDialog.ts:82](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L82)
 
 ***
 
 ### emitterOptions
 
-> `protected` **emitterOptions**: `NanoEmitterOptions`
+> `protected` **emitterOptions**: `object`
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:33
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:21
+
+#### catchUpEvents?
+
+> `optional` **catchUpEvents**: `PropertyKey`[]
+
+When provided, the emitter will remember the last arguments of each listed event.  
+Any listener attached via `on()` or `once()` after the event has already fired will  
+be immediately called / resolved with the cached arguments (catch-up behaviour).  
+Only works for emissions that go through the public `emit()` or the protected `emitEvent()` method.
+
+#### publicEmit?
+
+> `optional` **publicEmit**: `boolean`
+
+If set to true, allows emitting events through the public method emit()
 
 #### Inherited from
 
-[`ExImDialog`](../../ExImDialog/classes/ExImDialog.md).[`emitterOptions`](../../ExImDialog/classes/ExImDialog.md#emitteroptions)
+`NanoEmitter.emitterOptions`
 
 ***
 
@@ -76,7 +115,10 @@ Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv
 
 > `protected` `readonly` **events**: `Emitter`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md)\>
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:31
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:19
+
+The nanoevents emitter instance used internally.  
+⚠️ You should use the protected method `emitEvent()` instead of emitting directly through this, as it updates the catch-up memory for any events listed in `catchUpEvents`. Only use `this.events.emit()` if you're not using `catchUpEvents` or are doing manual memory management.
 
 #### Inherited from
 
@@ -88,7 +130,7 @@ Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv
 
 > `protected` **eventUnsubscribes**: `Unsubscribe`[]
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:32
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:20
 
 #### Inherited from
 
@@ -100,7 +142,7 @@ Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv
 
 > `readonly` **id**: `string`
 
-Defined in: [src/components/BytmDialog.ts:75](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L75)
+Defined in: [src/components/BytmDialog.ts:80](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L80)
 
 ***
 
@@ -108,7 +150,7 @@ Defined in: [src/components/BytmDialog.ts:75](https://github.com/Sv443/BetterYTM
 
 > `readonly` **options**: `object`
 
-Defined in: [src/components/BytmDialog.ts:74](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L74)
+Defined in: [src/components/BytmDialog.ts:79](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L79)
 
 #### closeBtnEnabled
 
@@ -154,9 +196,15 @@ Whether all listeners should be removed when the dialog is destroyed - defaults 
 
 #### renderBody()
 
-> **renderBody**: () => `HTMLElement` \| `Promise`\<`HTMLElement`\>
+> **renderBody**: (`dialog`) => `HTMLElement` \| `Promise`\<`HTMLElement`\>
 
 Called to render the body of the dialog
+
+##### Parameters
+
+###### dialog
+
+`BytmDialog`
 
 ##### Returns
 
@@ -164,9 +212,15 @@ Called to render the body of the dialog
 
 #### renderFooter()?
 
-> `optional` **renderFooter**: () => `HTMLElement` \| `Promise`\<`HTMLElement`\>
+> `optional` **renderFooter**: (`dialog`) => `HTMLElement` \| `Promise`\<`HTMLElement`\>
 
 Called to render the footer of the dialog - leave undefined for no footer
+
+##### Parameters
+
+###### dialog
+
+`BytmDialog`
 
 ##### Returns
 
@@ -174,9 +228,15 @@ Called to render the footer of the dialog - leave undefined for no footer
 
 #### renderHeader()?
 
-> `optional` **renderHeader**: () => `HTMLElement` \| `Promise`\<`HTMLElement`\>
+> `optional` **renderHeader**: (`dialog`) => `HTMLElement` \| `Promise`\<`HTMLElement`\>
 
 Called to render the header of the dialog - leave undefined for a blank header
+
+##### Parameters
+
+###### dialog
+
+`BytmDialog`
 
 ##### Returns
 
@@ -216,7 +276,7 @@ Target and max width of the dialog in pixels
 
 > `protected` **attachListeners**(`bgElem`): `void`
 
-Defined in: [src/components/BytmDialog.ts:356](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L356)
+Defined in: [src/components/BytmDialog.ts:361](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L361)
 
 Called on every [`()`](#mount) to attach all generic event listeners
 
@@ -236,7 +296,7 @@ Called on every [`()`](#mount) to attach all generic event listeners
 
 > **close**(`e?`): `void`
 
-Defined in: [src/components/BytmDialog.ts:223](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L223)
+Defined in: [src/components/BytmDialog.ts:228](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L228)
 
 Closes the dialog - prevents default action and immediate propagation of the passed event
 
@@ -256,7 +316,7 @@ Closes the dialog - prevents default action and immediate propagation of the pas
 
 > **destroy**(): `void`
 
-Defined in: [src/components/BytmDialog.ts:267](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L267)
+Defined in: [src/components/BytmDialog.ts:272](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L272)
 
 Clears the DOM of the dialog and removes all event listeners
 
@@ -270,7 +330,7 @@ Clears the DOM of the dialog and removes all event listeners
 
 > **emit**\<`TKey`\>(`event`, ...`args`): `boolean`
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:100
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:33
 
 Emits an event on this instance.  
 - ⚠️ Needs `publicEmit` to be set to true in the NanoEmitter constructor or super() call!
@@ -307,11 +367,46 @@ Returns true if `publicEmit` is true and the event was emitted successfully
 
 ***
 
+### emitEvent()
+
+> `protected` **emitEvent**\<`TKey`\>(`event`, ...`args`): `void`
+
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/PicoEmitter.d.ts:56
+
+Emits an event on this instance.  
+You should use this over `this.events.emit()` in subclasses as it updates the catch-up memory for any event listed in `catchUpEvents`, so that listeners attached after emitting can still receive the latest value.
+
+#### Type Parameters
+
+##### TKey
+
+`TKey` *extends* keyof [`BytmDialogEvents`](../interfaces/BytmDialogEvents.md)
+
+#### Parameters
+
+##### event
+
+`TKey`
+
+##### args
+
+...`Parameters`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md)\[`TKey`\]\>
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+`NanoEmitter.emitEvent`
+
+***
+
 ### getDialogContent()
 
 > `protected` **getDialogContent**(): `Promise`\<`HTMLDivElement`\>
 
-Defined in: [src/components/BytmDialog.ts:375](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L375)
+Defined in: [src/components/BytmDialog.ts:380](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L380)
 
 Returns the dialog content element and all its children
 
@@ -325,7 +420,7 @@ Returns the dialog content element and all its children
 
 > **isMounted**(): `boolean`
 
-Defined in: [src/components/BytmDialog.ts:171](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L171)
+Defined in: [src/components/BytmDialog.ts:176](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L176)
 
 Returns true if the dialog is currently mounted
 
@@ -339,7 +434,7 @@ Returns true if the dialog is currently mounted
 
 > **isOpen**(): `boolean`
 
-Defined in: [src/components/BytmDialog.ts:260](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L260)
+Defined in: [src/components/BytmDialog.ts:265](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L265)
 
 Returns true if the dialog is currently open
 
@@ -353,7 +448,7 @@ Returns true if the dialog is currently open
 
 > **mount**(): `Promise`\<`void` \| `HTMLDivElement`\>
 
-Defined in: [src/components/BytmDialog.ts:104](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L104)
+Defined in: [src/components/BytmDialog.ts:109](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L109)
 
 Call after DOMContentLoaded to pre-render the dialog and invisibly mount it in the DOM
 
@@ -367,9 +462,10 @@ Call after DOMContentLoaded to pre-render the dialog and invisibly mount it in t
 
 > **on**\<`TKey`\>(`event`, `cb`): () => `void`
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:57
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/PicoEmitter.d.ts:79
 
-Subscribes to an event and calls the callback when it's emitted.
+Subscribes to an event and calls the callback when it's emitted.  
+If the event has already been emitted and is listed in `catchUpEvents`, the callback will be called immediately with the latest emitted arguments (catch-up behaviour).
 
 #### Type Parameters
 
@@ -403,7 +499,7 @@ Returns a function that can be called to unsubscribe the event listener
 
 ```ts
 ```ts  
-const emitter = new NanoEmitter<{  
+const emitter = new PicoEmitter<{  
   foo: (bar: string) => void;  
 }>({  
   publicEmit: true,  
@@ -430,9 +526,10 @@ emitter.emit("foo", "bar");
 
 > **once**\<`TKey`\>(`event`, `cb?`): `Promise`\<`Parameters`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md)\[`TKey`\]\>\>
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:76
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/PicoEmitter.d.ts:99
 
-Subscribes to an event and calls the callback or resolves the Promise only once when it's emitted.
+Subscribes to an event and calls the callback or resolves the Promise only once when it's emitted.  
+If the event has already been emitted and is listed in `catchUpEvents`, the callback will be called immediately with the latest emitted arguments (catch-up behaviour).
 
 #### Type Parameters
 
@@ -464,7 +561,7 @@ Returns a Promise that resolves with the event arguments when the event is emitt
 
 ```ts
 ```ts  
-const emitter = new NanoEmitter<{  
+const emitter = new PicoEmitter<{  
   foo: (bar: string) => void;  
 }>();  
  
@@ -487,9 +584,10 @@ emitter.once("foo", (bar) => console.log(bar));
 
 > **onMulti**\<`TEvt`\>(`options`): `Unsubscribe`
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:92
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/PicoEmitter.d.ts:116
 
-Allows subscribing to multiple events and calling the callback only when one of, all of, or a subset of the events are emitted, either continuously or only once.
+Allows subscribing to multiple events and calling the callback only when one of, all of, or a subset of the events are emitted, either continuously or only once.  
+If any of the events have already been emitted and are listed in `catchUpEvents`, the callback will be called immediately if the criteria are met, with the latest emitted arguments (catch-up behaviour).
 
 #### Type Parameters
 
@@ -512,7 +610,7 @@ If `allOf` is used, the callback will be called after all of the matching events
 If both `oneOf` and `allOf` are used together, the callback will be called when any of the `oneOf` events are emitted AND all of the `allOf` events have been emitted at least once.  
 At least one of `oneOf` or `allOf` must be provided.
 
-`NanoEmitterOnMultiOptions`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md), keyof BytmDialogEvents\> | `NanoEmitterOnMultiOptions`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md), keyof BytmDialogEvents\>[]
+`PicoEmitterOnMultiOptions`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md), keyof BytmDialogEvents\> | `PicoEmitterOnMultiOptions`\<[`BytmDialogEvents`](../interfaces/BytmDialogEvents.md), keyof BytmDialogEvents\>[]
 
 #### Returns
 
@@ -530,7 +628,7 @@ Returns a function that can be called to unsubscribe all listeners created by th
 
 > **open**(`e?`): `Promise`\<`void` \| `HTMLElement`\>
 
-Defined in: [src/components/BytmDialog.ts:181](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L181)
+Defined in: [src/components/BytmDialog.ts:186](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L186)
 
 Opens the dialog - also mounts it if it hasn't been mounted yet  
 Prevents default action and immediate propagation of the passed event
@@ -551,7 +649,7 @@ Prevents default action and immediate propagation of the passed event
 
 > **remount**(): `Promise`\<`void`\>
 
-Defined in: [src/components/BytmDialog.ts:163](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L163)
+Defined in: [src/components/BytmDialog.ts:168](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L168)
 
 Clears the DOM of the dialog and then renders it again
 
@@ -565,7 +663,7 @@ Clears the DOM of the dialog and then renders it again
 
 > `protected` **removeBgInert**(): `void`
 
-Defined in: [src/components/BytmDialog.ts:310](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L310)
+Defined in: [src/components/BytmDialog.ts:315](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L315)
 
 Sets this dialog and the body to be inert and makes sure the top-most dialog is not inert. If no other dialogs are open, the body is not set to be inert.
 
@@ -579,7 +677,7 @@ Sets this dialog and the body to be inert and makes sure the top-most dialog is 
 
 > `protected` **setBgInert**(): `void`
 
-Defined in: [src/components/BytmDialog.ts:333](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L333)
+Defined in: [src/components/BytmDialog.ts:338](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L338)
 
 Sets this dialog to be not inert and the body and all other dialogs to be inert
 
@@ -593,7 +691,7 @@ Sets this dialog to be not inert and the body and all other dialogs to be inert
 
 > **unmount**(): `void`
 
-Defined in: [src/components/BytmDialog.ts:142](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L142)
+Defined in: [src/components/BytmDialog.ts:147](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L147)
 
 Closes the dialog and clears all its contents (unmounts elements from the DOM) in preparation for a new rendering call
 
@@ -607,9 +705,9 @@ Closes the dialog and clears all its contents (unmounts elements from the DOM) i
 
 > **unsubscribeAll**(): `void`
 
-Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.5.1/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:102
+Defined in: node\_modules/.pnpm/@sv443-network+coreutils@3.9.0/node\_modules/@sv443-network/coreutils/dist/lib/NanoEmitter.d.ts:35
 
-Unsubscribes all event listeners from this instance
+Unsubscribes all event listeners from this instance. Also clears the event catch-up memory.
 
 #### Returns
 
@@ -625,7 +723,7 @@ Unsubscribes all event listeners from this instance
 
 > `static` **getCurrentDialogId**(): `string` \| `null`
 
-Defined in: [src/components/BytmDialog.ts:296](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L296)
+Defined in: [src/components/BytmDialog.ts:301](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L301)
 
 Returns the ID of the top-most dialog (the dialog that has been opened last)
 
@@ -639,7 +737,7 @@ Returns the ID of the top-most dialog (the dialog that has been opened last)
 
 > `static` **getOpenDialogs**(): `string`[]
 
-Defined in: [src/components/BytmDialog.ts:303](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L303)
+Defined in: [src/components/BytmDialog.ts:308](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L308)
 
 Returns the IDs of all currently open dialogs, top-most first
 
@@ -653,7 +751,7 @@ Returns the IDs of all currently open dialogs, top-most first
 
 > `static` **initDialogs**(): `void`
 
-Defined in: [src/components/BytmDialog.ts:276](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/BytmDialog.ts#L276)
+Defined in: [src/components/BytmDialog.ts:281](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/BytmDialog.ts#L281)
 
 Initializes the dialog system
 

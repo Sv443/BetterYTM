@@ -6,8 +6,8 @@
 
 # Variable: host
 
-> `const` **host**: `"github"` \| `"greasyfork"` \| `"openuserjs"`
+> `const` **host**: `"github"` \| `"greasyfork"` \| `"openuserjs"` = `__BYTM_HOST__`
 
-Defined in: [src/constants.ts:38](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/constants.ts#L38)
+Defined in: [src/constants.ts:19](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/constants.ts#L19)
 
-Which host the userscript was installed from
+Which host the userscript was installed from - github, greasyfork or openuserjs.

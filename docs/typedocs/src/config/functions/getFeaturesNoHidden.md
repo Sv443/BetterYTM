@@ -8,7 +8,7 @@
 
 > **getFeaturesNoHidden**(`featureCfg?`): [`FeatureConfig`](../../types/interfaces/FeatureConfig.md)
 
-Defined in: [src/config.ts:443](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/config.ts#L443)
+Defined in: [src/config.ts:63](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/config.ts#L63)
 
 Returns the feature config with all hidden features removed, as a copy
 

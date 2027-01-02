@@ -8,6 +8,6 @@
 
 > `const` **repo**: `"Sv443/BetterYTM"` = `"Sv443/BetterYTM"`
 
-Defined in: [src/constants.ts:32](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/constants.ts#L32)
+Defined in: [src/constants.ts:13](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/constants.ts#L13)
 
-Path to the GitHub repo
+Path of the GitHub repo - not a URL nor a hostname nor a URL path. To be used in the construction of various GitHub-targeting URLs.

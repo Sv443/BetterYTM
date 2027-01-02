@@ -8,7 +8,7 @@
 
 > **clearConfig**(): `Promise`\<`void`\>
 
-Defined in: [src/config.ts:474](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/config.ts#L474)
+Defined in: [src/config.ts:82](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/config.ts#L82)
 
 Clears the feature config from the persistent storage - since the cache will be out of whack, this should only be run before a site re-/unload
 

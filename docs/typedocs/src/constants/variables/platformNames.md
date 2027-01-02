@@ -8,7 +8,7 @@
 
 > `const` **platformNames**: `object`
 
-Defined in: [src/constants.ts:60](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/constants.ts#L60)
+Defined in: [src/constants.ts:44](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/constants.ts#L44)
 
 Names of platforms by key of [`host`](host.md)
 
@@ -20,7 +20,7 @@ Names of platforms by key of [`host`](host.md)
 
 ### greasyfork
 
-> `readonly` **greasyfork**: `"GreasyFork"` = `"GreasyFork"`
+> `readonly` **greasyfork**: `"Greasy Fork"` = `"Greasy Fork"`
 
 ### openuserjs
 

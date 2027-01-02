@@ -16,7 +16,7 @@ If passed, this element will be modified to have the ripple effect. Otherwise, a
 
 > **createRipple**\<`TElem`\>(`rippleElement`, `properties?`): `TElem`
 
-Defined in: [src/components/ripple.ts:18](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/ripple.ts#L18)
+Defined in: [src/components/ripple.ts:19](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/ripple.ts#L19)
 
 Creates an element with a ripple effect on click.
 
@@ -48,7 +48,7 @@ The passed element or the newly created element with the ripple effect.
 
 > **createRipple**(`rippleElement?`, `properties?`): `HTMLDivElement`
 
-Defined in: [src/components/ripple.ts:24](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/ripple.ts#L24)
+Defined in: [src/components/ripple.ts:25](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/ripple.ts#L25)
 
 Creates an element with a ripple effect on click.
 

@@ -8,7 +8,7 @@
 
 > **TTPolicy** = `object`
 
-Defined in: [src/types.ts:293](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L293)
+Defined in: [src/types.ts:332](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L332)
 
 [Trusted Type Policy](https://developer.mozilla.org/en-US/docs/Web/API/TrustedTypePolicy)
 
@@ -16,15 +16,17 @@ Defined in: [src/types.ts:293](https://github.com/Sv443/BetterYTM/blob/3cbe26faf
 
 ### createHTML()
 
-> **createHTML**: (`dirty`) => `string`
+> **createHTML**: (`dirtyHtml`) => `string`
 
-Defined in: [src/types.ts:294](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L294)
+Defined in: [src/types.ts:334](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L334)
+
+Function that sanitizes the given HTML string.
 
 #### Parameters
 
-##### dirty
+##### dirtyHtml
 
-`Stringifiable`
+`string`
 
 #### Returns
 

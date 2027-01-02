@@ -8,7 +8,7 @@
 
 > **LyricsCacheEntry** = `object`
 
-Defined in: [src/types.ts:71](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L71)
+Defined in: [src/types.ts:78](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L78)
 
 An entry in the lyrics cache.
 
@@ -18,7 +18,7 @@ An entry in the lyrics cache.
 
 > **added**: `number`
 
-Defined in: [src/types.ts:81](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L81)
+Defined in: [src/types.ts:88](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L88)
 
 UNIX timestamp of when this entry was added.
 
@@ -28,7 +28,7 @@ UNIX timestamp of when this entry was added.
 
 > **artist**: `string`
 
-Defined in: [src/types.ts:73](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L73)
+Defined in: [src/types.ts:80](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L80)
 
 Sanitized artist name.
 
@@ -38,7 +38,7 @@ Sanitized artist name.
 
 > **path**: `string`
 
-Defined in: [src/types.ts:77](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L77)
+Defined in: [src/types.ts:84](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L84)
 
 genius.com URL path, starting with a slash, e.g. `/Adele-Hello-Lyrics`.
 
@@ -48,7 +48,7 @@ genius.com URL path, starting with a slash, e.g. `/Adele-Hello-Lyrics`.
 
 > **song**: `string`
 
-Defined in: [src/types.ts:75](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L75)
+Defined in: [src/types.ts:82](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L82)
 
 Sanitized song name.
 
@@ -58,6 +58,6 @@ Sanitized song name.
 
 > **viewed**: `number`
 
-Defined in: [src/types.ts:79](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L79)
+Defined in: [src/types.ts:86](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L86)
 
 UNIX timestamp of when this entry was last fetched.

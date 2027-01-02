@@ -8,6 +8,6 @@
 
 > **ExtraButtonsPosition** = `"before"` \| `"between"` \| `"after"`
 
-Defined in: [src/dialogs/prompt.ts:47](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L47)
+Defined in: [src/dialogs/prompt.ts:53](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L53)
 
 Position of extra buttons relative to the built-in confirm and close buttons

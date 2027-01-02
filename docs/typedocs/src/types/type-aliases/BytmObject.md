@@ -8,7 +8,7 @@
 
 > **BytmObject** = `object` & *typeof* [`scriptInfo`](../../constants/variables/scriptInfo.md) & `Pick`\<*typeof* [`src/constants`](../../constants/README.md), `"mode"` \| `"branch"` \| `"host"` \| `"buildNumber"` \| `"initialParams"` \| `"compressionFormat"` \| `"sessionStorageAvailable"` \| `"scriptInfo"`\> & [`InterfaceFunctions`](InterfaceFunctions.md) & `object` & `object`
 
-Defined in: [src/types.ts:244](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L244)
+Defined in: [src/types.ts:291](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L291)
 
 All properties of the `unsafeWindow.BYTM` object (major part of the plugin interface next to the events emitted on `unsafeWindow`).  
 - ⚠️ Do not overwrite these properties, only call the functions or read the values!
@@ -17,7 +17,7 @@ All properties of the `unsafeWindow.BYTM` object (major part of the plugin inter
 
 ### locale
 
-> **locale**: [`TrLocale`](../../utils/type-aliases/TrLocale.md)
+> **locale**: [`TrLocale`](../../utils/translations/type-aliases/TrLocale.md)
 
 Current BYTM locale
 
@@ -35,65 +35,65 @@ Session ID (unique per tab). Is null if sessionStorage is not available.
 
 ## Type Declaration
 
-### ~~BytmDialog~~
-
-> **BytmDialog**: *typeof* [`BytmDialog`](../../components/BytmDialog/classes/BytmDialog.md)
-
-#### Deprecated
-
-Please use the authenticated function `getBytmDialog()` instead. This property will be removed in BYTM v4.0.0
-
-### ~~ExImDialog~~
-
-> **ExImDialog**: *typeof* [`ExImDialog`](../../components/ExImDialog/classes/ExImDialog.md)
-
-#### Deprecated
-
-Please use the authenticated function `getExImDialog()` instead. This property will be removed in BYTM v4.0.0
-
 ### getBytmDialog()
 
-> **getBytmDialog**: () => *typeof* [`BytmDialog`](../../components/BytmDialog/classes/BytmDialog.md)
+> **getBytmDialog**: (`token?`) => *typeof* [`BytmDialog`](../../components/BytmDialog/classes/BytmDialog.md) \| `undefined`
 
 Returns a reference to the [`BytmDialog`](../../components/BytmDialog/classes/BytmDialog.md) class, which can be used to create new dialogs
 
+#### Parameters
+
+##### token?
+
+`string`
+
 #### Returns
 
-*typeof* [`BytmDialog`](../../components/BytmDialog/classes/BytmDialog.md)
+*typeof* [`BytmDialog`](../../components/BytmDialog/classes/BytmDialog.md) \| `undefined`
 
 ### getExImDialog()
 
-> **getExImDialog**: () => *typeof* [`ExImDialog`](../../components/ExImDialog/classes/ExImDialog.md)
+> **getExImDialog**: (`token?`) => *typeof* [`ExImDialog`](../../components/ExImDialog/classes/ExImDialog.md) \| `undefined`
 
 Returns a reference to the [`ExImDialog`](../../components/ExImDialog/classes/ExImDialog.md) class, which can be used to create new export/import dialogs
 
+#### Parameters
+
+##### token?
+
+`string`
+
 #### Returns
 
-*typeof* [`ExImDialog`](../../components/ExImDialog/classes/ExImDialog.md)
+*typeof* [`ExImDialog`](../../components/ExImDialog/classes/ExImDialog.md) \| `undefined`
 
 ### getMarkdownDialog()
 
-> **getMarkdownDialog**: () => *typeof* [`MarkdownDialog`](../../components/MarkdownDialog/classes/MarkdownDialog.md)
+> **getMarkdownDialog**: (`token?`) => *typeof* [`MarkdownDialog`](../../components/MarkdownDialog/classes/MarkdownDialog.md) \| `undefined`
 
 Returns a reference to the [`MarkdownDialog`](../../components/MarkdownDialog/classes/MarkdownDialog.md) class, which can be used to create new markdown rendering dialogs
 
+#### Parameters
+
+##### token?
+
+`string`
+
 #### Returns
 
-*typeof* [`MarkdownDialog`](../../components/MarkdownDialog/classes/MarkdownDialog.md)
+*typeof* [`MarkdownDialog`](../../components/MarkdownDialog/classes/MarkdownDialog.md) \| `undefined`
 
-### ~~MarkdownDialog~~
+### Logger
 
-> **MarkdownDialog**: *typeof* [`MarkdownDialog`](../../components/MarkdownDialog/classes/MarkdownDialog.md)
+> **Logger**: *typeof* [`Logger`](../../utils/Logger/classes/Logger.md)
 
-#### Deprecated
+The Logger class, which can be used to create a new logging category. Any created Logger instance will automatically share its logs with BYTM's internal logging system.
 
-Please use the authenticated function `getMarkdownDialog()` instead. This property will be removed in BYTM v4.0.0
+### loggers
 
-### NanoEmitter
+> **loggers**: *typeof* [`loggers`](../../utils/logging/variables/loggers.md)
 
-> **NanoEmitter**: *typeof* `NanoEmitter`
-
-[NanoEmitter](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#nanoemitter) class reference to create your own event emitters
+Object of predefined Logger instances for different categories. In general, it's better to create your own Logger instances for your plugin or feature, but these can also be used when appropriate.
 
 ## Type Declaration
 
@@ -102,12 +102,6 @@ Please use the authenticated function `getMarkdownDialog()` instead. This proper
 > **compareVersions**: `__module`
 
 The entire compare-versions library
-
-### CoreUtils
-
-> **CoreUtils**: `__module`
-
-The entire CoreUtils library
 
 ### UserUtils
 

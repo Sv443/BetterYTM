@@ -6,8 +6,8 @@
 
 # Variable: branch
 
-> `const` **branch**: `"main"` \| `"develop"`
+> `const` **branch**: `"main"` \| `"develop"` = `__BYTM_BRANCH__`
 
-Defined in: [src/constants.ts:36](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/constants.ts#L36)
+Defined in: [src/constants.ts:17](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/constants.ts#L17)
 
-The branch to use in various URLs that point to the GitHub repo
+The branch to use in various URLs that point to the GitHub repo.

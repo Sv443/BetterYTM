@@ -8,7 +8,7 @@
 
 > **FeatureInfoEntry** = `object` & [`FeatureTypeProps`](FeatureTypeProps.md)
 
-Defined in: [src/types.ts:740](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L740)
+Defined in: [src/types.ts:1022](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L1022)
 
 An entry of the feature info list in `src/features/index.ts`, containing all information necessary to construct the config menu, manage the persistent data, and instantiate the feature.
 
@@ -75,6 +75,12 @@ Semver version since when this feature was added. Responsible for showing the "n
 > **supportedSites**: [`Domain`](Domain.md)[]
 
 On which sites the feature is available.
+
+### tags?
+
+> `optional` **tags**: [`FeatureTag`](FeatureTag.md)[]
+
+Array of extra tags for this feature.
 
 ### valueHidden?
 

@@ -6,8 +6,8 @@
 
 # Variable: devServerPort
 
-> `const` **devServerPort**: `number`
+> `const` **devServerPort**: `number` = `__BYTM_DEV_SERVER_PORT__`
 
-Defined in: [src/constants.ts:46](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/constants.ts#L46)
+Defined in: [src/constants.ts:27](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/constants.ts#L27)
 
-The port of the dev server
+The port of the dev server. Only used in dev builds when `assetSource` is set to `local`.

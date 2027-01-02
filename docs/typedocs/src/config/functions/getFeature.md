@@ -8,7 +8,7 @@
 
 > **getFeature**\<`TKey`\>(`key`, `defaultVal?`): [`FeatureConfig`](../../types/interfaces/FeatureConfig.md)\[`TKey`\]
 
-Defined in: [src/config.ts:429](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/config.ts#L429)
+Defined in: [src/config.ts:47](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/config.ts#L47)
 
 Returns the value of the feature with the given key from the in-memory cache, as a copy
 

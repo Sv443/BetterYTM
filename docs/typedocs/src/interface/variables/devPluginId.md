@@ -8,4 +8,4 @@
 
 > `const` **devPluginId**: `string`
 
-Defined in: [src/interface.ts:370](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/interface.ts#L370)
+Defined in: [src/interface.ts:375](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/interface.ts#L375)

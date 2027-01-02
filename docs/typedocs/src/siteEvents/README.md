@@ -14,7 +14,6 @@
 
 ## Variables
 
-- [allSiteEvents](variables/allSiteEvents.md)
 - [siteEvents](variables/siteEvents.md)
 
 ## Functions
@@ -24,3 +23,10 @@
 - [initSiteEvents](functions/initSiteEvents.md)
 - [removeAllObservers](functions/removeAllObservers.md)
 - [runIntervalChecks](functions/runIntervalChecks.md)
+- [setSiteEventLogging](functions/setSiteEventLogging.md)
+
+## References
+
+### allSiteEvents
+
+Re-exports [allSiteEvents](../core/siteEventNames/variables/allSiteEvents.md)

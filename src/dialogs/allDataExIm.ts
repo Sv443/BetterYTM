@@ -1,10 +1,15 @@
-import { consumeStringGen, type SerializedDataStore } from "@sv443-network/coreutils";
-import { copyToClipboard, downloadFile, error, onInteraction, t } from "@util/index.ts";
-import { ExImDialog, type ExImDialogOpts } from "@comp/ExImDialog.ts";
+import { consumeStringGen, type SerializedDataStore } from "@sv443-network/userutils";
+import { copyToClipboard, downloadFile } from "@util/dom.ts";
+import { t } from "@util/translations.ts";
+import { loggers } from "@util/logging.ts";
+import { onInteraction } from "@util/input.ts";
+import { createElement } from "@util/element.ts";
 import { getSerializerStoresIds, getDSSerializer } from "@/serializers.ts";
+import { ExImDialog, type ExImDialogOpts } from "@comp/ExImDialog.ts";
 import { showToast } from "@comp/toast.ts";
 import { createLongBtn } from "@comp/longButton.ts";
 import packageJson from "@root/package.json" with { type: "json" };
+import "./allDataExIm.css";
 
 let allDataExImDialog: ExImDialog | undefined;
 
@@ -22,10 +27,10 @@ export async function getAllDataExImDialog() {
       removeListenersOnDestroy: false,
       small: true,
       verticalAlign: "top",
-      title: () => t("all_data_exim_title"),
-      descExport: () => t("all_data_exim_export_desc"),
-      descImport: () => t("all_data_exim_import_desc"),
-      exportData: async () => await getDSSerializer().serialize(),
+      title: () => t("all_data_exim.title"),
+      descExport: () => t("all_data_exim.export_desc"),
+      descImport: () => t("all_data_exim.import_desc"),
+      exportData: async () => await getDSSerializer(true).serialize(),
       onImport,
     };
 
@@ -46,71 +51,77 @@ async function onImport(data: string) {
     showToast(t("import_success"));
   }
   catch(err) {
-    error(err);
+    loggers.dialog.error(err);
     showToast(t("import_error"));
   }
 }
 
 async function renderBody(opts: ExImDialogOpts): Promise<HTMLElement> {
-  const panesCont = document.createElement("div");
+  const panesCont = createElement("div");
   panesCont.classList.add("bytm-all-data-exim-dialog-panes-cont");
 
   //#region export
 
-  const exportPane = document.createElement("div");
+  const exportPane = createElement("div");
   exportPane.classList.add("bytm-all-data-exim-dialog-pane", "export");
 
   {
-    const descEl = document.createElement("p");
+    const descEl = createElement("p");
     descEl.classList.add("bytm-all-data-exim-dialog-desc");
     descEl.role = "note";
     descEl.tabIndex = 0;
     descEl.textContent = descEl.ariaLabel = await consumeStringGen(opts.descExport);
 
-    const exportPartsCont = document.createElement("div");
+    const exportPartsCont = createElement("div");
     exportPartsCont.classList.add("bytm-all-data-exim-dialog-export-parts-cont");
 
-    const dataEl = document.createElement("textarea");
+    const exportPartsContWrapper = createElement("div");
+    exportPartsContWrapper.classList.add("bytm-all-data-exim-dialog-export-parts-cont-wrapper");
+
+    exportPartsCont.appendChild(exportPartsContWrapper);
+
+    const dataEl = createElement("textarea");
     dataEl.classList.add("bytm-all-data-exim-dialog-data");
     dataEl.readOnly = true;
     dataEl.tabIndex = 0;
     dataEl.value = t("click_to_reveal");
 
-    for(const id of getSerializerStoresIds()) {
-      const rowEl = document.createElement("div");
-      rowEl.classList.add("bytm-all-data-exim-dialog-export-part-row");
-      rowEl.title = t(`data_stores.disable.${id}`);
+    for(const id of getSerializerStoresIds(true)) {
+      const itemName = t(`all_data_exim.data_store.${id}.name`);
+      const itemDesc = t(`all_data_exim.data_store.${id}.description`);
 
-      const chkEl = document.createElement("input");
+      const rowEl = createElement("div");
+      rowEl.classList.add("bytm-all-data-exim-dialog-export-part-row");
+      rowEl.title = itemName;
+
+      const chkEl = createElement("input");
       chkEl.type = "checkbox";
+      chkEl.classList.add("bytm-all-data-exim-dialog-export-part-toggle");
       chkEl.id = `bytm-all-data-exim-dialog-export-part-${id}`;
       chkEl.dataset.storeId = id;
       chkEl.checked = true;
-      chkEl.title = t(`data_stores.disable.${id}`);
+      chkEl.title = itemDesc;
 
       chkEl.addEventListener("change", async () => {
-        const kwd = chkEl.checked ? "disable" : "enable";
-        rowEl.title = t(`data_stores.${kwd}.${id}`);
-        chkEl.title = t(`data_stores.${kwd}.${id}`);
-        lblEl.textContent = t(`data_stores.${kwd}.${id}`);
-
         if(dataEl.classList.contains("revealed"))
           dataEl.value = filter(await consumeStringGen(opts.exportData));
       });
 
-      const lblEl = document.createElement("label");
+      const lblEl = createElement("label");
+      lblEl.classList.add("bytm-all-data-exim-dialog-export-datastore-item-label", "bytm-ellipsis-nowrap", "bytm-abbr");
       lblEl.htmlFor = chkEl.id;
-      lblEl.textContent = t(`data_stores.disable.${id}`);
+      lblEl.textContent = itemName;
+      lblEl.title = itemDesc;
 
       rowEl.append(chkEl, lblEl);
-      exportPartsCont.appendChild(rowEl);
+      exportPartsContWrapper.appendChild(rowEl);
     }
 
     /** Filters out all data stores that are not checked */
     const filter = (data: string) => {
       const exportIds: string[] = [];
 
-      for(const chkEl of exportPartsCont.querySelectorAll<HTMLInputElement>("input[type=checkbox]"))
+      for(const chkEl of exportPartsCont.querySelectorAll<HTMLInputElement>(".bytm-all-data-exim-dialog-export-part-toggle"))
         chkEl.checked && chkEl.dataset.storeId && exportIds.push(chkEl.dataset.storeId);
 
       return JSON.stringify(
@@ -127,7 +138,7 @@ async function renderBody(opts: ExImDialogOpts): Promise<HTMLElement> {
       dataEl.setSelectionRange(0, dataEl.value.length);
     });
 
-    const exportCenterBtnCont = document.createElement("div");
+    const exportCenterBtnCont = createElement("div");
     exportCenterBtnCont.classList.add("bytm-all-data-exim-dialog-center-btn-cont");
 
     const cpBtn = await createLongBtn({
@@ -162,30 +173,41 @@ async function renderBody(opts: ExImDialogOpts): Promise<HTMLElement> {
       },
     });
 
-    exportCenterBtnCont.append(cpBtn, dlBtn);
-    exportPane.append(descEl, dataEl, exportPartsCont, exportCenterBtnCont);
+    const btnContWrapper = createElement("div", { className: "bytm-all-data-exim-dialog-center-btn-cont-wrapper" });
+    btnContWrapper.append(cpBtn, dlBtn);
+
+    const paneContentWrapperEl = createElement("div", {
+      className: "bytm-all-data-exim-dialog-pane-content-wrapper",
+    });
+    paneContentWrapperEl.append(descEl, dataEl, exportPartsCont);
+
+    const hrEl = createElement("hr", { className: "bytm-hr" });
+
+    exportCenterBtnCont.append(hrEl, btnContWrapper);
+    exportPane.append(paneContentWrapperEl, exportCenterBtnCont);
   }
 
   //#region import
 
-  const importPane = document.createElement("div");
+  const importPane = createElement("div");
   importPane.classList.add("bytm-all-data-exim-dialog-pane", "import");
 
   {
     // TODO: file upload field
     // TODO: select which stores to import
 
-    const descEl = document.createElement("p");
+    const descEl = createElement("p");
     descEl.classList.add("bytm-all-data-exim-dialog-desc");
     descEl.role = "note";
     descEl.tabIndex = 0;
     descEl.textContent = descEl.ariaLabel = await consumeStringGen(opts.descImport);
 
-    const dataEl = document.createElement("textarea");
+    const dataEl = createElement("textarea");
     dataEl.classList.add("bytm-all-data-exim-dialog-data");
     dataEl.tabIndex = 0;
+    dataEl.placeholder = t("paste_data_here");
 
-    const importCenterBtnCont = document.createElement("div");
+    const importCenterBtnCont = createElement("div");
     importCenterBtnCont.classList.add("bytm-all-data-exim-dialog-center-btn-cont");
 
     const importBtn = await createLongBtn({
@@ -196,8 +218,18 @@ async function renderBody(opts: ExImDialogOpts): Promise<HTMLElement> {
       onClick: () => opts.onImport(dataEl.value),
     });
 
-    importCenterBtnCont.appendChild(importBtn);
-    importPane.append(descEl, dataEl, importCenterBtnCont);
+    const btnContWrapper = createElement("div", { className: "bytm-all-data-exim-dialog-center-btn-cont-wrapper" });
+    btnContWrapper.append(importBtn);
+
+    const paneContentWrapperEl = createElement("div", {
+      className: "bytm-all-data-exim-dialog-pane-content-wrapper",
+    });
+    paneContentWrapperEl.append(descEl, dataEl);
+
+    const hrEl = createElement("hr", { className: "bytm-hr" });
+
+    importCenterBtnCont.append(hrEl, btnContWrapper);
+    importPane.append(paneContentWrapperEl, importCenterBtnCont);
   }
 
   panesCont.append(exportPane, importPane);

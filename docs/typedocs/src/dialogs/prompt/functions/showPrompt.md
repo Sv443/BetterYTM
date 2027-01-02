@@ -12,7 +12,7 @@ Custom dialog to emulate and enhance the behavior of the native `confirm()`, `al
 
 > **showPrompt**(`props`): `Promise`\<`boolean`\>
 
-Defined in: [src/dialogs/prompt.ts:297](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L297)
+Defined in: [src/dialogs/prompt.ts:311](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L311)
 
 Shows a `confirm()`-like prompt dialog with the specified message and resolves true if the user confirms it or false if they deny or cancel it
 
@@ -30,7 +30,7 @@ Shows a `confirm()`-like prompt dialog with the specified message and resolves t
 
 > **showPrompt**(`props`): `Promise`\<`true`\>
 
-Defined in: [src/dialogs/prompt.ts:299](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L299)
+Defined in: [src/dialogs/prompt.ts:313](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L313)
 
 Shows an `alert()`-like prompt dialog with the specified message and always resolves true once the user dismisses it - for this type, only the close button will exist
 
@@ -48,7 +48,7 @@ Shows an `alert()`-like prompt dialog with the specified message and always reso
 
 > **showPrompt**(`props`): `Promise`\<`string` \| `null`\>
 
-Defined in: [src/dialogs/prompt.ts:301](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/dialogs/prompt.ts#L301)
+Defined in: [src/dialogs/prompt.ts:315](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/dialogs/prompt.ts#L315)
 
 Shows a `prompt()`-like dialog with the specified message and default value and resolves the entered value if the user confirms it or null if they cancel it
 

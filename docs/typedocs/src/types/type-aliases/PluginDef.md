@@ -8,37 +8,19 @@
 
 > **PluginDef** = `object`
 
-Defined in: [src/types.ts:382](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L382)
+Defined in: [src/types.ts:593](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L593)
 
-An object that describes a BYTM plugin
+An object that describes a BYTM plugin.
 
 ## Properties
 
 ### contributors?
 
-> `optional` **contributors**: `object`[]
+> `optional` **contributors**: `object` & \{ `email?`: `string`; `emailEncoded?`: `never`; \} \| \{ `email?`: `never`; `emailEncoded?`: `never`; \}[]
 
-Defined in: [src/types.ts:419](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L419)
+Defined in: [src/types.ts:630](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L630)
 
-Info about the plugin contributors
-
-#### email?
-
-> `optional` **email**: `string`
-
-(optional) Email address of this contributor
-
-#### name
-
-> **name**: `string`
-
-Name of this contributor
-
-#### url?
-
-> `optional` **url**: `string`
-
-(optional) URL to this plugin contributor's homepage / GitHub profile
+Info about the plugin contributors.
 
 ***
 
@@ -46,9 +28,9 @@ Name of this contributor
 
 > `optional` **intents**: `number` \| [`PluginIntent`](../enumerations/PluginIntent.md)[]
 
-Defined in: [src/types.ts:417](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L417)
+Defined in: [src/types.ts:628](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L628)
 
-Intents (permissions) BYTM has to grant the plugin for it to work - use bitwise OR to combine multiple intents
+Intents (permissions) BYTM has to grant the plugin for it to work - use bitwise OR to combine multiple intents.
 
 ***
 
@@ -56,7 +38,7 @@ Intents (permissions) BYTM has to grant the plugin for it to work - use bitwise 
 
 > **plugin**: [`PluginInfo`](PluginInfo.md) & `object`
 
-Defined in: [src/types.ts:383](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/types.ts#L383)
+Defined in: [src/types.ts:594](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/types.ts#L594)
 
 #### Type Declaration
 
@@ -65,7 +47,7 @@ Defined in: [src/types.ts:383](https://github.com/Sv443/BetterYTM/blob/3cbe26faf
 > **description**: `Partial`\<`Record`\<keyof *typeof* [`assets/locales.json`](../../../assets/locales.json/README.md), `string`\>\> & `object`
 
 Descriptions of at least en-US and optionally any other locale supported by BYTM.  
-When an untranslated locale is set, the description will default to the value of en-US
+When an untranslated locale is set, the description will default to the value of en-US.
 
 ###### Type Declaration
 
@@ -77,7 +59,7 @@ When an untranslated locale is set, the description will default to the value of
 
 > **homepage**: `object`
 
-Homepage URLs for the plugin
+Homepage URLs for the plugin.
 
 ###### homepage.bug?
 
@@ -95,7 +77,7 @@ URL to the plugin's changelog file.
 
 > `optional` **greasyfork**: `string`
 
-URL to the plugin's GreasyFork page.
+URL to the plugin's Greasy Fork page.
 
 ###### homepage.openuserjs?
 
@@ -119,22 +101,22 @@ URL to the plugin's source code (i.e. Git repo) - closed source plugins are not 
 
 > `optional` **iconUrl**: `string`
 
-URL to the plugin's icon - recommended size: 48x48 to 128x128
+URL to the plugin's icon - recommended size: 48x48 to 128x128.
 
 ##### license?
 
 > `optional` **license**: `object`
 
-Optional license information for the plugin
+Optional license information for the plugin.
 
 ###### license.name
 
 > **name**: `string`
 
-License [SPDX identifier](https://spdx.org/licenses/) or short name
+License [SPDX identifier](https://spdx.org/licenses/) or short name.
 
 ###### license.url
 
 > **url**: `string`
 
-URL to the license text
+URL to the license text.

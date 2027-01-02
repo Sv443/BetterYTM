@@ -8,7 +8,7 @@
 
 > **initBroadcast**(): `void`
 
-Defined in: [src/utils/broadcast.ts:110](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/utils/broadcast.ts#L110)
+Defined in: [src/utils/broadcast.ts:128](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/utils/broadcast.ts#L128)
 
 Initializes the broadcast module by setting up the necessary event listeners.
 

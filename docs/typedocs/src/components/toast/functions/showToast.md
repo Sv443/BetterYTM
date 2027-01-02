@@ -12,7 +12,7 @@ Shows a toast message or element in the specified position (top right corner by 
 
 > **showToast**(`message`): `Promise`\<`void` \| `HTMLDivElement`\>
 
-Defined in: [src/components/toast.ts:153](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/toast.ts#L153)
+Defined in: [src/components/toast.ts:155](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/toast.ts#L155)
 
 Shows a toast message in the top right corner of the screen by default and uses the default timeout from the config option `toastDuration`
 
@@ -30,7 +30,7 @@ Shows a toast message in the top right corner of the screen by default and uses 
 
 > **showToast**(`props`): `Promise`\<`void` \| `HTMLDivElement`\>
 
-Defined in: [src/components/toast.ts:155](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/toast.ts#L155)
+Defined in: [src/components/toast.ts:157](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/toast.ts#L157)
 
 Shows a toast message or element in the top right corner of the screen by default and uses the default timeout from the config option `toastDuration`
 

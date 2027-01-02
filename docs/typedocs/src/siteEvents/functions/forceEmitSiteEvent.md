@@ -8,7 +8,7 @@
 
 > **forceEmitSiteEvent**\<`TKey`\>(`key`, ...`args`): `void`
 
-Defined in: [src/siteEvents.ts:283](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/siteEvents.ts#L283)
+Defined in: [src/siteEvents.ts:274](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/siteEvents.ts#L274)
 
 Forcefully emits a site event with the given key and arguments, even if `bytm:allReady` has not been emitted yet.  
 Temporary workaround for `bytm:allReady` event queueing issues in [`()`](emitSiteEvent.md).
@@ -17,7 +17,7 @@ Temporary workaround for `bytm:allReady` event queueing issues in [`()`](emitSit
 
 ### TKey
 
-`TKey` *extends* `"broadcast:dataStoreUpdate"` \| `"broadcast:reloadTabs"` \| `"broadcast:discoverSessions"` \| `"broadcast:discoverSessionsReply"` \| `"broadcast:custom"` \| `"configChanged"` \| `"configHeaderSelected"` \| `"configOptionChanged"` \| `"rebuildCfgMenu"` \| `"cfgMenuMounted"` \| `"recreateCfgMenu"` \| `"cfgMenuClosed"` \| `"welcomeMenuClosed"` \| `"hotkeyInputActive"` \| `"queueChanged"` \| `"autoplayQueueChanged"` \| `"songTitleChanged"` \| `"watchIdChanged"` \| `"pathChanged"` \| `"fullscreenToggled"` \| `"updateVolumeSliderLabel"` \| `"autoLikeChannelsUpdated"` \| `"voteLabelsAdded"` \| `"broadcast"`
+`TKey` *extends* `"broadcast"` \| `"broadcast:dataStoreUpdate"` \| `"broadcast:reloadTabs"` \| `"broadcast:pluginsUpdated"` \| `"broadcast:discoverSessions"` \| `"broadcast:discoverSessionsReply"` \| `"broadcast:custom"` \| `"configChanged"` \| `"configHeaderSelected"` \| `"configOptionChanged"` \| `"rebuildCfgMenu"` \| `"cfgMenuMounted"` \| `"recreateCfgMenu"` \| `"cfgMenuClosed"` \| `"welcomeMenuClosed"` \| `"hotkeyInputActive"` \| `"staticDataInitialized"` \| `"queueChanged"` \| `"autoplayQueueChanged"` \| `"songTitleChanged"` \| `"watchIdChanged"` \| `"pathChanged"` \| `"fullscreenToggled"` \| `"updateVolumeSliderLabel"` \| `"autoLikeChannelsUpdated"` \| `"voteLabelsAdded"`
 
 ## Parameters
 

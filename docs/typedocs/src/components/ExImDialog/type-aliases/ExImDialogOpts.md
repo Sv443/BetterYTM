@@ -8,7 +8,7 @@
 
 > **ExImDialogOpts** = `Omit`\<[`BytmDialogOptions`](../../BytmDialog/type-aliases/BytmDialogOptions.md), `"renderHeader"` \| `"renderBody"` \| `"renderFooter"`\> & `object` & `Partial`\<`Pick`\<[`BytmDialogOptions`](../../BytmDialog/type-aliases/BytmDialogOptions.md), `"renderHeader"` \| `"renderBody"` \| `"renderFooter"`\>\>
 
-Defined in: [src/components/ExImDialog.ts:15](https://github.com/Sv443/BetterYTM/blob/3cbe26faf20a275f47c79e6afeb522f79d4b924d/src/components/ExImDialog.ts#L15)
+Defined in: [src/components/ExImDialog.ts:16](https://github.com/Sv443/BetterYTM/blob/9694c4d782b8b0f9a73aca0863e313874c199ef8/src/components/ExImDialog.ts#L16)
 
 ## Type Declaration
 

@@ -9,3 +9,4 @@
 ## Functions
 
 - [createHotkeyInput](functions/createHotkeyInput.md)
+- [hotkeyToString](functions/hotkeyToString.md)
