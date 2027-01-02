@@ -420,7 +420,7 @@ button.bytm-btn:not(.no-min-width) {
   display: inline-block;
   position: absolute;
   left: 99px;
-  top: 46px;
+  top: 44px;
   z-index: 10;
   color: #f1f1f1;
   text-decoration: none;
