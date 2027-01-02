@@ -742,7 +742,7 @@ export async function mountCfgMenu() {
             "reloadRequired" in ftInfo && ftInfo.reloadRequired !== false && extraTxts.push("reload required");
             ftInfo.advanced && extraTxts.push("advanced feature");
 
-            ftConfElem.title = `[Dev] ${ftInfo.category} > ${ftInfo.group} > ${featKey}${extraTxts.length > 0 ? `\n${extraTxts.join(" - ")}` : ""}`;
+            ftConfElem.title = `[Dev] ${ftInfo.category} > ${ftInfo.group} > ${featKey}${extraTxts.length > 0 ? `\n${extraTxts.join("\n")}` : ""}`;
           }
 
           if(!await hasKeyFor("en-US", `feature_desc.${featKey}`)) {

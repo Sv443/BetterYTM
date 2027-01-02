@@ -1,6 +1,6 @@
 <div style="text-align: center;" align="center">
 <!-- <{{HEADER}}> -->
-<!-- THIS IS GENERATED CONTENT - DO NOT MODIFY DIRECTLY -->
+<!-- ⚠️ THIS IS GENERATED CONTENT - DO NOT MODIFY DIRECTLY ⚠️ -->
 <h1><img src="https://raw.githubusercontent.com/Sv443/BetterYTM/main/assets/images/logo/logo_128.png" width="96" height="96" /><br>BetterYTM</h1>
 
 ### Lots of configurable layout and user experience improvements for YouTube Music™ and YouTube™
@@ -10,7 +10,7 @@
 ---
 ### [**Features**](#features) • [**Installation**](#installation) • [**Integrations**](#integrations) • [**Plugins**](#plugins) • [**Support**](#support) • [**Privacy**](#privacy)
 #### [**Development**](#development) • [**Special Thanks**](#special-thanks) • [**Attributions**](#attributions) • [**Disclaimers**](#disclaimers)
-<!-- END OF GENERATED CONTENT -->
+<!-- ⚠️ END OF GENERATED CONTENT ⚠️ -->
 <!-- </{{HEADER}}> -->
 
 </div>
@@ -87,7 +87,7 @@ BetterYTM supports external plugin scripts that can be installed in parallel, to
 See below for a list of officially recognized plugins. Click on the install button to be redirected to the latest version's installation page.  
   
 <!-- <{{PLUGINS}}> -->
-<!-- THIS IS GENERATED CONTENT - DO NOT MODIFY DIRECTLY -->
+<!-- ⚠️ THIS IS GENERATED CONTENT - DO NOT MODIFY DIRECTLY ⚠️ -->
 
 - **[BetterYTM - Song Playlists](https://github.com/eissar/betterytm-song-playlists) by [eissar](https://github.com/eissar)**  
   Dynamically shows which of your playlists contain the currently selected song in YouTube Music.  
@@ -98,7 +98,7 @@ See below for a list of officially recognized plugins. Click on the install butt
 > [!NOTE]  
 > 
 > Refer to the [plugin creation guide](./contributing.md#developing-a-plugin-that-interfaces-with-betterytm) for more information or check out the [official plugin template](https://github.com/Sv443/BetterYTM-Plugin-Template) for a quick start on creating a plugin. If you want some ideas for plugins, check out the [plugin ideas issue label.](https://github.com/Sv443/BetterYTM/issues?q=sort%3Aupdated-desc%20is%3Aissue%20label%3A%22plugin%20idea%22)
-<!-- END OF GENERATED CONTENT -->
+<!-- ⚠️ END OF GENERATED CONTENT ⚠️ -->
 <!-- </{{PLUGINS}}> -->
 
 <br><br>
@@ -167,7 +167,7 @@ For development dependencies, please refer to `devDependencies` in [`package.jso
 
 ### Disclaimers
 - **The script is not affiliated with or endorsed by YouTube, Google, Alphabet, Genius, or any other legal entity.**
-- **Generative AI was sparingly used in this script** for mindless bulk tasks, development pipeline tools and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the assets or documentation are generated.
+- **Generative AI was sparingly used in this script** for mindless bulk tasks, development pipeline tools and minor refactors and to cut personal time costs. Everything is strictly reviewed, the vast majority of the codebase is hand-written, and none of the GUI, assets (icons and images) or documentation are generated.
 - **This script doesn't own and has not modified any third party icons**, they are just re-hosted as they are [here](https://github.com/Sv443/BetterYTM/tree/main/assets/images/external/) for ensured availability and compatibility.
 - **No extra personal data will be collected and transferred.** Everything the script itself collects is necessary for it to function and will be stored entirely on your local device.  
   Note that **requests to external services may still collect some data about you**, to the extent that those RESTful services do (which usually boils down your IP address and the videos you're watching). After first installing the script, you are able to turn all of those features off before they have a chance to transmit any data. Refer to the [privacy section](#privacy) for more information.
