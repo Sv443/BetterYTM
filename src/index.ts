@@ -59,6 +59,7 @@ import { LogLevel, type FeatureGroupKey, type FeatureKey, type GHEmoji, type Per
 import localesJson from "@asset/locales.json" with { type: "json" };
 import resourcesJson from "@asset/resources.json" with { type: "json" };
 import packageJson from "@root/package.json" with { type: "json" };
+import { getAllDataExImDialog } from "@dialog/allDataExIm.ts";
 
 //#region >> console watermark
 
@@ -974,6 +975,15 @@ async function runDevTreatments() {
     return;
 
   loggers.init.log("Running dev treatments.");
+
+  const allDataExImDlg = await getAllDataExImDialog();
+  allDataExImDlg.open();
+
+  // document.addEventListener("keydown", (e) => {
+  //   if(hotkeyMatches(e, { ctrl: false, shift: true, alt: true, code: "KeyD" })) {
+  //     // ...
+  //   }
+  // });
 }
 
 preInit();

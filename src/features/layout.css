@@ -51,6 +51,22 @@ html[dark] {
   opacity: 0 !important;
 }
 
+.bytm-ellipsis {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.bytm-ellipsis-nowrap {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bytm-abbr {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
 /* #region flex helpers */
 
 .bytm-flex-row {

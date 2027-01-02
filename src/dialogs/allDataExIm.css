@@ -1,0 +1,81 @@
+/* #region generic */
+
+textarea.bytm-all-data-exim-dialog-data {
+  resize: vertical;
+  min-height: 60px;
+  max-height: 210px;
+}
+
+/* #region main */
+
+.bytm-all-data-exim-dialog-panes-cont {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+}
+
+.bytm-all-data-exim-dialog-pane, .bytm-all-data-exim-dialog-pane-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bytm-all-data-exim-dialog-pane {
+  justify-content: space-between;
+}
+
+.bytm-all-data-exim-dialog-pane-content-wrapper {
+  overflow-y: auto;
+}
+
+.bytm-all-data-exim-dialog-desc {
+  margin-bottom: 8px;
+}
+
+.bytm-all-data-exim-dialog-center-btn-cont {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bytm-all-data-exim-dialog-center-btn-cont .bytm-hr {
+  margin-bottom: 16px;
+}
+
+.bytm-all-data-exim-dialog-center-btn-cont-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* #region export */
+
+.bytm-all-data-exim-dialog-export-parts-cont {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.bytm-all-data-exim-dialog-export-parts-cont-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.bytm-all-data-exim-dialog-export-part-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.bytm-all-data-exim-dialog-export-part-toggle {
+  margin: 0px 0px 0px 2px;
+}
+
+.bytm-all-data-exim-dialog-export-datastore-item-label {
+  display: inline-block;
+  width: 100%;
+  padding: 6px 0px 6px 8px;
+}
