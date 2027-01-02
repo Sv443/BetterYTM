@@ -82,7 +82,7 @@
         "overviewRulerColor": "#f43",
       },
     ],
-    "(__[\\w_]+__)": [ // __EXAMPLE_DEFINE__
+    "(__[A-Z0-9_$]+__)": [ // __EXAMPLE_DEFINE__
       {
         "backgroundColor": "#fa3",
         "color": "black",

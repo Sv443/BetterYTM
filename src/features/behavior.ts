@@ -1,4 +1,4 @@
-import { autoPlural, createRecurringTask, clamp, pauseFor, setImmediateInterval, getUnsafeWindow, interceptWindowEvent, isDomLoaded } from "@sv443-network/userutils";
+import { autoPlural, createRecurringTask, clamp, pauseFor, setImmediateInterval, getUnsafeWindow, interceptWindowEvent, isDomLoaded, secsToTimeStr } from "@sv443-network/userutils";
 import { getFeature } from "@/config.ts";
 import { addSelectorListener } from "@/observers.ts";
 import { initialParams } from "@/constants.ts";
@@ -204,10 +204,15 @@ export function remTimeTryRestoreTime(force = false) {
             const doRestoreTime = async () => {
               if(!vidElem)
                 vidElem = await waitVideoElementReady();
+
               const vidRestoreTime = entry.time - (getFeature("rememberSongTimeReduction", 0));
               vidElem.currentTime = clamp(Math.max(vidRestoreTime, 0), 0, vidElem.duration);
               await remTimeDeleteEntry(entry.id);
-              loggers.behavior.info(`Restored ${getDomain() === "ytm" ? getCurrentMediaType() : "video"} time to ${Math.floor(vidRestoreTime / 60)}m, ${(vidRestoreTime % 60).toFixed(1)}s`, LogLevel.Info);
+
+              const timeStr = secsToTimeStr(Math.floor(vidRestoreTime));
+              const msStr = String(Math.round(vidRestoreTime % 1 * 1000) / 1000).substring(2);
+              loggers.behavior.info(`Restored ${getDomain() === "ytm" ? getCurrentMediaType() : "video"} time to ${timeStr}.${msStr}`, LogLevel.Info);
+
               return resolve(true);
             };
 
